@@ -7,6 +7,7 @@ import Pricing from "@/components/home/pricing";
 import { Dot } from "lucide-react";
 import Image from "next/image";
 import images from '@/lib/shared/images';
+import CTA from "./home/cta";
 
 export default function HomePage() {
   return (
@@ -32,6 +33,8 @@ export default function HomePage() {
         <Dot className="text-orange-400"></Dot>
         <Dot className="text-orange-400"></Dot>
       </div>
+
+      <CTA/>
 
       <footer className="bg-gray-200/20 flex h-20 py-24 px-12 z-20 relative overflow-hidden flex-col gap-2 items-center justify-center">
       <div className="flex flex-row gap-2">
