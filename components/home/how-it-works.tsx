@@ -1,8 +1,13 @@
-import { BrainIcon, MoveRight } from "lucide-react";
+'use client'
+
+import { BrainIcon, MoveRight, ChartSpline, MoveDown  } from "lucide-react";
+import { useClientMediaQuery } from '@/hooks/use-client-media-query';
 
 export default function HowItWorks() {
+    const isMobile = useClientMediaQuery('(max-width: 600px)')
+
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section className="py-24 relative overflow-hidden" id="how-it-works">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 transform-gpu overflow-hidden blur-3xl"
@@ -20,27 +25,49 @@ export default function HowItWorks() {
           How it works
         </h2>
       </div>
-      <div className="sm:w-[80%] mx-auto 2xl:w-[50%]">
-        <h3 className="flex items-center justify-center mb-24 text-center font-bold">
-            Get ahead of the rest, make sound trading decisions faster, elevate your crypto portfolio with EagleAI agent.
-        </h3>
+      <div className="justify-center items-center flex">
+        <p 
+            className="text-center px-4 lg:px-0 lg:max-w-4xl mb-24"
+            >
+            Eagle AI ensures seamless, intelligent, and efficient trade execution through a structured process that combines AI-driven market analysis, automation, and real-time market execution.        
+        </p>
       </div>
 
-      <div className="flex items-center justify-center gap-4 lg:gap-24">
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 lg:gap-24">
         <div className="flex flex-col gap-4">
-          <p className="text-7xl text-center">🎥</p>
+            <BrainIcon size={64} strokeWidth={0.5} />
           <p className="text-center font-medium">Explore</p>
         </div>
-        <MoveRight size={64} strokeWidth={0.5} className="text-purple-500" />
+        {
+            !isMobile ? (
+                <>
+                    <MoveRight size={64} strokeWidth={0.5} className="text-orange-500" />
+                </>
+            ): (
+                <>
+                    <MoveDown size={64} strokeWidth={0.5} className="text-orange-500" />
+                </>
+            )
+        }
         <div className="flex flex-col gap-4">
           <p className="flex items-center justify-center">
             <BrainIcon size={64} strokeWidth={0.5} />
           </p>
           <p className="text-center font-medium">Analyze ✨</p>
         </div>
-        <MoveRight size={64} strokeWidth={0.5} className="text-purple-500" />
+        {
+            !isMobile ? (
+                <>
+                    <MoveRight size={64} strokeWidth={0.5} className="text-orange-500" />
+                </>
+            ): (
+                <>
+                    <MoveDown size={64} strokeWidth={0.5} className="text-orange-500" />
+                </>
+            )
+        }
         <div className="flex flex-col gap-4">
-          <p className="text-7xl text-center">📜</p>
+                <ChartSpline size={64} strokeWidth={0.5} />
           <p className="text-center font-medium">Trade</p>
         </div>
       </div>

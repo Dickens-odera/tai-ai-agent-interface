@@ -3,7 +3,7 @@ export const plansMap = [
       id: "basic",
       name: "Basic",
       description: "Retail traders starting out or those with basic trading needs.",
-      price: "29",
+      price: "29.99",
       items: [
         "Access to AI-driven market insights (limited to top 5 assets)", 
         "Sentiment analysis (daily updates)",

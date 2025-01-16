@@ -50,12 +50,12 @@ export default function Pricing() {
                       </li>
                     ))}
                   </ul>
-                  <div className="space-y-2">
+                  <div className="space-y-2 flex items-center justify-center">
                     <Button
                       variant={"link"}
                       className={cn(
-                        "border-2 rounded-full flex gap-2 bg-black text-gray-100",
-                        id === "pro" && "border-amber-300 px-4"
+                        "border-2 rounded-full flex gap-2 bg-black text-gray-100 hover:no-underline w-full",
+                        id === "pro" && "bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 px-4"
                       )}
                     >
                       <Link
