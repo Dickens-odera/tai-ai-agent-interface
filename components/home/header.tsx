@@ -50,7 +50,7 @@ export default function Header() {
           <div className="flex gap-2 items-center">
             <NavLink href="/dashboard">Dashboard</NavLink>
             {/** Profile */}
-            <UserButton />
+            <UserButton afterSwitchSessionUrl="/"/>
           </div>
         </SignedIn>
 
