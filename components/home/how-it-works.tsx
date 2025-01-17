@@ -1,13 +1,13 @@
 'use client'
 
-import { BrainIcon, MoveRight, ChartSpline, MoveDown  } from "lucide-react";
+import { BrainIcon, MoveRight, ChartSpline, MoveDown, CheckIcon, Rocket, ChartCandlestick, Cog    } from "lucide-react";
 import { useClientMediaQuery } from '@/hooks/use-client-media-query';
 
 export default function HowItWorks() {
     const isMobile = useClientMediaQuery('(max-width: 600px)')
 
   return (
-    <section className="py-24 relative overflow-hidden" id="how-it-works">
+    <section className="w-[90%] lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-28 sm:pt-10 2xl:pt-32 transition-all animate-in" id="how-it-works">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 transform-gpu overflow-hidden blur-3xl"
@@ -33,29 +33,32 @@ export default function HowItWorks() {
         </p>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 lg:gap-24">
-        <div className="flex flex-col gap-4">
-            <BrainIcon size={64} strokeWidth={0.5} />
-          <p className="text-center font-medium">Explore</p>
-        </div>
-        {
-            !isMobile ? (
-                <>
-                    <MoveRight size={64} strokeWidth={0.5} className="text-orange-500" />
-                </>
-            ): (
-                <>
-                    <MoveDown size={64} strokeWidth={0.5} className="text-orange-500" />
-                </>
-            )
-        }
-        <div className="flex flex-col gap-4">
-          <p className="flex items-center justify-center">
-            <BrainIcon size={64} strokeWidth={0.5} />
+      <div className="grid 2xl:grid-cols-2 sm:grid-cols-2 items-center justify-center gap-4 lg:gap-24 lg:max-w-4xl mx-auto">
+        <div className="flex flex-col gap-4 mb-4 sm:mb-0 ">
+            <p className="flex items-center justify-center">
+            <BrainIcon size={80} strokeWidth={0.5}color="#f97316" />
+            </p>
+          <p 
+            className="text-center font-medium">
+          Market Analysis & Trade Opportunity Detection
           </p>
-          <p className="text-center font-medium">Analyze ✨</p>
+          <p className="text-md text-start">Eagle AI continuously scans price movements, order books, volume trends, and sentiment indicators from news, social media, and on-chain data. Using AI-driven algorithms, it identifies high-probability trading opportunities based on:</p>
+          <ul className="space-y-2.5 leading-relaxed text-base flex-1">
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span>Technical indicators (e.g., RSI, MACD, moving averages)</span>
+            </li>
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span>Market trends (bullish/bearish momentum, volatility shifts)</span>
+            </li>
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span>Sentiment analysis (investor emotions, news impact)</span>
+            </li>
+            </ul>
         </div>
-        {
+        {/* {
             !isMobile ? (
                 <>
                     <MoveRight size={64} strokeWidth={0.5} className="text-orange-500" />
@@ -65,10 +68,106 @@ export default function HowItWorks() {
                     <MoveDown size={64} strokeWidth={0.5} className="text-orange-500" />
                 </>
             )
-        }
+        } */}
+        <div className="flex flex-col gap-4 mb-4 sm:mb-0 ">
+          <p className="flex items-center justify-center">
+            <Rocket  size={80} strokeWidth={0.5} color="#f97316" />
+          </p>
+          <p className="text-center font-medium">
+            Strategy Matching & Trade Signal Generation
+          </p>
+          <p className="text-md text-start">Once a trading opportunity is detected, Eagle AI evaluates it against your configured trading preferences, including:</p>
+          <ul className="space-y-2.5 leading-relaxed text-base flex-1">
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span>Risk tolerance (low, medium, or high risk)</span>
+            </li>
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span>Trade type (spot, margin, futures)</span>
+            </li>
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span>Entry & exit strategy (profit targets, stop-loss levels)</span>
+            </li>
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span> Market conditions (liquidity, volatility)</span>
+            </li>
+            </ul>
+            <p>Eagle AI ensures that every trade aligns with your objectives before executing.</p>
+        </div>
+        {/* {
+            !isMobile ? (
+                <>
+                    <MoveRight size={64} strokeWidth={0.5} className="text-orange-500" />
+                </>
+            ): (
+                <>
+                    <MoveDown size={64} strokeWidth={0.5} className="text-orange-500" />
+                </>
+            )
+        } */}
+        <div className="flex flex-col gap-4 mb-4 sm:mb-0 ">
+            <p className="flex items-center justify-center">
+            <ChartCandlestick  size={80} strokeWidth={0.5} color="#f97316" />
+            </p>
+                
+          <p className="text-center font-medium">
+          Automated Trade Execution with Precision
+          </p>
+          <p className="text-md text-start">Eagle AI connects securely to your linked exchange account (e.g., Binance) via API. Once a trade is confirmed:</p>
+          <ul className="space-y-2.5 leading-relaxed text-base flex-1">
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span>Order placement: Executes market or limit orders in real time with minimal slippage.</span>
+            </li>
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span> Risk management: Automatically applies stop-loss and take-profit settings.</span>
+            </li>
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span> Trade monitoring: Adjusts strategy dynamically based on market shifts.</span>
+            </li>
+            </ul>
+            <p>This process ensures that your trades are executed at optimal conditions, maximizing efficiency and profitability.</p>
+        </div>
+        {/* {
+            !isMobile ? (
+                <>
+                    <MoveRight size={64} strokeWidth={0.5} className="text-orange-500" />
+                </>
+            ): (
+                <>
+                    <MoveDown size={64} strokeWidth={0.5} className="text-orange-500" />
+                </>
+            )
+        } */}
         <div className="flex flex-col gap-4">
-                <ChartSpline size={64} strokeWidth={0.5} />
-          <p className="text-center font-medium">Trade</p>
+            <p className="flex items-center justify-center">
+            <Cog size={80} strokeWidth={0.5} color="#f97316"/>
+            </p>
+                
+          <p className="text-center font-medium">
+          Post-Trade Analysis & Optimization
+          </p>
+          <p className="text-md text-start">Eagle AI continuously tracks trade performance and provides actionable insights to improve future decisions:</p>
+          <ul className="space-y-2.5 leading-relaxed text-base flex-1">
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span>Performance tracking: Analyzes trade success rate, profit margins, and market trends.</span>
+            </li>
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span> Strategy refinement: Adapts AI algorithms based on trade history and market behavior.</span>
+            </li>
+            <li className="flex items-center gap-2">
+                <CheckIcon size={18}></CheckIcon>
+                <span> Portfolio management: Optimizes asset allocation for long-term growth.</span>
+            </li>
+            </ul>
+            <p>This ensures that Eagle AI not only executes trades but also helps you evolve and refine your trading strategies over time.</p>
         </div>
       </div>
     </section>

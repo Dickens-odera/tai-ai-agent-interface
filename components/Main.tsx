@@ -57,6 +57,10 @@ export default function HomePage() {
         <a href="https://docs.ajirapay.finance" target="_blank">
           <Image src={images.GitBookLogo} className="w-6 h-6" alt="gitbookLogo" />
         </a>
+
+        <a href="#" target="_blank">
+          <Image src={images.TelegramLogo} className="w-6 h-6" alt="telegramLogo" />
+        </a>
       </div>
         <p className="text-sm">© {new Date().getFullYear()}, All Rights Reserved</p>
         <a href="https://twitter.com/ajiraPayDefi" target="_blank">

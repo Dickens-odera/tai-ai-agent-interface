@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function Banner() {
   return (
-    <section className="lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-28 sm:pt-10 2xl:pt-32 transition-all animate-in">
+    <section className="lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-16 sm:py-28 sm:pt-10 2xl:pt-32 transition-all animate-in">
       <h1 className="py-6 text-center">
       Smarter Crypto Trading and Market Insights,  {" "}
         <span className="underline underline-offset-8 decoration-dashed decoration-purple-200">
