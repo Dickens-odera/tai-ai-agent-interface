@@ -27,8 +27,8 @@ export const checkoutCreditUnits = async(transaction: CheckoutTransactionParams)
                 buyerId: transaction.buyerId
             },
             mode: 'payment',
-            success_url: `${process.env.NEXT_PUBLIC_SERVER_URL_PROFILE}/dashboard`,
-            cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL_PROFILE}/`
+            success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard`,
+            cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/`
         });
 
         redirect(session.url!);
