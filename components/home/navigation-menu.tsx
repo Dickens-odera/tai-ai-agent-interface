@@ -58,7 +58,7 @@ const components: { title: string; href: string; description: string }[] = [
     description: "Coming Soon.",
   },
   {
-    title: "Research",
+    title: "Light Paper",
     href: "#",
     description: "Coming Soon.",
   },
