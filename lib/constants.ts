@@ -211,3 +211,10 @@ export const navItems: NavItem[] = [
     },
   ];
   
+export interface CheckoutTransactionParams{
+  plan: string;
+  amount: string;
+  credits: string;
+  buyerId: string;
+  description: string;
+}
