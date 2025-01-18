@@ -7,7 +7,7 @@ import Pricing from "@/components/home/pricing";
 import { Dot } from "lucide-react";
 import Image from "next/image";
 import images from '@/lib/shared/images';
-import CTA from "./home/cta";
+import CTA from "@/components/home/cta";
 
 export default function HomePage() {
   return (

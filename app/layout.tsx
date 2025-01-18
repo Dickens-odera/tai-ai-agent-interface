@@ -39,9 +39,13 @@ export default function RootLayout({
     <ClerkProvider appearance={{
       variables: {
         colorPrimary: '#f97316'
+      },
+      layout: {
+        socialButtonsPlacement: 'bottom',
+        shimmer: true
       }
     }}>
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body
           //className={`${geistSans.variable} ${geistMono.variable} antialiased`}
           className={cn(

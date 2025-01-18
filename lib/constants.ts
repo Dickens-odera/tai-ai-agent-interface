@@ -1,3 +1,5 @@
+import { Icons } from "@/lib/shared/icons";
+
 export const plansMap = [
     {
       id: "basic",
@@ -115,4 +117,64 @@ export const features: FeatureProps[] = [
         description: "Get the help you need with 24/7 customer support. Plus, connect with the Eagle AI community to share insights, strategies, and tips on maximizing the platform's full potential."
     }
 ];
+
+export interface NavItem {
+    title: string;
+    href?: string;
+    disabled?: boolean;
+    external?: boolean;
+    icon?: keyof typeof Icons;
+    label?: string;
+    description?: string;
+  }
+
+export const navItems: NavItem[] = [
+    {
+      title: "Dashboard",
+      href: "/dashboard",
+      icon: "dashboard",
+      label: "Dashboard",
+    },
+    {
+        title: "Agents",
+        href: "/dashboard/agents",
+        icon: "agent",
+        label: "agent",
+    },
+    {
+      title: "Markets",
+      href: "/dashboard/markets",
+      icon: "bollingerBands",
+      label: "markets",
+    },
+    {
+      title: "Portfolio",
+      href: "/dashboard/portfolio",
+      icon: "chart",
+      label: "chart",
+    },
+    {
+        title: 'History',
+        href: '/dashboard/history',
+        icon: 'history',
+        label: 'history'
+    },
+    {
+        title: "Developers",
+        href: "/dashboard/developers",
+        icon: "developers",
+        label: "developers",
+    },    {
+        title: "Settings",
+        href: "/dashboard/settings",
+        icon: "settings",
+        label: "settings",
+    },
+    {
+        title: 'Plan & Billing',
+        href: '/dashboard/billing',
+        icon: 'credit_card',
+        label: 'credit_card'
+    },
+  ];
   
