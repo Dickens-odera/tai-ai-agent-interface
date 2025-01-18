@@ -41,17 +41,13 @@ export default function Header() {
         <NavLink href="/#pricing">Pricing</NavLink>
         <NavLink href="/#pricing">Company</NavLink>
         <SignedIn>
-          <NavLink href="/dashboard">Portfolio</NavLink>
+          <NavLink href="/dashboard">Dashboard</NavLink>
         </SignedIn>
       </div>
 
       <div className="flex lg:justify-end lg:flex-1">
         <SignedIn>
-          <div className="flex gap-2 items-center">
-            <NavLink href="/dashboard">Dashboard</NavLink>
-            {/** Profile */}
-            <UserButton afterSwitchSessionUrl="/" showName={false}/>
-          </div>
+          <UserButton afterSwitchSessionUrl="/" showName={false}/>
         </SignedIn>
 
         <SignedOut>
