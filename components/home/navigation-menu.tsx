@@ -18,46 +18,46 @@ import { SignedIn } from "@clerk/nextjs"
 const components: { title: string; href: string; description: string }[] = [
   {
     title: "About",
-    href: "#",
+    href: "/#",
     description:
       "Coming Soon.",
   },
   {
     title: "Legal",
-    href: "#",
+    href: "/#",
     description:
       "Coming Soon.",
   },
   {
     title: "Privacy Policy",
-    href: "#",
+    href: "/#",
     description:
       "Coming Soon.",
   },
   {
     title: "EagleAi Token",
-    href: "#",
+    href: "/#",
     description:
       "Coming Soon.",
   },
   {
     title: "Products",
-    href: "#",
+    href: "/#",
     description: "Coming Soon.",
   },
   {
     title: "Light Paper",
-    href: "#",
+    href: "/#",
     description: "Coming Soon.",
   },
   {
     title: "Partner Portal",
-    href: "#",
+    href: "/#",
     description: "Coming Soon.",
   },
   {
     title: "Investor Portal",
-    href: "#",
+    href: "/#",
     description: "Coming Soon.",
   },
 ]
@@ -67,14 +67,14 @@ export function NavigationMenuDemo() {
     <NavigationMenu>
       <NavigationMenuList>
       <NavigationMenuItem>
-            <Link href="#how-it-works" legacyBehavior passHref>
+            <Link href="/#how-it-works" legacyBehavior passHref>
                 <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
                     How It Works
                 </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
-            <Link href="#pricing" legacyBehavior passHref>
+            <Link href="/#pricing" legacyBehavior passHref>
                 <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
                     Pricing
                 </NavigationMenuLink>
@@ -89,7 +89,7 @@ export function NavigationMenuDemo() {
                     {/* <NavLink href="/">Test Link</NavLink> */}
                   <a
                     className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
-                    href="#"
+                    href="/#"
                   >
                     
                     <div className="mb-2 mt-4 text-lg font-medium">
@@ -101,16 +101,16 @@ export function NavigationMenuDemo() {
                   </a>
                 </NavigationMenuLink>
               </li>
-              <ListItem href="#" title="Trade Agent">
+              <ListItem href="/#" title="Trade Agent">
                 Coming Soon.
               </ListItem>
-              <ListItem href="#" title="Market Analyst Agent">
+              <ListItem href="/#" title="Market Analyst Agent">
                 Coming Soon.
               </ListItem>
-              <ListItem href="#" title="Sentiment Analyst Agent">
+              <ListItem href="/#" title="Sentiment Analyst Agent">
                 Coming Soon.
               </ListItem>
-              <ListItem href="#" title="Portfolio Tracker Agent">
+              <ListItem href="/#" title="Portfolio Tracker Agent">
                 Coming Soon.
               </ListItem>
             </ul>
@@ -133,7 +133,7 @@ export function NavigationMenuDemo() {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-            <Link href="#" legacyBehavior passHref>
+            <Link href="/#" legacyBehavior passHref>
                 <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
                     Developers
                 </NavigationMenuLink>
