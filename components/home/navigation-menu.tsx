@@ -4,7 +4,6 @@ import * as React from "react"
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
-//import { Icons } from "@/components/icons"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -15,23 +14,6 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
 import { SignedIn } from "@clerk/nextjs"
-
-const NavLink = ({
-    href,
-    children,
-  }: {
-    href: string;
-    children: React.ReactNode;
-  }) => {
-    return (
-      <Link
-        href={href}
-        className="transition-colors duration-200 text-gray-600 hover:text-orange-500"
-      >
-        {children}
-      </Link>
-    );
-  };
 
 const components: { title: string; href: string; description: string }[] = [
   {
