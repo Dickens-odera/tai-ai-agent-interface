@@ -1,6 +1,6 @@
 'use client'
 
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 import { NavigationMenuDemo } from "./navigation-menu";
@@ -27,11 +27,12 @@ export default function Header() {
   const scrollPosition = useScrollPosition()
 
   return (
-    <nav className={`sticky top-0 z-50 transition-shadow container flex items-center justify-between px-8 py-4  
-    mx-auto ${scrollPosition > 0 ? 'border-b rounded-lg shadow-lg bg-opacity-70 backdrop-blur-3xl backdrop-filter': 'shadow-none'}`}>
+    <nav className={`sticky top-0 z-50 transition-shadow  flex items-center justify-between px-8 py-4  bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]
+    mx-auto ${scrollPosition > 0 ? 'rounded-lg shadow-lg bg-opacity-70 backdrop-blur-3xl backdrop-filter': 'shadow-none'}`}>
+      <div className="flex container items-center justify-center mx-auto">
       <div className="flex lg:flex-1">
         <NavLink href="/">
-          <span className="flex items-center gap-2 shrink-0">
+          <span className="flex items-center gap-2 shrink-0 ">
             <Image
               src="/favicon.ico"
               alt="EagleAI Logo"
@@ -44,10 +45,10 @@ export default function Header() {
         </NavLink>
       </div>
       <div className="flex lg:justify-center gap-2 lg:gap-12 lg:items-center">
-        <NavLink href="/#how-it-works">How It Works</NavLink>
+        {/* <NavLink href="/#how-it-works">How It Works</NavLink>
         
-        <NavLink href="/#pricing">Pricing</NavLink>
-        {/* <NavLink href="/#pricing">Company</NavLink> */}
+        <NavLink href="/#pricing">Pricing</NavLink> */}
+        
         <NavigationMenuDemo />
       </div>
 
@@ -57,11 +58,16 @@ export default function Header() {
         </SignedIn>
 
         <SignedOut>
+          <SignUpButton>
+            <NavLink href="/sign-up">Sign Up</NavLink>
+          </SignUpButton>
           <SignInButton>
             <NavLink href="/sign-in">Sign In</NavLink>
           </SignInButton>
         </SignedOut>
       </div>
+      </div>
+
     </nav>
   );
 }

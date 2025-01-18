@@ -43,7 +43,7 @@ export default async function DashboardLayout({
           </div>
           </ThemeProvider> */}
    
-    <DashboardHeader />
+          <DashboardHeader />
           <div 
             className="flex h-screen overflow-hidden"
             //bg-gradient-to-r from-[#69e4de] via-[#FDC707] to-[#F00FDA] text-white bg-[#4B49AC]/5

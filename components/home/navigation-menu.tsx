@@ -84,6 +84,20 @@ export function NavigationMenuDemo() {
   return (
     <NavigationMenu>
       <NavigationMenuList>
+      <NavigationMenuItem>
+            <Link href="#how-it-works" legacyBehavior passHref>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
+                    How It Works
+                </NavigationMenuLink>
+            </Link>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+            <Link href="#pricing" legacyBehavior passHref>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
+                    Pricing
+                </NavigationMenuLink>
+            </Link>
+        </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuTrigger className="transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500">Agents</NavigationMenuTrigger>
           <NavigationMenuContent>
@@ -142,17 +156,17 @@ export function NavigationMenuDemo() {
                     Developers
                 </NavigationMenuLink>
             </Link>
-            </NavigationMenuItem>
+        </NavigationMenuItem>
         <SignedIn>
             <NavigationMenuItem>
             <Link href="/dashboard" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 hover:text-orange-500
+                    text-purple-600`}>
                     Dashboard
                 </NavigationMenuLink>
             </Link>
             </NavigationMenuItem>
         </SignedIn>
-
       </NavigationMenuList>
     </NavigationMenu>
   )

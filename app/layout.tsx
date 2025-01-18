@@ -53,7 +53,7 @@ export default function RootLayout({
             fontSans.variable
           )}
         >
-           <Header />
+           {/* <Header /> */}
               <main>{children}</main>
             <Toaster />
         </body>
