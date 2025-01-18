@@ -53,6 +53,12 @@ const components: { title: string; href: string; description: string }[] = [
       "Coming Soon.",
   },
   {
+    title: "EagleAi Token",
+    href: "#",
+    description:
+      "Coming Soon.",
+  },
+  {
     title: "Products",
     href: "#",
     description: "Coming Soon.",
@@ -79,7 +85,7 @@ export function NavigationMenuDemo() {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="transition-colors duration-200 text-gray-600 hover:text-orange-500">Agents</NavigationMenuTrigger>
+          <NavigationMenuTrigger className="transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500">Agents</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
               <li className="row-span-4">
@@ -115,7 +121,7 @@ export function NavigationMenuDemo() {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="transition-colors duration-200 text-gray-600 hover:text-orange-500">Company</NavigationMenuTrigger>
+          <NavigationMenuTrigger className="transition-colors duration-200 text-gray-600 hover:text-orange-500 bg-inherit">Company</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
               {components.map((component) => (
@@ -132,7 +138,7 @@ export function NavigationMenuDemo() {
         </NavigationMenuItem>
         <NavigationMenuItem>
             <Link href="#" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors duration-200 text-gray-600 hover:text-orange-500`}>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
                     Developers
                 </NavigationMenuLink>
             </Link>
@@ -140,7 +146,7 @@ export function NavigationMenuDemo() {
         <SignedIn>
             <NavigationMenuItem>
             <Link href="/dashboard" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors duration-200 text-gray-600 hover:text-orange-500`}>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
                     Dashboard
                 </NavigationMenuLink>
             </Link>

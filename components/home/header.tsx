@@ -1,7 +1,10 @@
+'use client'
+
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 import { NavigationMenuDemo } from "./navigation-menu";
+import { useScrollPosition } from "@/hooks/use-scroll-position";
 
 const NavLink = ({
   href,
@@ -13,7 +16,7 @@ const NavLink = ({
   return (
     <Link
       href={href}
-      className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors duration-200 text-gray-600 hover:text-orange-500 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
+      className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 text-gray-600 hover:text-orange-500 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
     >
       {children}
     </Link>
@@ -21,8 +24,11 @@ const NavLink = ({
 };
 
 export default function Header() {
+  const scrollPosition = useScrollPosition()
+
   return (
-    <nav className="container flex items-center justify-between px-8 py-4 mx-auto">
+    <nav className={`sticky top-0 z-50 transition-shadow container flex items-center justify-between px-8 py-4  
+    mx-auto ${scrollPosition > 0 ? 'border-b rounded-lg shadow-lg bg-opacity-70 backdrop-blur-3xl backdrop-filter': 'shadow-none'}`}>
       <div className="flex lg:flex-1">
         <NavLink href="/">
           <span className="flex items-center gap-2 shrink-0">
