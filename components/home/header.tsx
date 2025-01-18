@@ -1,10 +1,27 @@
 'use client'
 
-import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, SignInButton, SignOutButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 import { NavigationMenuDemo } from "./navigation-menu";
 import { useScrollPosition } from "@/hooks/use-scroll-position";
+import { useClientMediaQuery } from '@/hooks/use-client-media-query';
+import { DashboardNav } from "@/components/layout/dashboard-nav";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { navItems } from "@/lib/constants";
+import { MenuIcon } from "lucide-react";
+import { useState } from "react";
+import logo from '@/app/assets/logo/android-chrome-192x192.png'
+import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu"
 
 const NavLink = ({
   href,
@@ -25,7 +42,9 @@ const NavLink = ({
 
 export default function Header() {
   const scrollPosition = useScrollPosition()
-
+  const isMobile = useClientMediaQuery('(max-width: 600px)')
+  const [open, setOpen] = useState(false);
+  
   return (
     <nav className={`sticky top-0 z-50 transition-shadow  flex items-center justify-between px-8 py-4  bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]
     mx-auto ${scrollPosition > 0 ? 'rounded-lg shadow-lg bg-opacity-70 backdrop-blur-3xl backdrop-filter': 'shadow-none'}`}>
@@ -48,13 +67,28 @@ export default function Header() {
         {/* <NavLink href="/#how-it-works">How It Works</NavLink>
         
         <NavLink href="/#pricing">Pricing</NavLink> */}
-        
-        <NavigationMenuDemo />
-      </div>
+        {
+          isMobile  ? (
+            <>
+            <div className="flex flex-row items-center justify-between gap-2">
+            <div className="flex lg:justify-end lg:flex-1">
+            <SignedIn>
+            <div className="flex flex-row items-center justify-between gap-2">
+              <NavigationMenu>
+                <NavigationMenuList>
+                <NavigationMenuItem>
+                  <Link href="/dashboard" legacyBehavior passHref>
+                      <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 hover:text-orange-500
+                          text-purple-600`}>
+                          Dashboard
+                      </NavigationMenuLink>
+                  </Link>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
 
-      <div className="flex lg:justify-end lg:flex-1">
-        <SignedIn>
-          <UserButton afterSwitchSessionUrl="/" showName={false}/>
+              <UserButton afterSwitchSessionUrl="/" showName={false}/>
+            </div>
         </SignedIn>
 
         <SignedOut>
@@ -66,6 +100,74 @@ export default function Header() {
           </SignInButton>
         </SignedOut>
       </div>
+
+      <Sheet open={open} onOpenChange={setOpen}>
+            <VisuallyHidden.Root>
+              <SheetTitle>
+                Sidebar
+              </SheetTitle>
+          </VisuallyHidden.Root>
+          <SheetTrigger asChild>
+            <MenuIcon />
+          </SheetTrigger>
+          <SheetContent side="left" className="!px-0">
+            <div className="space-y-4 py-4">
+              <div className="px-3 py-2">
+                <div className="flex flex-row gap-0 items-center justify-start">
+                  <Image 
+                  src={logo.src}
+                  height={28}
+                  width={28}
+                  alt={'eagle-ai-logo'}  
+                  className="dark:h-10 dark:w-h-10"
+                  />
+                  <h2 className="mb-2 px-2 text-lg font-semibold tracking-tight">
+                      EagleAI
+                  </h2>
+                </div>
+                <div className="space-y-1">
+                  <SignedIn>
+                    <DashboardNav items={navItems} setOpen={setOpen} />
+                  </SignedIn>
+                 <SignedOut>
+                  <p>Nav Coming Soon</p>
+                 </SignedOut>
+                 
+                </div>
+                
+              </div>
+            </div>
+          </SheetContent>
+        </Sheet>
+            </div>
+
+            </>
+          ): (
+              <>
+
+                <NavigationMenuDemo />
+              </>
+          )
+        }
+        {/* <NavigationMenuDemo /> */}
+      </div>
+
+      {
+        !isMobile && (
+          <>
+          <div className="flex lg:justify-end lg:flex-1">
+        <SignedOut>
+          <SignUpButton>
+            <NavLink href="/sign-up">Sign Up</NavLink>
+          </SignUpButton>
+          <SignInButton>
+            <NavLink href="/sign-in">Sign In</NavLink>
+          </SignInButton>
+        </SignedOut>
+      </div>
+          </>
+        )
+      }
       </div>
 
     </nav>
