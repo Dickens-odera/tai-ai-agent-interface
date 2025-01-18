@@ -8,7 +8,7 @@ import { useScrollPosition } from "@/hooks/use-scroll-position";
 import { useClientMediaQuery } from '@/hooks/use-client-media-query';
 import { DashboardNav } from "@/components/layout/dashboard-nav";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { navItems } from "@/lib/constants";
+import { homePageMobileNavItems, navItems } from "@/lib/constants";
 import { MenuIcon } from "lucide-react";
 import { useState } from "react";
 import logo from '@/app/assets/logo/android-chrome-192x192.png'
@@ -22,8 +22,10 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
+import MainMobileNav from "../mobile-nav";
+import { Separator } from "@radix-ui/react-separator";
 
-const NavLink = ({
+export const NavLink = ({
   href,
   children,
 }: {
@@ -77,7 +79,9 @@ export default function Header() {
               <NavigationMenu>
                 <NavigationMenuList>
                 <NavigationMenuItem>
-                  <Link href="/dashboard" legacyBehavior passHref>
+                  <Link 
+                  
+                    href="/dashboard" legacyBehavior passHref>
                       <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 hover:text-orange-500
                           text-purple-600`}>
                           Dashboard
@@ -89,7 +93,7 @@ export default function Header() {
 
               <UserButton afterSwitchSessionUrl="/" showName={false}/>
             </div>
-        </SignedIn>
+          </SignedIn>
 
         <SignedOut>
           <SignUpButton>
@@ -113,28 +117,21 @@ export default function Header() {
           <SheetContent side="left" className="!px-0">
             <div className="space-y-4 py-4">
               <div className="px-3 py-2">
-                <div className="flex flex-row gap-0 items-center justify-start">
-                  <Image 
-                  src={logo.src}
-                  height={28}
-                  width={28}
-                  alt={'eagle-ai-logo'}  
-                  className="dark:h-10 dark:w-h-10"
-                  />
-                  <h2 className="mb-2 px-2 text-lg font-semibold tracking-tight">
-                      EagleAI
-                  </h2>
-                </div>
+              <span className="flex items-center gap-2 shrink-0 ">
+            <Image
+              src="/favicon.ico"
+              alt="EagleAI Logo"
+              width={32}
+              height={32}
+              className="hover:rotate-12 transform transition duration-200 ease-in-out"
+            />
+            <span className="font-extrabold text-lg text-orange-500">Eagle<span className="text-purple-600">AI</span></span>
+          </span>
+          <Separator className="max-xl:my-4 my-1 2xl:my-6 text-gray-500"  color='gray'/>
                 <div className="space-y-1">
-                  <SignedIn>
-                    <DashboardNav items={navItems} setOpen={setOpen} />
-                  </SignedIn>
-                 <SignedOut>
-                  <p>Nav Coming Soon</p>
-                 </SignedOut>
+                  <MainMobileNav items={homePageMobileNavItems} setOpen={setOpen} />
                  
                 </div>
-                
               </div>
             </div>
           </SheetContent>
@@ -164,6 +161,9 @@ export default function Header() {
             <NavLink href="/sign-in">Sign In</NavLink>
           </SignInButton>
         </SignedOut>
+        <SignedIn>
+          <UserButton afterSwitchSessionUrl="/" showName={false}/>
+        </SignedIn>
       </div>
           </>
         )

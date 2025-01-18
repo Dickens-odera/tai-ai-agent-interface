@@ -10,6 +10,7 @@ import logo from '@/app/assets/logo/android-chrome-192x192.png'
 import Image from 'next/image'
 import { Button } from "@/components/ui/button";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import Sidebar from './sidebar';
 
 const NavLink = ({
     href,

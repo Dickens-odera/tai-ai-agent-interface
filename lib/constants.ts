@@ -128,6 +128,39 @@ export interface NavItem {
     description?: string;
   }
 
+export const homePageMobileNavItems: NavItem[] =[
+  {
+    title: "How It Works",
+    href: "#how-it-works",
+    icon: "agent",
+    label: "How It Works"
+  },
+  {
+    title: "Pricing",
+    href: "#pricing",
+    icon: "billing",
+    label: "Pricing"
+  },
+  {
+    title: "Agents",
+    href: "#agents",
+    icon: "agent",
+    label: "agents"
+  },
+  {
+    title: "Company",
+    href: "#company",
+    icon: "bollingerBands",
+    label: "agents"
+  },
+  {
+    title: "Developers",
+    href: "#developers",
+    icon: "developers",
+    label: "developers"
+  }
+];
+
 export const navItems: NavItem[] = [
     {
       title: "Dashboard",

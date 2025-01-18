@@ -9,6 +9,7 @@ import logo from '@/app/assets/logo/android-chrome-192x192.png'
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
+import MainMobileNav from "../mobile-nav";
 
 interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
 
