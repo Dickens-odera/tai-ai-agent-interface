@@ -1,6 +1,7 @@
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
+import { NavigationMenuDemo } from "./navigation-menu";
 
 const NavLink = ({
   href,
@@ -12,7 +13,7 @@ const NavLink = ({
   return (
     <Link
       href={href}
-      className="transition-colors duration-200 text-gray-600 hover:text-orange-500"
+      className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors duration-200 text-gray-600 hover:text-orange-500 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
     >
       {children}
     </Link>
@@ -38,11 +39,10 @@ export default function Header() {
       </div>
       <div className="flex lg:justify-center gap-2 lg:gap-12 lg:items-center">
         <NavLink href="/#how-it-works">How It Works</NavLink>
+        
         <NavLink href="/#pricing">Pricing</NavLink>
-        <NavLink href="/#pricing">Company</NavLink>
-        <SignedIn>
-          <NavLink href="/dashboard">Dashboard</NavLink>
-        </SignedIn>
+        {/* <NavLink href="/#pricing">Company</NavLink> */}
+        <NavigationMenuDemo />
       </div>
 
       <div className="flex lg:justify-end lg:flex-1">
