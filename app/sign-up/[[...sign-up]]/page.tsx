@@ -3,10 +3,10 @@ import { SignUp } from "@clerk/nextjs";
 
 export default function Page() {
   return (
-    <section className="flex justify-center items-center py-16">
+    <main className="flex justify-center items-center py-16 mx-auto w-full inset-0 h-full bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
       <BgGradient>
         <SignUp />
       </BgGradient>
-    </section>
+    </main>
   );
 }
