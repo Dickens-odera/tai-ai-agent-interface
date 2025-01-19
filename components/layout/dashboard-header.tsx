@@ -57,7 +57,24 @@ export default function DashboardHeader() {
             <div className="flex lg:justify-end lg:flex-1">
                 <SignedIn>
                 <div className="flex gap-2 items-center">
-                    <UserButton afterSwitchSessionUrl="/" showName />
+                    <UserButton 
+                      afterSwitchSessionUrl="/" 
+                      showName
+                      userProfileMode='modal'
+                      userProfileProps={{
+                        appearance: {
+                          variables: {
+                            colorBackground: "red",
+                          }
+                        }
+                      }}
+                      appearance={{
+                        variables:{
+                          colorBackground: "#ffffff",
+                          
+                        }
+                      }}
+                       />
                 </div>
                 </SignedIn>
 

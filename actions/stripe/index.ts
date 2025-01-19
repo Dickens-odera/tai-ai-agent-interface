@@ -21,10 +21,11 @@ export const checkoutCreditUnits = async(transaction: CheckoutTransactionParams)
                     quantity: 1
                 }
             ],
+            client_reference_id: "", //user Id from clerk
             metadata: {
                 plan: transaction.plan,
                 credits: transaction.credits,
-                buyerId: transaction.buyerId
+                buyerId: transaction.buyerId //user in this case
             },
             mode: 'payment',
             success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard`,

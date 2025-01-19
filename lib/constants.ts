@@ -193,22 +193,23 @@ export const navItems: NavItem[] = [
         label: 'history'
     },
     {
-        title: "Developers",
-        href: "/dashboard/developers",
-        icon: "developers",
-        label: "developers",
-    },    {
-        title: "Settings",
-        href: "/dashboard/settings",
-        icon: "settings",
-        label: "settings",
+      title: "Settings",
+      href: "/dashboard/settings",
+      icon: "settings",
+      label: "settings",
     },
     {
-        title: 'Plan & Billing',
+        title: 'Plans & Billing',
         href: '/dashboard/billing',
         icon: 'credit_card',
         label: 'credit_card'
     },
+    {
+        title: "Developers",
+        href: "/dashboard/developers",
+        icon: "developers",
+        label: "developers",
+    }
   ];
   
 export interface CheckoutTransactionParams{

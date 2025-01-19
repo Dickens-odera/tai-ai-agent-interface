@@ -8,11 +8,18 @@ export default function Pricing() {
   return (
     <section className="relative overflow-hidden" id="pricing">
       <div className="py-12 lg:py-24 max-w-5xl mx-auto px-12 lg:px-0">
-        <div className="flex items-center justify-center w-full pb-12">
+        <div className="flex items-center justify-center w-full pb-0">
           <h2 className="font-bold text-xl uppercase mb-8 text-orange-600">
             Pricing
           </h2>
         </div>
+        <div className="flex items-center justify-center w-full pb-12">
+        <p 
+            className="text-center px-4 lg:px-0 lg:max-w-4xl mb-10"
+            >
+            Start with a 7 day free trial then upgrade to unlock more trading features with EagleAi based on your needs.
+        </p>
+      </div>
         <div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8">
           {plansMap.map(
             ({ name, price, description, items, id, paymentLink }, idx) => (

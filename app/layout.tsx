@@ -42,7 +42,8 @@ export default function RootLayout({
       },
       layout: {
         socialButtonsPlacement: 'bottom',
-        shimmer: true
+        shimmer: true,
+        socialButtonsVariant: "iconButton"
       }
     }}>
       <html lang="en" suppressHydrationWarning>
