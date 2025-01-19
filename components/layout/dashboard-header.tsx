@@ -61,19 +61,6 @@ export default function DashboardHeader() {
                       afterSwitchSessionUrl="/" 
                       showName
                       userProfileMode='modal'
-                      userProfileProps={{
-                        appearance: {
-                          variables: {
-                            colorBackground: "red",
-                          }
-                        }
-                      }}
-                      appearance={{
-                        variables:{
-                          colorBackground: "#ffffff",
-                          
-                        }
-                      }}
                        />
                 </div>
                 </SignedIn>
