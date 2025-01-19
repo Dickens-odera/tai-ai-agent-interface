@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { Webhook } from "svix";
 import { WebhookEvent } from "@clerk/nextjs/server";
 import { IUser } from "@/lib/shared/interfaces";
-import { createUser } from "@/actions/auth";
+import { createUser, getUserByClerkId, softDeleteUser, updateUser } from "@/actions/auth";
 import { clerkClient } from '@clerk/nextjs/server'
 
 export async function POST(request: NextRequest){
@@ -54,7 +54,6 @@ export async function POST(request: NextRequest){
         const {id, email_addresses, image_url, first_name, last_name, username, created_at, updated_at } = event.data;
 
         const user: IUser = {
-            id: id,
             clerkId: id,
             email: email_addresses[0].email_address,
             username: username!,
@@ -89,5 +88,56 @@ export async function POST(request: NextRequest){
             success: true,
             user: newUser
         })
+    }
+
+    if(eventType === 'user.updated'){
+        const {id, email_addresses, image_url, first_name, last_name, username, created_at, updated_at } = event.data;
+
+        const existingUser = await getUserByClerkId(id);
+
+        if(existingUser == null){
+            const user: IUser = {
+                clerkId: id,
+                email: email_addresses[0].email_address,
+                username: username!,
+                firstName: first_name!,
+                lastName: last_name!,
+                photoUrl: image_url,
+                createdAt: new Date(created_at),
+                deletedAt: null,
+                updatedAt: new Date(updated_at)
+            };
+    
+            const newUser = await createUser(user);
+
+            return NextResponse.json({
+                message: "User created successfully",
+                success: true,
+                user: newUser
+            })
+        }
+
+        await updateUser(id!);
+        
+        return NextResponse.json({
+            message: "Ok",
+            success: true,
+            data: null 
+        })
+    }
+
+    if(eventType === 'user.deleted'){
+        const {id } = event.data;
+        const user = await getUserByClerkId(id!);
+        
+        if(user != null){
+            await softDeleteUser(id!);
+
+            return NextResponse.json({
+                message: "Ok",
+                success: true,
+                data: null
+            })
+        }
     }
 }

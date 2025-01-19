@@ -1,6 +1,5 @@
 
 export interface IUser{
-    id: any;
     clerkId: string;
     email: string;
     username?: string;
