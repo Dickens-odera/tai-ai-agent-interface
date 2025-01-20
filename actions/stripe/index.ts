@@ -11,47 +11,42 @@ import Stripe from 'stripe';
 export const initiatePlanUpgrade = async(
     planParams: StripeCheckoutTransactionParams
 ) =>{
-    try{
-        const user = await currentUser();
+    const user = await currentUser();
 
-        if(!user){
-            return;
-        }
-        
-        const amount = Number(planParams.amount) * 100;
-        const session = await stripe.checkout.sessions.create({
-            line_items: [
-                {
-                    price_data: {
-                        currency: 'usd',
-                        unit_amount: amount,
-                        recurring: {
-                            interval: "month"
-                        },
-                        product_data: {
-                            name: planParams.plan,
-                            description: planParams.description
-                        },
-                    },
-                    quantity: 1
-                }
-            ],
-            client_reference_id: user.id,
-            metadata: {
-                userId: user.id
-            },
-            mode: 'subscription',
-            success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard/billing/success`,
-            cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard/billing`,
-            payment_method_types: ["card"],
-            customer_email : user.emailAddresses[0].emailAddress
-        });
-
-        redirect(session.url!);
-
-    }catch(error){
-        console.log("SOME RRRIRHERE ",error);
+    if(!user){
+        return;
     }
+    
+    const amount = Number(planParams.amount) * 100;
+    const session = await stripe.checkout.sessions.create({
+        line_items: [
+            {
+                price_data: {
+                    currency: 'usd',
+                    unit_amount: amount,
+                    recurring: {
+                        interval: "month"
+                    },
+                    product_data: {
+                        name: planParams.plan,
+                        description: planParams.description
+                    },
+                },
+                quantity: 1
+            }
+        ],
+        client_reference_id: user.id,
+        metadata: {
+            userId: user.id
+        },
+        mode: 'subscription',
+        success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard/billing/success`,
+        cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard/billing`,
+        payment_method_types: ["card"],
+        customer_email : user.emailAddresses[0].emailAddress
+    });
+
+    redirect(`${session.url!}`);
 }
 
 export const storeSubscriptionData = async(

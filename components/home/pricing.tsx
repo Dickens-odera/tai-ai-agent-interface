@@ -89,7 +89,7 @@ export default function Pricing() {
                   <div className="space-y-2 flex items-center justify-center">
                     <Button
                       variant={"link"}
-                      disabled={loading}
+                      disabled={loading && plan.index == index}
                       onClick={() => triggerPlanUpgrade({
                         amount: plan.price,
                         description: plan.description,
@@ -104,7 +104,7 @@ export default function Pricing() {
                       <div
                         className="flex gap-1 items-center"
                       >
-                        {loading && plan.index == planIndex ? "Loading... ": "Get Started "}<ArrowRight size={18} />
+                        Get Started <ArrowRight size={18} />
                       </div>
                     </Button>
                   </div>
