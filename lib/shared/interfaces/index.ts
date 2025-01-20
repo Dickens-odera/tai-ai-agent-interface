@@ -18,3 +18,21 @@ export interface IStripeSubscription{
     stripePriceId?: string;
     stripeCurrentPeriodEnd?: Date;
 }
+
+export interface ISubscriptionPlan{
+    index: Number,
+    id: string;
+    name: string;
+    description: string;
+    price: string;
+    items: Array<String>,
+    paymentLink? : string;
+    priceId?: string;
+}
+
+export interface StripeCheckoutTransactionParams{
+    plan: string;
+    amount: string;
+    userId: string;
+    description: string;
+  }

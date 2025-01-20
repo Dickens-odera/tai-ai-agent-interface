@@ -1,7 +1,9 @@
 import { Icons } from "@/lib/shared/icons";
+import { ISubscriptionPlan } from "@/lib/shared/interfaces";
 
-export const plansMap = [
+export const subscriptionPlans: ISubscriptionPlan[] = [
     {
+      index: 0,
       id: "basic",
       name: "Basic",
       description: "Retail traders starting out or those with basic trading needs.",
@@ -21,6 +23,7 @@ export const plansMap = [
           : "",
     },
     {
+      index: 1,
       id: "pro",
       name: "Pro",
       description: "Active retail traders and small institutional traders looking for advanced tools.",
@@ -43,6 +46,7 @@ export const plansMap = [
           : "",
     },
     {
+        index: 2,
         id: "enterprice",
         name: "Enterprise",
         description: "Institutional investors, hedge funds, or traders requiring advanced features and dedicated support.",
@@ -212,10 +216,3 @@ export const navItems: NavItem[] = [
     }
   ];
   
-export interface CheckoutTransactionParams{
-  plan: string;
-  amount: string;
-  credits: string;
-  buyerId: string;
-  description: string;
-}

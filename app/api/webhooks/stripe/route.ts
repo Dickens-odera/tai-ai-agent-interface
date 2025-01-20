@@ -4,7 +4,7 @@ import Stripe from "stripe";
 
 import { prisma } from "@/lib/prisma";
 import { IStripeSubscription } from "@/lib/shared/interfaces";
-import { storeSubscriptionData } from "@/actions/stripe";
+import { storeSubscriptionData, updateUserSubscription } from "@/actions/stripe";
 
 export async function POST(request: NextRequest){
     const body = await request.text();
@@ -54,17 +54,7 @@ export async function POST(request: NextRequest){
             session.subscription as string
         );
 
-        await prisma.stripeSubscription.update({
-            where: {
-                stripeSubscriptionId: subscription.id
-            },
-            data:{
-              stripePriceId: subscription.items.data[0].price.id,
-              stripeCurrentPeriodEnd: new Date(
-                subscription.current_period_end * 1000
-              )  
-            }
-        });
+        await updateUserSubscription(subscription);
     }
 
     return new Response("Ok", { status: 200 });
