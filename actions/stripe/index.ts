@@ -2,14 +2,14 @@
 
 import { stripe } from '@/lib/helpers/stripe';
 import { prisma } from '@/lib/prisma';
-import { StripeCheckoutTransactionParams, IStripeSubscription } from '@/lib/shared/interfaces';
+import { IStripeCheckoutTransactionParams, IStripeSubscription } from '@/lib/shared/interfaces';
 import { currentUser} from '@clerk/nextjs/server';
 import { StripeSubscription } from '@prisma/client';
 import { redirect } from 'next/navigation';
 import Stripe from 'stripe';
 
 export const initiatePlanUpgrade = async(
-    planParams: StripeCheckoutTransactionParams
+    planParams: IStripeCheckoutTransactionParams
 ) =>{
     const user = await currentUser();
     let session: Stripe.Checkout.Session | null = null;

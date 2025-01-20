@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/helpers/stripe";
 import Stripe from "stripe";
 
-import { prisma } from "@/lib/prisma";
 import { IStripeSubscription } from "@/lib/shared/interfaces";
 import { storeSubscriptionData, updateUserSubscription } from "@/actions/stripe";
 

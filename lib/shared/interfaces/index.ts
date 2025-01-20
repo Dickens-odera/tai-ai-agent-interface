@@ -30,7 +30,7 @@ export interface ISubscriptionPlan{
     priceId?: string;
 }
 
-export interface StripeCheckoutTransactionParams{
+export interface IStripeCheckoutTransactionParams{
     plan: string;
     amount: string;
     userId: string;

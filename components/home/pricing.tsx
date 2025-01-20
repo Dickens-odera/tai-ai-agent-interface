@@ -6,19 +6,19 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { subscriptionPlans } from "@/lib/constants";
 import { useAuth } from "@clerk/nextjs";
-import { redirect } from "next/navigation";
 import { initiatePlanUpgrade } from "@/actions/stripe";
-import { ISubscriptionPlan, StripeCheckoutTransactionParams } from "@/lib/shared/interfaces";
+import { ISubscriptionPlan, IStripeCheckoutTransactionParams } from "@/lib/shared/interfaces";
 import { useRouter } from 'next/navigation'
 
 export default function Pricing() {
     const [loading, setLoading] = useState<boolean>(false);
     const [planIndex, setPlanIndex] = useState<Number|null>(null)
+    
     const { userId } = useAuth();
     const router = useRouter()
 
     const triggerPlanUpgrade = async(
-      plan: StripeCheckoutTransactionParams, 
+      plan: IStripeCheckoutTransactionParams, 
       index: number
     ) =>{
       try{
