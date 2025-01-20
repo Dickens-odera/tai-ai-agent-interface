@@ -97,3 +97,24 @@ export const updateUserSubscription= async(
         }
     });
 }
+
+export const getUserSubscription = async(
+    userId: string
+): Promise<StripeSubscription | null> =>{
+    return await prisma.stripeSubscription.findUnique({
+        where: {
+            userId: userId
+        },
+        select: {
+            stripeSubscriptionId: true,
+            stripeCurrentPeriodEnd: true,
+            stripeCustomerId: true,
+            stripePriceId: true,
+            createdAt: true,
+            deletedAt: true,
+            updatedAt: true,
+            id: true,
+            userId: true
+        }
+    });
+}
