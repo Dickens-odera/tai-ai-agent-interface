@@ -6,7 +6,6 @@ import { StripeCheckoutTransactionParams, IStripeSubscription } from '@/lib/shar
 import { currentUser} from '@clerk/nextjs/server';
 import { StripeSubscription } from '@prisma/client';
 import { redirect } from 'next/navigation';
-import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
 export const initiatePlanUpgrade = async(
@@ -16,13 +15,9 @@ export const initiatePlanUpgrade = async(
         const user = await currentUser();
 
         if(!user){
-            console.log("User not found");
-            return NextResponse.json({
-                messaeg: "Unauthorized",
-                status: 401
-            });
+            return;
         }
-
+        
         const amount = Number(planParams.amount) * 100;
         const session = await stripe.checkout.sessions.create({
             line_items: [
@@ -53,15 +48,9 @@ export const initiatePlanUpgrade = async(
         });
 
         redirect(session.url!);
-        //return NextResponse.redirect(session.url!);
 
     }catch(error){
-        console.log(error);
-        return NextResponse.json({
-            message: "Error creating subscription",
-            status: 500,
-            data: ""
-        })
+        console.log("SOME RRRIRHERE ",error);
     }
 }
 
