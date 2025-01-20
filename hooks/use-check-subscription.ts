@@ -1,16 +1,16 @@
 import { getUserSubscription } from "@/actions/stripe";
-import { useAuth } from "@clerk/nextjs";
+import { currentUser } from "@clerk/nextjs/server";
 
 const DAY_IN_MS = 86_400_000;
 
 export const useCheckActiveSubscription = async() =>{
-    const {userId} = useAuth();
+    const user = await currentUser();
 
-    if(!userId){
+    if(!user){
         return false;
     }
 
-    const subscription = await getUserSubscription(userId);
+    const subscription = await getUserSubscription(user.id);
 
     if(!subscription || subscription == null){
         return false;
