@@ -17,9 +17,13 @@ export default function Pricing() {
     const { userId } = useAuth();
     const router = useRouter()
 
-    const triggerPlanUpgrade = async(plan: StripeCheckoutTransactionParams) =>{
+    const triggerPlanUpgrade = async(
+      plan: StripeCheckoutTransactionParams, 
+      index: number
+    ) =>{
       try{
-        
+        setPlanIndex(index);
+
         if(!userId){
           router.push('/sign-in');
         }
@@ -29,7 +33,7 @@ export default function Pricing() {
         await initiatePlanUpgrade(plan);
 
       }catch(error){
-        console.log("Stripe error", error);
+        console.log("Failed to initiate stripe checkout", error);
       }finally{
         setLoading(false);
       }
@@ -89,13 +93,13 @@ export default function Pricing() {
                   <div className="space-y-2 flex items-center justify-center">
                     <Button
                       variant={"link"}
-                      disabled={loading && plan.index == index}
+                      disabled={loading && plan.index == planIndex}
                       onClick={() => triggerPlanUpgrade({
                         amount: plan.price,
                         description: plan.description,
                         userId: userId!,
                         plan: plan.name
-                      })}
+                      }, index)}
                       className={cn(
                         "border-2 rounded-full flex gap-2 bg-black text-gray-100 hover:no-underline w-full",
                         plan.id === "pro" && "bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 px-4"
@@ -104,7 +108,7 @@ export default function Pricing() {
                       <div
                         className="flex gap-1 items-center"
                       >
-                        Get Started <ArrowRight size={18} />
+                        { planIndex == index ? "Loading...": "Gest Started"} <ArrowRight size={18} />
                       </div>
                     </Button>
                   </div>
