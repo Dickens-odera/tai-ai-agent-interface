@@ -1,9 +1,16 @@
 import { Badge } from '@/components/ui/badge'
 import { useCheckActiveSubscription } from '@/hooks/use-check-subscription'
 import React from 'react'
+import { currentUser } from "@clerk/nextjs/server";
+import { redirect } from 'next/navigation';
 
 export default async function BillingHome() {
-  const isSubscribed = await useCheckActiveSubscription();
+  const user = await currentUser();
+  if(!user){
+    redirect("/sign-in");
+  }
+
+  const isSubscribed = await useCheckActiveSubscription(user.id);
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">

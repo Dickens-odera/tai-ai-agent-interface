@@ -6,14 +6,15 @@ import { usePathname } from "next/navigation";
 import { Icons } from "@/lib/shared/icons";
 import { cn } from "@/lib/utils";
 import { NavItem } from "@/lib/constants";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import {Separator} from '@/components/ui/separator'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../ui/card";
 import { Button } from "../ui/button";
 import Image from "next/image";
 import Logo from '@/app/assets/logo/apple-touch-icon.png';
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, SignInButton, useAuth, UserButton } from "@clerk/nextjs";
 import { useClientMediaQuery } from '@/hooks/use-client-media-query';
+import { useCheckActiveSubscription } from "@/hooks/use-check-subscription";
 
 interface DashboardNavProps {
   items: NavItem[];
@@ -39,10 +40,24 @@ const NavLink = ({
 export function DashboardNav({ items, setOpen }: DashboardNavProps) {
   const path = usePathname();
   const isMobile = useClientMediaQuery('(max-width: 600px)')
+  const [isSubScribed, setIsSubscribed] = useState<boolean>(false);
+  const [isCheckingSubscription, setIsCheckingSubscription] = useState<boolean>(true);
+
+  const {userId} = useAuth();
 
   if (!items?.length) {
     return null;
   }
+
+  const checkSubscription = async() =>{
+    const hasActiveSubscrition = await useCheckActiveSubscription(userId!);
+    setIsSubscribed(hasActiveSubscrition);
+    setIsCheckingSubscription(false);
+  }
+
+  useEffect(() =>{
+    checkSubscription();
+  },[userId])
 
   return (
     <nav className="grid items-start gap-1 2xl:gap-2">
@@ -109,46 +124,53 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
         {/* <LogOut className=" group flex items-center rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground mr-2 h-4 w-4"/>  <span>Sign Out</span> */}
         {/* <Separator className="my-3" /> */}
 
-        <Card
-          //className="bg-muted/50 relative mt-8 flex flex-col justify-center items-center"
-          className="mt-8 flex flex-col justify-center items-center bg-[#000000] text-white shadow-inner bg-opacity-100"
-        >
-              <CardHeader 
-                //className="mt-8 flex justify-center items-center pb-2"
+        {
+          !isCheckingSubscription && !isSubScribed && (
+            <>
+            <Card
+                  //className="bg-muted/50 relative mt-8 flex flex-col justify-center items-center"
+                  className="mt-8 flex flex-col justify-center items-center bg-[#000000] text-white shadow-inner bg-opacity-100"
                 >
-                <CardTitle className="relative grid gap-4 place-items-center font-bold">
-                   <span 
-                        className='bg-white w-auto h-auto overflow-hidden text-white font-semibold rounded-full'
+                      <CardHeader 
+                        //className="mt-8 flex justify-center items-center pb-2"
                         >
-                            <Image
-                              src={Logo.src}
-                              alt='eagle-ai-logo'
-                              className="absolute -top-12 left-12 right-12 bottom-0 w-12 h-12 content-center aspect-square object-cover rounded-full"
-                              width={60}
-                              height={60}
-                            />
-                    </span> 
-                    <span
-                        className='text-white font-bold'
-                    >
-                        Get More Units
-                    </span>
-                </CardTitle>
-             
-              </CardHeader>
+                        <CardTitle className="relative grid gap-4 place-items-center font-bold">
+                          <span 
+                                className='bg-white w-auto h-auto overflow-hidden text-white font-semibold rounded-full'
+                                >
+                                    <Image
+                                      src={Logo.src}
+                                      alt='eagle-ai-logo'
+                                      className="absolute -top-12 left-12 right-12 bottom-0 w-12 h-12 content-center aspect-square object-cover rounded-full"
+                                      width={60}
+                                      height={60}
+                                    />
+                            </span> 
+                            <span
+                                className='text-white font-bold'
+                            >
+                                Get More Units
+                            </span>
+                        </CardTitle>
+                    
+                      </CardHeader>
 
-              <CardContent className="text-center pb-2 text-gray-400 text-sm">
-                <p>
-                  Upgrade to Pro to enjoy more features
-                </p>
-              </CardContent>
+                      <CardContent className="text-center pb-2 text-gray-400 text-sm">
+                        <p>
+                          Upgrade to Pro to enjoy more features
+                        </p>
+                      </CardContent>
 
-              <CardFooter>
-                  <Button className="w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">
-                    <Link href="/#pricing">Upgrade</Link>
-                  </Button>
-              </CardFooter>
-        </Card>
+                      <CardFooter>
+                          <Button className="w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">
+                            <Link href="/#pricing">Upgrade</Link>
+                          </Button>
+                      </CardFooter>
+            </Card>
+            </>
+          )
+        }
+
     </nav>
   );
 }
