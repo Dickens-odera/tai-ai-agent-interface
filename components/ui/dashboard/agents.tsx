@@ -17,7 +17,7 @@ export const INITIAL_QUESTIONS = [
     },
     {
       content:
-        "Show me some market charts and derive meanigful statistical data from the response.",
+        "Show me some market charts and derive meaningful statistical data from the response.",
     },
     {
       content: "What is the sentiment out there on Bitcoin?",
