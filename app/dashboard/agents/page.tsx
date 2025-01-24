@@ -1,8 +1,10 @@
+import AgentList from '@/components/ui/dashboard/agent-list'
+import AgentPage from '@/components/ui/dashboard/agents'
 import React from 'react'
 
 function Agents() {
   return (
-    <div>Agents</div>
+    <AgentPage />
   )
 }
 

@@ -36,7 +36,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider appearance={{
+    <ClerkProvider 
+    waitlistUrl="/waitlist"
+    appearance={{
       variables: {
         colorPrimary: '#f97316'
       },

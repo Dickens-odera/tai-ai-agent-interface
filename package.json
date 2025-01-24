@@ -9,9 +9,13 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^1.1.1",
     "@clerk/nextjs": "^6.9.11",
     "@headlessui/react": "^2.2.0",
     "@heroicons/react": "^2.2.0",
+    "@langchain/core": "^0.3.33",
+    "@langchain/openai": "^0.3.17",
+    "@lightningchart/lcjs": "^6.1.2",
     "@prisma/client": "^6.2.1",
     "@radix-ui/react-avatar": "^1.1.2",
     "@radix-ui/react-dialog": "^1.1.4",
@@ -24,10 +28,14 @@
     "@radix-ui/react-tooltip": "^1.1.6",
     "@radix-ui/react-visually-hidden": "^1.1.1",
     "@stripe/stripe-js": "^5.5.0",
+    "@tabler/icons-react": "^3.29.0",
     "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "ai": "^4.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "langchain": "^0.3.12",
     "lucide-react": "^0.471.1",
+    "markdown-to-jsx": "^7.7.3",
     "next": "15.1.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -35,7 +43,8 @@
     "stripe": "^17.5.0",
     "svix": "^1.45.1",
     "tailwind-merge": "^2.6.0",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^3.24.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
