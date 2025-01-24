@@ -25,7 +25,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EagleAI | Gain the edge in crypto trading with AI-powered crypto trading and market insights.",
+  title: "TaiAI | Gain the edge in crypto trading with AI-powered crypto trading and market insights.",
   description: "Gain the edge in crypto trading with AI-powered insights.",
   keywords: "AI, crypto, crypto-trading"
 };

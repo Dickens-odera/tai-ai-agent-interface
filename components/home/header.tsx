@@ -61,7 +61,7 @@ export default function Header() {
               height={32}
               className="hover:rotate-12 transform transition duration-200 ease-in-out"
             />
-            <span className="font-extrabold text-lg text-orange-500">Eagle<span className="text-purple-600">AI</span></span>
+            <span className="font-extrabold text-lg text-orange-500">Tai<span className="text-purple-600">AI</span></span>
           </span>
         </NavLink>
       </div>
@@ -125,7 +125,7 @@ export default function Header() {
               height={32}
               className="hover:rotate-12 transform transition duration-200 ease-in-out"
             />
-            <span className="font-extrabold text-lg text-orange-500">Eagle<span className="text-purple-600">AI</span></span>
+            <span className="font-extrabold text-lg text-orange-500">Tai<span className="text-purple-600">AI</span></span>
           </span>
           <Separator className="max-xl:my-4 my-1 2xl:my-6 text-gray-500"  color='gray'/>
                 <div className="space-y-1">

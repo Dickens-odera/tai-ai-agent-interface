@@ -51,7 +51,7 @@ export default function Pricing() {
         <p 
             className="text-center px-4 lg:px-0 lg:max-w-4xl mb-10"
             >
-            Start with a 7 day free trial then upgrade to unlock more trading features with EagleAi based on your needs.
+            Start with a 7 day free trial then upgrade to unlock more trading features with TaiAI as per your trading and market needs.
         </p>
       </div>
         <div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8">

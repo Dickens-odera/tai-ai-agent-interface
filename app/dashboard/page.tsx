@@ -14,11 +14,11 @@ export default function Dashboard() {
       </Badge> */}
 
       <h2 className="capitalize text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-        Start exploring EagleAI
+        Start exploring TaiAI
       </h2>
 
       <p className="mt-2 text-lg leading-8 text-gray-600 max-w-2xl text-center">
-        Get ahead of the rest, make sound trading decisions faster, elevate your crypto portfolio with EagleAI agent.
+        Get ahead of the rest, make sound trading decisions faster, elevate your crypto portfolio with TaiAI agent.
       </p>
 
       <div className='flex items-center justify-center'>

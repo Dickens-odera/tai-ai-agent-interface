@@ -35,7 +35,7 @@ const components: { title: string; href: string; description: string }[] = [
       "Coming Soon.",
   },
   {
-    title: "EagleAi Token",
+    title: "TaiAi Token",
     href: "/#",
     description:
       "Coming Soon.",
@@ -93,10 +93,10 @@ export function NavigationMenuDemo() {
                   >
                     
                     <div className="mb-2 mt-4 text-lg font-medium">
-                      EagleAi Agents
+                      TaiAi Agents
                     </div>
                     <p className="text-sm leading-tight text-muted-foreground">
-                      EagleAI agent comes with an array of helper agents for your use-cases
+                      Tai comes with an array of helper agents for your use-cases
                     </p>
                   </a>
                 </NavigationMenuLink>

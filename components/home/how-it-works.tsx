@@ -29,7 +29,8 @@ export default function HowItWorks() {
         <p 
             className="text-center px-4 lg:px-0 lg:max-w-4xl mb-24"
             >
-            Eagle AI ensures seamless, intelligent, and efficient trade execution through a structured process that combines AI-driven market analysis, automation, and real-time market execution.        
+            Tai AI agent ensures seamless, intelligent, and efficient trade execution through a structured process that 
+            combines AI-driven market analysis, automation, real-time trade execution, portfolio management, risk management and advanced technical analysis of the crypto markets.       
         </p>
       </div>
 
@@ -42,7 +43,7 @@ export default function HowItWorks() {
             className="text-center font-medium">
           Market Analysis & Trade Opportunity Detection
           </p>
-          <p className="text-md text-start">Eagle AI continuously scans price movements, order books, volume trends, and sentiment indicators from news, social media, and on-chain data. Using AI-driven algorithms, it identifies high-probability trading opportunities based on:</p>
+          <p className="text-md text-start">Tai continuously scans price movements, order books, volume trends, and sentiment indicators from news, social media, and on-chain data. Using AI-driven algorithms, it identifies high-probability trading opportunities based on:</p>
           <ul className="space-y-2.5 leading-relaxed text-base flex-1">
             <li className="flex items-center gap-2">
                 <CheckIcon size={18}></CheckIcon>
@@ -76,7 +77,7 @@ export default function HowItWorks() {
           <p className="text-center font-medium">
             Strategy Matching & Trade Signal Generation
           </p>
-          <p className="text-md text-start">Once a trading opportunity is detected, Eagle AI evaluates it against your configured trading preferences, including:</p>
+          <p className="text-md text-start">Once a trading opportunity is detected, Tai evaluates it against your configured trading preferences, including:</p>
           <ul className="space-y-2.5 leading-relaxed text-base flex-1">
             <li className="flex items-center gap-2">
                 <CheckIcon size={18}></CheckIcon>
@@ -95,7 +96,7 @@ export default function HowItWorks() {
                 <span> Market conditions (liquidity, volatility)</span>
             </li>
             </ul>
-            <p>Eagle AI ensures that every trade aligns with your objectives before executing.</p>
+            <p>Tai ensures that every trade aligns with your objectives before executing.</p>
         </div>
         {/* {
             !isMobile ? (
@@ -116,7 +117,7 @@ export default function HowItWorks() {
           <p className="text-center font-medium">
           Automated Trade Execution with Precision
           </p>
-          <p className="text-md text-start">Eagle AI connects securely to your linked exchange account (e.g., Binance) via API. Once a trade is confirmed:</p>
+          <p className="text-md text-start">Tai connects securely to your linked exchange account (e.g., Binance). Once a trade is confirmed:</p>
           <ul className="space-y-2.5 leading-relaxed text-base flex-1">
             <li className="flex items-center gap-2">
                 <CheckIcon size={18}></CheckIcon>
@@ -152,7 +153,7 @@ export default function HowItWorks() {
           <p className="text-center font-medium">
           Post-Trade Analysis & Optimization
           </p>
-          <p className="text-md text-start">Eagle AI continuously tracks trade performance and provides actionable insights to improve future decisions:</p>
+          <p className="text-md text-start">Tai continuously tracks trade performance and provides actionable insights to improve future decisions:</p>
           <ul className="space-y-2.5 leading-relaxed text-base flex-1">
             <li className="flex items-center gap-2">
                 <CheckIcon size={18}></CheckIcon>
@@ -167,7 +168,7 @@ export default function HowItWorks() {
                 <span> Portfolio management: Optimizes asset allocation for long-term growth.</span>
             </li>
             </ul>
-            <p>This ensures that Eagle AI not only executes trades but also helps you evolve and refine your trading strategies over time.</p>
+            <p>This ensures that Tai not only executes trades but also helps you evolve and refine your trading strategies over time.</p>
         </div>
       </div>
     </section>

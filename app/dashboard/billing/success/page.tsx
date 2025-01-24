@@ -11,7 +11,7 @@ function BillingSSucess() {
           </h2>
     
           <p className="mt-2 text-lg leading-8 text-gray-600 max-w-2xl text-center">
-            Thank you for the subscription. You now have the power to get started with EagleAI and explore more fun and interesting features.
+            Thank you for the subscription. You now have the power to get started with TaiAI and explore more fun and interesting features.
           </p>
 
         <div className='flex items-center justify-center'>
