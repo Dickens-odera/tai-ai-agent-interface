@@ -2,6 +2,7 @@
 
 import { BrainIcon, MoveRight, ChartSpline, MoveDown, CheckIcon, Rocket, ChartCandlestick, Cog    } from "lucide-react";
 import { useClientMediaQuery } from '@/hooks/use-client-media-query';
+import { motion } from "framer-motion"
 
 export default function HowItWorks() {
     const isMobile = useClientMediaQuery('(max-width: 600px)')
