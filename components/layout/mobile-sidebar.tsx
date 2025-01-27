@@ -40,7 +40,7 @@ export function MobileSidebar({ className }: SidebarProps) {
                 className="dark:h-10 dark:w-h-10"
                 />
                 <h2 className="mb-2 px-2 text-lg font-semibold tracking-tight">
-                    EagleAI
+                    TaiAI
                 </h2>
               </div>
               <div className="space-y-1">

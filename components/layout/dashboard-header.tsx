@@ -46,7 +46,7 @@ export default function DashboardHeader() {
               alt={'eagle-ai-logo'}  
               className="dark:h-10 dark:w-h-10"
             />
-              <p className="font-extrabold text-lg text-orange-500">Eagle<span className="text-purple-600">AI</span></p>
+              <p className="font-extrabold text-lg text-orange-500">Tai<span className="text-purple-600">AI</span></p>
           </Link>
         </div>
         <div className={cn("block lg:!hidden")}>
