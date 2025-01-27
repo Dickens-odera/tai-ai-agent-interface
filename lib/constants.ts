@@ -11,6 +11,7 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
       description: "Retail traders starting out or those with basic trading needs.",
       price: "29.99",
       items: [
+        "7 Days Free Trial",
         "Access to AI-driven market insights (limited to top 5 assets)", 
         "Sentiment analysis (daily updates)",
         "Automated trading execution (up to 5 trades/month)",
