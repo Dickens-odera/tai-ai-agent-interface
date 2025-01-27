@@ -46,7 +46,16 @@ export const initiatePlanUpgrade = async(
             success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard/billing/success`,
             cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard/billing`,
             payment_method_types: ["card"],
-            customer_email : user.emailAddresses[0].emailAddress
+            customer_email : user.emailAddresses[0].emailAddress,
+            subscription_data: {
+                trial_period_days: 7,
+                trial_settings: {
+                    end_behavior: {
+                        missing_payment_method: "pause"
+                    }
+                }
+            },
+            payment_method_collection: "always"
         });
 
     }catch(error){
