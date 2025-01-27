@@ -25,7 +25,7 @@ export default async function BillingHome() {
               Current Plan
             </h2>
             <p className="mt-2 text-lg leading-8 text-gray-600 max-w-2xl text-center">
-              Enjoy unlimited trading experience powered by EagleAI
+              Enjoy unlimited trading experience powered by TaiAI
             </p>
           </>
         ):
@@ -39,7 +39,7 @@ export default async function BillingHome() {
           </h2>
 
           <p className="mt-2 text-lg leading-8 text-gray-600 max-w-2xl text-center">
-            Upgrade your plan to enjoy more AI features with EagleAI
+            Upgrade your plan to enjoy more AI features with TaiAI
           </p>
           </>
         )
