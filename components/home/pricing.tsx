@@ -98,7 +98,7 @@ export default function Pricing() {
                         amount: plan.price,
                         description: plan.description,
                         userId: userId!,
-                        plan: plan.name
+                        plan: plan
                       }, index)}
                       className={cn(
                         "border-2 rounded-full flex gap-2 bg-black text-gray-100 hover:no-underline w-full",
@@ -108,7 +108,7 @@ export default function Pricing() {
                       <div
                         className="flex gap-1 items-center"
                       >
-                        { planIndex == index ? "Loading...": "Gest Started"} <ArrowRight size={18} />
+                        { planIndex == index ? "Loading...": plan.hasFreeTrial ? "Start Free Trial": "Get Started"} <ArrowRight size={18} />
                       </div>
                     </Button>
                   </div>

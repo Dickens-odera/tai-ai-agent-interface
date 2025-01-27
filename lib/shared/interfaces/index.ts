@@ -28,10 +28,12 @@ export interface ISubscriptionPlan{
     items: Array<String>,
     paymentLink? : string;
     priceId?: string;
+    hasFreeTrial?: boolean;
+    freeTrialPeriod?: Number;
 }
 
 export interface IStripeCheckoutTransactionParams{
-    plan: string;
+    plan: ISubscriptionPlan;
     amount: string;
     userId: string;
     description: string;

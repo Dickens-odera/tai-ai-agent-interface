@@ -21,7 +21,9 @@ export const initiatePlanUpgrade = async(
         
         const amount = Number(planParams.amount) * 100;
 
-        session = await stripe.checkout.sessions.create({
+        const hasFreeTrial = planParams.plan.hasFreeTrial;
+
+        let stripeObj = {
             line_items: [
                 {
                     price_data: {
@@ -31,7 +33,7 @@ export const initiatePlanUpgrade = async(
                             interval: "month"
                         },
                         product_data: {
-                            name: planParams.plan,
+                            name: planParams.plan.name,
                             description: planParams.description
                         },
                     },
@@ -47,16 +49,21 @@ export const initiatePlanUpgrade = async(
             cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard/billing`,
             payment_method_types: ["card"],
             customer_email : user.emailAddresses[0].emailAddress,
+            payment_method_collection: "always"
+        }
+
+        Object.assign(stripeObj, hasFreeTrial ? {
             subscription_data: {
-                trial_period_days: 7,
+                trial_period_days: planParams.plan.freeTrialPeriod,
                 trial_settings: {
                     end_behavior: {
                         missing_payment_method: "pause"
                     }
                 }
-            },
-            payment_method_collection: "always"
-        });
+            }
+        }: {} )
+
+        session = await stripe.checkout.sessions.create(stripeObj as Stripe.Checkout.SessionCreateParams);
 
     }catch(error){
         console.log("Stripe checkout error", error);

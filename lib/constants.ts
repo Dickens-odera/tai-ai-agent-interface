@@ -6,6 +6,8 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
       index: 0,
       id: "basic",
       name: "Basic",
+      hasFreeTrial: true,
+      freeTrialPeriod: 7,
       description: "Retail traders starting out or those with basic trading needs.",
       price: "29.99",
       items: [
@@ -26,6 +28,7 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
       index: 1,
       id: "pro",
       name: "Pro",
+      hasFreeTrial: false,
       description: "Active retail traders and small institutional traders looking for advanced tools.",
       price: "99.99",
       items: [
@@ -49,6 +52,7 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
         index: 2,
         id: "enterprice",
         name: "Enterprise",
+        hasFreeTrial: false,
         description: "Institutional investors, hedge funds, or traders requiring advanced features and dedicated support.",
         price: "299.99",
         items: [
