@@ -7,6 +7,7 @@ import Message from '@/components/common/message';
 import MessageLoading from '@/components/common/message-loader';
 import { cn } from "@/lib/utils"
 import PromptForm from '@/components/common/prompt-form';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 export const INITIAL_QUESTIONS = [
     {
@@ -31,16 +32,16 @@ function AgentPage() {
     const [streaming, setStreaming] = useState<boolean>(false);
 
     const {messages, input, handleInputChange, handleSubmit, setInput} = useChat({
-        api: "/api/agent-chat",
-//         initialMessages: [
-//           {
-//             id: "0",
-//             role: "system",
-//             content: `**Welcome to EaleAi**
-            
-// Your ultimate autonomous crypto companion`,
-//           },
-//         ],
+        api: "/api/chat",
+        initialMessages: [
+          {
+            id: "0",
+            role: "system",
+            content: `**Welcome to TaiAi**
+
+Your ultimate crypto companion.`,
+          },
+        ],
         onResponse: () => {
           setStreaming(false);
         },
@@ -75,8 +76,11 @@ function AgentPage() {
       );
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
-    <div className="flex flex-col items-start justify-center gap-2 text-center">
+<div 
+    //className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8"
+    className='w-[90%] mx-auto'
+    >
+    <div className="flex flex-col items-start justify-center gap-2 text-start">
     {messages.map((message: MessageProps) => {
           return <Message key={message.id} {...message} />;
         })}

@@ -1,4 +1,4 @@
-'use client'
+//'use client'
 
 import React from 'react'
 import BgGradient from "@/components/common/bg-gradient";

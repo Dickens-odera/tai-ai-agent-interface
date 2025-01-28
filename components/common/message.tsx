@@ -7,6 +7,7 @@ import { Message as MessageProps } from "ai/react";
 import { IconUser } from "@tabler/icons-react";
 import eagleLogo from '@/app/assets/logo/apple-touch-icon.png';
 import Image from "next/image";
+import { BotIcon } from "lucide-react";
 
 const AgentLogo = () =>{
     return (
@@ -23,7 +24,7 @@ const Message: React.FC<MessageProps> = ({ content, role }) => {
     <article
       className={cn(
         "mb-4 flex items-start gap-4 p-4 md:p-5 rounded-2xl",
-        isUser ? "" : "bg-emerald-50",
+        isUser ? "" : "bg-purple-50",
       )}
     >
       <Avatar isUser={isUser} />
@@ -34,6 +35,7 @@ const Message: React.FC<MessageProps> = ({ content, role }) => {
         )}
         options={{
           overrides: {
+            wrapper: 'article',
             ol: ({ children }) => <ol className="list-decimal">{children}</ol>,
             ul: ({ children }) => <ol className="list-disc">{children}</ol>,
           },
@@ -53,11 +55,11 @@ const Avatar: React.FC<{ isUser?: boolean; className?: string }> = ({
     <div
       className={cn(
         "flex items-center justify-center size-8 shrink-0 rounded-full",
-        isUser ? "bg-gray-200 text-gray-700" : "bg-emerald-950",
+        isUser ? "bg-gray-200 text-gray-700" : "bg-orange-500",
         className,
       )}
     >
-      {isUser ? <IconUser size={20} /> : <AgentLogo />}
+      {isUser ? <IconUser size={20} /> : <BotIcon className="w-6 h-6 bg-transparent text-white"/>}
     </div>
   );
 };
