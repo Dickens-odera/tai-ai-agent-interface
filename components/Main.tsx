@@ -9,6 +9,7 @@ import Image from "next/image";
 import images from '@/lib/shared/images';
 import CTA from "@/components/home/cta";
 import Footer from "@/components/home/footer";
+import TaiInAction from "./home/tai-in-action";
 
 export default function HomePage() {
   return (
@@ -21,6 +22,15 @@ export default function HomePage() {
         <Dot className="text-orange-400"></Dot>
       </div>
       <HowItWorks />
+      <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+      </div>
+
+      <TaiInAction />
+      
+
       <div className="flex items-center justify-center">
         <Dot className="text-orange-400"></Dot>
         <Dot className="text-orange-400"></Dot>

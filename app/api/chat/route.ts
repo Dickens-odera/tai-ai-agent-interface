@@ -25,6 +25,11 @@ export async function POST(req: Request) {
   const result = streamText({
     //model: deepseekV3('deepseek-chat') as LanguageModel,
     model: openai("gpt-4o-mini") as LanguageModel,
+    // temperature: 0.7,
+    // maxRetries: 5,
+    // onFinish: ()=>{
+    //   console.log("Task complete")
+    // },
     system: `You are Tai, a helpful crypto assistant designed and devepoled by Ajira Pay Finance.
       Your work and goal is to respond to a crypto trader's questions with precision and speed.
       If you receive a greeting from the user, generate a welcome message that is very professional yet appealing, in your greeting response, also say who you are and what you can help the user with.

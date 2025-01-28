@@ -73,7 +73,7 @@ export default function HowItWorks() {
         } */}
         <div className="flex flex-col gap-4 mb-4 sm:mb-0 ">
           <p className="flex items-center justify-center">
-            <Rocket  size={80} strokeWidth={0.5} color="#f97316" />
+          <ChartCandlestick  size={80} strokeWidth={0.5} color="#f97316" />
           </p>
           <p className="text-center font-medium">
             Strategy Matching & Trade Signal Generation
@@ -112,7 +112,7 @@ export default function HowItWorks() {
         } */}
         <div className="flex flex-col gap-4 mb-4 sm:mb-0 ">
             <p className="flex items-center justify-center">
-            <ChartCandlestick  size={80} strokeWidth={0.5} color="#f97316" />
+            <Rocket  size={80} strokeWidth={0.5} color="#f97316" />
             </p>
                 
           <p className="text-center font-medium">
