@@ -11,14 +11,13 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 
 export const INITIAL_QUESTIONS = [
     {
-      content: "What is the price of Bitcoin now and how does it compare with the big names?",
+      content: "What is the price of Bitcoin now and how does it compare with other assets?",
     },
     {
-      content: "Which is the top perfomring asset on Binance today?",
+      content: "Which is the top performing asset on Binance today?",
     },
     {
-      content:
-        "Show me some market charts and derive meaningful statistical data from the response.",
+      content: "Show me some market charts and derive meaningful statistical data from the response.",
     },
     {
       content: "What is the sentiment out there on Bitcoin?",
