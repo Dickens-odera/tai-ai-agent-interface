@@ -3,6 +3,7 @@
 import { BrainIcon, MoveRight, ChartSpline, MoveDown, CheckIcon, Rocket, ChartCandlestick, Cog    } from "lucide-react";
 import { useClientMediaQuery } from '@/hooks/use-client-media-query';
 import { motion } from "framer-motion"
+//import demo from '@/app/assets/demos/tai_chat_demo_v1.mp4';
 
 export default function TaiInAction() {
     const isMobile = useClientMediaQuery('(max-width: 600px)')
@@ -57,6 +58,7 @@ export default function TaiInAction() {
                 color="transparent"
                 className=""
                 src="https://www.loom.com/embed/6108bb2965a04e65afe483b0b821484a?sid=aed19cc9-419d-482e-9ac8-8b1ebd20e6f7" 
+                //src={demo}
                 frameBorder={0}
                 >
             </iframe>

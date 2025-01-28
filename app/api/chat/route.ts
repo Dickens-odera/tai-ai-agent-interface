@@ -1,5 +1,5 @@
 import { openai } from '@ai-sdk/openai';
-import { generateText, LanguageModel, streamText } from 'ai';
+import { generateText, LanguageModel, streamText, type CoreMessage } from 'ai';
 import { AIMessage, ChatMessage, HumanMessage } from "@langchain/core/messages";
 import { ChatOpenAI, OpenAIEmbeddings } from "@langchain/openai";
 import { createRetrieverTool } from "langchain/tools/retriever";
@@ -10,6 +10,8 @@ import {
 } from "@langchain/core/prompts";
 import { deepseek } from '@ai-sdk/deepseek';
 import { createDeepSeek } from '@ai-sdk/deepseek';
+//import { initChatModel } from "@langchain/community/chat_models/universal";
+import { ChatDeepSeek } from "@langchain/deepseek";
 
 const deepseekV3 = createDeepSeek({
   apiKey: process.env.DEEPSEEK_API_KEY ?? '',
@@ -20,7 +22,17 @@ const deepseekV3 = createDeepSeek({
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  const { messages } = await req.json();
+  const { messages }: { messages: CoreMessage[] } = await req.json()
+
+  // const deepseekR1 = await initChatModel("deepseek-r1", {
+  //   modelProvider: "ollama"
+  // })
+
+  const deepseekLLM = new ChatDeepSeek({
+    model: "deepseek-reasoner", //deepseek-r1
+    temperature: 0,
+    // other params...
+  });
 
   const result = streamText({
     //model: deepseekV3('deepseek-chat') as LanguageModel,
