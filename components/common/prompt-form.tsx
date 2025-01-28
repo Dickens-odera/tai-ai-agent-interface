@@ -1,6 +1,7 @@
 import { ComponentProps, forwardRef } from "react";
 import { IconArrowBack , IconAB} from "@tabler/icons-react";
 import { cn } from "@/lib/utils"
+import { Avatar } from "./message";
 
 export interface Props extends ComponentProps<"form"> {
   inputProps: ComponentProps<"input">;
@@ -15,7 +16,7 @@ const PromptForm = ({ inputProps, buttonProps, onSubmit }: Props, ref: any) => {
       //bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]
       ref={ref}
     >
-      {/*<Avatar isUser={true} className="md:size-10 bg-gray-300" />*/}
+      <Avatar isUser={true} className="md:size-10 bg-gray-300" />
 
       <input
         placeholder="Ask me anything about the current crypto market..."

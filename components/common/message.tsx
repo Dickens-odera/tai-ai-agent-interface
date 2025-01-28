@@ -5,14 +5,14 @@ import { cn } from "@/lib/utils"
 import { Message as MessageProps } from "ai/react";
 //import UpstashLogo from "@/components/upstash-logo";
 import { IconUser } from "@tabler/icons-react";
-import eagleLogo from '@/app/assets/logo/apple-touch-icon.png';
+import eagleLogo from '@/app/assets/logo/favicon-16x16.png';
 import Image from "next/image";
 import { BotIcon } from "lucide-react";
 
 const AgentLogo = () =>{
     return (
         <>
-            <Image src={eagleLogo.src}alt="agent-logo" className="h-10 w-10" width={10} height={10} />
+            <Image src={eagleLogo.src}alt="agent-logo" className="h-6 w-6" width={10} height={10} />
         </>
     )
 }
@@ -59,7 +59,7 @@ const Avatar: React.FC<{ isUser?: boolean; className?: string }> = ({
         className,
       )}
     >
-      {isUser ? <IconUser size={20} /> : <BotIcon className="w-6 h-6 bg-transparent text-white"/>}
+      {isUser ? <IconUser size={20} /> : <AgentLogo />}
     </div>
   );
 };
