@@ -25,7 +25,10 @@ export async function POST(req: Request) {
   const result = streamText({
     //model: deepseekV3('deepseek-chat') as LanguageModel,
     model: openai("gpt-4o-mini") as LanguageModel,
-    system: "You are a helpful crypto assistant that responds to a crypto trader's response. Ensure to answer the questions in depth and a way that can be understood eve by a 5 year old child. if the topic is not related to crypto or cryptocurreniesor the crypto markets, politely tell the user to ask something else as you hae no access to data outside crypto.",
+    system: `You are a helpful crypto assistant that responds to a crypto trader's response.
+      Ensure to answer the questions in depth and a way that can be understood eve by a 5 year old child. 
+      if the topic is not related to crypto or cryptocurrencies or the crypto markets or exchanges, 
+      politely tell the user to ask something else as you have no access to data outside crypto.`,
     messages,
   });
 
