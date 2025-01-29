@@ -8,25 +8,25 @@ import { subscriptionPlans } from "@/lib/constants";
 import { useAuth } from "@clerk/nextjs";
 import { initiatePlanUpgrade } from "@/actions/stripe";
 import { ISubscriptionPlan, IStripeCheckoutTransactionParams } from "@/lib/shared/interfaces";
-import { useRouter } from 'next/navigation'
+import { redirect } from 'next/navigation'
 
 export default function Pricing() {
     const [loading, setLoading] = useState<boolean>(false);
     const [planIndex, setPlanIndex] = useState<Number|null>(null)
     
     const { userId } = useAuth();
-    const router = useRouter()
 
     const triggerPlanUpgrade = async(
       plan: IStripeCheckoutTransactionParams, 
       index: number
     ) =>{
+
+      if(!userId){
+        redirect('/sign-in?redirect_url=/pricing')
+      }
+
       try{
         setPlanIndex(index);
-
-        if(!userId){
-          router.push('/sign-in');
-        }
         
         setLoading(true);
 

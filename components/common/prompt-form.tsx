@@ -1,4 +1,4 @@
-import { ComponentProps, forwardRef } from "react";
+import { ComponentProps, forwardRef, useEffect, useRef } from "react";
 import { IconArrowBack , IconAB} from "@tabler/icons-react";
 import { cn } from "@/lib/utils"
 import { Avatar } from "./message";
