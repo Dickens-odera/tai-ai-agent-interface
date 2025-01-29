@@ -96,7 +96,7 @@ Your ultimate crypto companion.`,
                   type="button"
                   className="cursor-pointer select-none text-left bg-white font-normal
                   border border-gray-200 rounded-xl p-3 md:px-4 md:py-3
-                  hover:bg-zinc-50 hover:border-zinc-400"
+                  hover:bg-zinc-50 hover:scale-105 hover:border-zinc-400 transition-all duration-500 ease-in-out hover:mx-2"
                   onClick={() => onClickQuestion(message.content)}
                 >
                   {message.content}

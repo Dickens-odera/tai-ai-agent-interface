@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { Avatar } from "./message";
 
 export interface Props extends ComponentProps<"form"> {
-  inputProps: ComponentProps<"input">;
+  inputProps: ComponentProps<"textarea">;
   buttonProps: ComponentProps<"button">;
 }
 
@@ -18,7 +18,7 @@ const PromptForm = ({ inputProps, buttonProps, onSubmit }: Props, ref: any) => {
     >
       <Avatar isUser={true} className="md:size-10 bg-gray-300" />
 
-      <input
+      <textarea
         placeholder="Ask me anything about the current crypto market..."
         required
         {...inputProps}
@@ -28,7 +28,7 @@ const PromptForm = ({ inputProps, buttonProps, onSubmit }: Props, ref: any) => {
           "disabled:bg-gray-100",
           inputProps.className,
         )}
-        type="text"
+        //type="text"
       />
 
       <button
