@@ -15,6 +15,40 @@ import { AIProvider } from "./client"
 
 const STREAM_UI_RUN_NAME = "stream_ui_lambda"
 
+/**
+ * Yields a UI element within a runnable
+ * which can be streamed to the client via `streamRunableUI`
+ * @param config callback
+ * @param initialValue initial React node to be sent to the client
+ * @returns Vercel AI RSC compatible streamble UI
+ */
+export const createRunnableUI = async(
+    config: 
+        | CallbackManagerForToolRun
+        | CallbackManagerForRetrieverRun
+        | CallbackManagerForChainRun
+        | undefined,
+    initialValue?: ReactNode 
+): Promise<ReturnType<typeof createStreamableUI>> =>{
+    if(!config) throw new Error("No config provided");
+
+    const lambda = RunnableLambda.from((init?: ReactNode) =>{
+        const ui = createStreamableUI(init);
+        return ui;
+    }).withConfig({ runName: STREAM_UI_RUN_NAME});
+
+    return lambda.invoke(initialValue, { callbacks: config.getChild() })
+}
+/**
+ * Expose these endpoints outside for the client
+ * We wrap the functions in order to properly resolve importing
+ * client components
+ * 
+ * TODO reaplace with createAI instead, even though that
+ * implicitly handles state management
+ * See https://github.com/vercel/next.js/pull/59615
+ * @param actions 
+ */
 export function exposeEndpoints<T extends Record<string,unknown>>(
     actions: T,
 ): {
