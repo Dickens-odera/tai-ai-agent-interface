@@ -1,5 +1,3 @@
-import { tool } from '@langchain/core/tools'
-import { z } from "zod"
 import { ChatGoogleGenerativeAI } from '@langchain/google-genai'
 import { ChatPromptTemplate } from "@langchain/core/prompts"
 import { createToolCallingAgent, AgentExecutor } from  'langchain/agents'
@@ -7,27 +5,11 @@ import { NextRequest, NextResponse } from "next/server"
 import { TavilySearchResults } from "@langchain/community/tools/tavily_search"
 import dotenv from "dotenv"
 import { mathTool } from "@/app/api/tools"
+import { models } from '@/app/api/models'
 
 dotenv.config();
 
-interface modelProp{
-    name: string;
-    description?: string;
-    provider: string;
-}
-
-const geminiModels: modelProp[] = [
-    {
-        name: "gemini-pro",
-        provider: "google"
-    },
-    {
-        name: "gemini-1.5-flash",
-        provider: "google"
-    }
-];
-
-export async function POST(request: NextRequest){
+export async function GET(request: NextRequest){
     try{
         const {query} = await request.json();
 
@@ -44,7 +26,7 @@ export async function POST(request: NextRequest){
         const tools = [searchTool, mathTool]
 
         const llm = new ChatGoogleGenerativeAI({
-            model: geminiModels[0].name,
+            model: models[0].name,
             maxOutputTokens: 2048,
             apiKey: googleApiKey
         })
