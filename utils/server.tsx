@@ -16,69 +16,72 @@ import { AIMessage } from "@/ai/message";
 
 const STREAM_UI_RUN_NAME = "stream_ui_lambda"
 
+export type RunUICallbacks = Record<
+  string,
+  ReturnType<typeof createStreamableUI | typeof createStreamableValue>
+>;
+
+export type EventHandlerFields = {
+  ui: ReturnType<typeof createStreamableUI>;
+  callbacks: RunUICallbacks;
+};
+
+export type EventHandler =
+  | ((event: StreamEvent, fields: EventHandlerFields) => void)
+  | ((event: StreamEvent, fields: EventHandlerFields) => Promise<void>);
+
 export function streamRunnableUI<RunInput, RunOutput>(
-    runnable: 
-        | Runnable<RunInput, RunOutput>
-        | CompiledStateGraph<RunInput, RunOutput>,
-    inputs: RunInput
-){
-    const ui = createStreamableValue();
-    const [lastEvent, resolve] = withResolvers<string>();
-
-    (async () =>{
-        let lastEventValue: StreamEvent  | null = null;
-
-        const callbacks: Record<
-            string,
-            ReturnType<typeof createStreamableUI| typeof createStreamableValue>
-        > = {}
-
-        for await(const streamEvent of (
-                runnable as Runnable<RunInput, RunOutput>
-            ).streamEvents(inputs, {
-                version: "v1",
-            }))
-            {
-                if(
-                    streamEvent.name === STREAM_UI_RUN_NAME && 
-                    streamEvent.event === "on_chain_end"
-                ){
-                    if(isValidElement(streamEvent.data.output.value)){
-                        ui.append(streamEvent.data.output.value);
-                    }
-                }
-        
-                const [kind, type] = streamEvent.event.split("_").slice(1);
-                if(type === "stream" && kind !== "chain"){
-                    const chunk = streamEvent.data.chunk;
-                    if("text" in chunk && typeof chunk.text === "string"){
-                        if(!callbacks[streamEvent.run_id]){
-                            //the createStreamableValue / useStreableValue is preferred
-                            //as the stream events are updated immediately in the UI
-                            // rather than being batched by React via createStreambleUI
-                            const textStream = createStreamableValue();
-                            ui.append(<AIMessage value={textStream.value} />);
-                            callbacks[streamEvent.run_id] = textStream;
-                        }
-                        callbacks[streamEvent.run_id].append(chunk.text);
-                    }
-                }
-                lastEventValue = streamEvent;
-            }
-
-            //resolve the promise, which will be sent to
-            //the client thanks to RSC
-            resolve(lastEventValue?.data.output);
-
-            Object.values(callbacks).forEach((cb) => cb.done());
-            ui.done();
-
+    runnable:
+      | Runnable<RunInput, RunOutput>
+      | CompiledStateGraph<RunInput, Partial<RunInput>>,
+    inputs: RunInput,
+    options: {
+      eventHandlers: Array<EventHandler>;
+    },
+  ) {
+    const ui = createStreamableUI();
+    const [lastEvent, resolve] = withResolvers<
+      Array<any> | Record<string, any>
+    >();
+    let shouldRecordLastEvent = true;
+  
+    (async () => {
+      let lastEventValue: StreamEvent | null = null;
+      const callbacks: RunUICallbacks = {};
+  
+      for await (const streamEvent of (
+        runnable as Runnable<RunInput, RunOutput>
+      ).streamEvents(inputs, {
+        version: "v1",
+      })) {
+        for await (const handler of options.eventHandlers) {
+          await handler(streamEvent, {
+            ui,
+            callbacks,
+          });
+        }
+        if (shouldRecordLastEvent) {
+          lastEventValue = streamEvent;
+        }
+        if (
+          streamEvent.data.chunk?.name === "LangGraph" &&
+          streamEvent.data.chunk?.event === "on_chain_end"
+        ) {
+          shouldRecordLastEvent = false;
+        }
+      }
+  
+      // resolve the promise, which will be sent
+      // to the client thanks to RSC
+      const resolveValue =
+        lastEventValue?.data.output || lastEventValue?.data.chunk?.data?.output;
+      resolve(resolveValue);
+      Object.values(callbacks).forEach((cb) => cb.done());
+      ui.done();
     })();
-
-    return { ui: ui.value, lastEvent}
-
-
-}
+  
+    return { ui: ui.value, lastEvent };
+  }
 /**
  * Yields a UI element within a runnable
  * which can be streamed to the client via `streamRunableUI`
