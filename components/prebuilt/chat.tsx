@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { EndpointsContext } from "@/utils/agent";
+import { EndspointsContext } from "@/utils/agent";
 import { useActions } from "@/utils/client";
 import { LocalContext } from "@/lib/shared/local-context";
 import { HumanMessageText } from "./message";
@@ -31,7 +31,7 @@ function FileUploadMessage({ file }: { file: File }) {
 }
 
 export default function Chat() {
-  const actions = useActions<typeof EndpointsContext>();
+  const actions = useActions<typeof EndspointsContext>();
 
   const [elements, setElements] = useState<React.JSX.Element[]>([]);
   const [history, setHistory] = useState<[role: string, content: string][]>([]);
@@ -119,7 +119,7 @@ export default function Chat() {
         className="w-[70vw] flex flex-row gap-2 fixed bottom-0 left-1/2 transform -translate-x-1/2 p-3 bg-gray-50/25"
       >
         <Input
-          placeholder="What's the latest stock price of NVDA?"
+          placeholder="What's the current price of Bitcoin?"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           className="flex-grow"

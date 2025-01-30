@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 //import { ToastContainer, toast } from 'react-toastify';
 //import 'react-toastify/dist/ReactToastify.css';
 import { Toaster } from "@/components/ui/toaster";
+import { EndspointsContext } from "@/utils/agent";
 
 export const metadata: Metadata = {
     title: "TaiAI | Gain the edge in crypto trading with AI-powered crypto trading and market insights.",
@@ -53,7 +54,7 @@ export default async function DashboardLayout({
             //dark:#191C24
                 className="w-full pt-16 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"
                 >
-                    {children}
+                    <EndspointsContext>{children}</EndspointsContext>
                     {/* <ToastContainer /> */}
                     <Toaster />
             </main>

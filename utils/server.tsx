@@ -13,8 +13,50 @@ import { OpenAIProvider } from "@ai-sdk/openai"
 import { CompiledStateGraph } from "@langchain/langgraph"
 import { AIProvider } from "./client"
 import { AIMessage } from "@/ai/message";
+import { ChartContainer, ChartLoading } from "@/components/prebuilt/chart-container"
+import { LineItemsTable, LineItemsTableLoading } from "@/components/prebuilt/line-items-table"
+import { WebSearchResults, WebSearchResultsLoading } from "@/components/prebuilt/web-search-results"
+import { InsiderTransactionsTable, InsiderTransactionsTableLoading } from "@/components/prebuilt/insider-transactions-table"
+import PriceLoader from "@/components/prebuilt/tai-responses/price-fetcher/loading"
+import PriceResultComponent from "@/components/prebuilt/tai-responses/price-fetcher/price-result"
 
 const STREAM_UI_RUN_NAME = "stream_ui_lambda"
+
+type ToolComponent = {
+    loading: (props?: any) => React.JSX.Element;
+    final: (props?: any) => React.JSX.Element;
+  };
+
+type ToolComponentMap = {
+  [tool: string]: ToolComponent;
+};
+
+const TOOL_COMPONENT_MAP: ToolComponentMap = {
+    "market-analyzer": {
+      loading: (props?: any) => <ChartLoading {...props} />,
+      final: (props?: any) => <ChartContainer {...props} />,
+    },
+    "portfolio-manager": {
+      loading: (props?: any) => <LineItemsTableLoading/>,
+      final: (props?: any) => <LineItemsTable {...props} />,
+    },
+    "get-ticker-price": {
+      loading: (props?: any) => <PriceLoader/>,
+      final: (props?: any) => <PriceResultComponent {...props} />,
+    },
+    "risk-assesser": {
+      loading: (props?: any) => <InsiderTransactionsTableLoading/>,
+      final: (props?: any) => <InsiderTransactionsTable {...props} />,
+    },
+    "technical-analyzer": {
+        loading: (props?: any) => <InsiderTransactionsTableLoading/>,
+        final: (props?: any) => <InsiderTransactionsTable {...props} />,
+    },
+    "trade-axecutor": {
+        loading: (props?: any) => <InsiderTransactionsTableLoading/>,
+        final: (props?: any) => <InsiderTransactionsTable {...props} />,
+    }
+  };
 
 export type RunUICallbacks = Record<
   string,
@@ -35,52 +77,93 @@ export function streamRunnableUI<RunInput, RunOutput>(
       | Runnable<RunInput, RunOutput>
       | CompiledStateGraph<RunInput, Partial<RunInput>>,
     inputs: RunInput,
-    options: {
-      eventHandlers: Array<EventHandler>;
-    },
+    // options: {
+    //   eventHandlers: Array<EventHandler>;
+    // },
   ) {
     const ui = createStreamableUI();
     const [lastEvent, resolve] = withResolvers<
       Array<any> | Record<string, any>
     >();
-    let shouldRecordLastEvent = true;
   
     (async () => {
       let lastEventValue: StreamEvent | null = null;
-      const callbacks: RunUICallbacks = {};
+      //const callbacks: RunUICallbacks = {};
+      const callbacks: Record<string, ReturnType<typeof createStreamableUI | typeof createStreamableValue>> = {};
+
+      let selectedToolComponent: ToolComponent | null = null;
+      let selectedToolUI: ReturnType<typeof createStreamableUI> | null = null;
   
       for await (const streamEvent of (
         runnable as Runnable<RunInput, RunOutput>
       ).streamEvents(inputs, {
         version: "v1",
       })) {
-        for await (const handler of options.eventHandlers) {
-          await handler(streamEvent, {
-            ui,
-            callbacks,
-          });
+        const { output,chunk} = streamEvent.data;
+        const [ type ] = streamEvent.event.split("_").slice(2);
+
+        const handleInvokeModelEvent = (output: Record<string, any>)=>{
+            if("tool_calls" in output && output.tool_calls.length > 0){
+              const toolCall = output.tool_calls[0];
+              if(!selectedToolComponent && !selectedToolUI){
+                selectedToolComponent = TOOL_COMPONENT_MAP[toolCall.type];
+                selectedToolUI = createStreamableUI(
+                  selectedToolComponent.loading(),
+                );
+                ui.append(selectedToolUI?.value)
+              }
+            }
         }
-        if (shouldRecordLastEvent) {
-          lastEventValue = streamEvent;
+
+        const handleInvokeToolsEvent = (output: Record<string, any>)=>{
+          if(selectedToolUI && selectedToolComponent){
+            const toolData = output.tool_result;
+            selectedToolUI.done(selectedToolComponent.final(toolData));
+          }
         }
-        if (
-          streamEvent.data.chunk?.name === "LangGraph" &&
-          streamEvent.data.chunk?.event === "on_chain_end"
+
+        const handleChatModelStreamEvent = (
+          streamEvent: StreamEvent,
+          chunk: Record<string, any>
+        )=>{
+          if(!callbacks[streamEvent.run_id]){
+            const textStream = createStreamableValue();
+            ui.append(<AIMessage value={textStream.value} />);
+            callbacks[streamEvent.run_id]= textStream;
+           }
+
+           if(callbacks[streamEvent.run_id]){
+            callbacks[streamEvent.run_id].append(chunk.content);
+           }
+        }
+
+        if(type === "end" && output && typeof output === "object"){
+          if(streamEvent.name === "invoke_model"){
+            handleInvokeModelEvent(output);
+          }else if(streamEvent.name === "invoke_tools"){
+            handleInvokeToolsEvent(output);
+          }
+        }
+
+        if(
+          streamEvent.event === "on_chat_model_stream" && 
+          chunk && 
+          typeof chunk === "object"
         ) {
-          shouldRecordLastEvent = false;
+            handleChatModelStreamEvent(streamEvent, chunk);
         }
+
+        lastEventValue = streamEvent;
       }
-  
-      // resolve the promise, which will be sent
-      // to the client thanks to RSC
-      const resolveValue =
-        lastEventValue?.data.output || lastEventValue?.data.chunk?.data?.output;
-      resolve(resolveValue);
-      Object.values(callbacks).forEach((cb) => cb.done());
+
+      resolve(lastEventValue?.data.output);
+
+      Object.values(callbacks).forEach((cb) => cb.done())
       ui.done();
     })();
-  
-    return { ui: ui.value, lastEvent };
+
+    return {ui: ui.value, lastEvent}
+
   }
 /**
  * Yields a UI element within a runnable

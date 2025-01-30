@@ -40,8 +40,8 @@ export default function TaiInAction() {
       style={{ 
         position: "relative",
         //paddingBottom: '56.25%' ,
-        height:  isMobile ? 400: 500,
-        width: 800,
+        height:  isMobile ? 200: 500,
+        width: isMobile ? 300: 800,
         margin: "auto",
         backgroundColor: "inherit",
         border: "none",
