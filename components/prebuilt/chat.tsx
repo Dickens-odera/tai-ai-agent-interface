@@ -7,6 +7,7 @@ import { EndspointsContext } from "@/utils/agent";
 import { useActions } from "@/utils/client";
 import { LocalContext } from "@/lib/shared/local-context";
 import { HumanMessageText } from "./message";
+import { Textarea } from "@/components/ui/textarea"
 
 function convertFileToBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -106,7 +107,9 @@ export default function Chat() {
 
   return (
     <div
-      className="w-[70vw] overflow-y-scroll h-[80vh] flex flex-col gap-4 mx-auto border-[1px] border-gray-200 rounded-lg p-3 shadow-sm bg-gray-50/25">
+      //className="w-[90%] overflow-y-scroll h-[80vh] flex flex-col gap-4 mx-auto border-[1px] border-gray-200 rounded-lg p-3 shadow-sm bg-gray-50/25"
+      className="w-[90%] overflow-y-scroll h-[80vh] flex flex-col gap-4 mx-auto p-3 shadow-sm bg-transparent"
+      >
       <LocalContext.Provider value={onSubmit}>
         <div className="flex flex-col w-full gap-1 mt-auto">{elements}</div>
       </LocalContext.Provider>
@@ -116,13 +119,13 @@ export default function Chat() {
           e.preventDefault();
           await onSubmit(input);
         }}
-        className="w-[70vw] flex flex-row gap-2 fixed bottom-0 left-1/2 transform -translate-x-1/2 p-3 bg-gray-50/25"
+        className="w-[70vw] flex flex-row gap-2 fixed bottom-0 left-1/2 transform -translate-x-1/2 p-3 bg-gray-50/25 items-center justify-center"
       >
-        <Input
+        <Textarea
           placeholder="What's the current price of Bitcoin?"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="flex-grow"
+          className="flex-grow items-center justify-center"
         />
         <Button type="submit">Submit</Button>
       </form>

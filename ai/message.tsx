@@ -10,5 +10,5 @@ export function AIMessage(props: { value: StreamableValue<string> }) {
   if (!data) {
     return null;
   }
-  return <AIMessageText content={JSON.stringify(data)} />;
+  return <AIMessageText content={data} />;
 }
