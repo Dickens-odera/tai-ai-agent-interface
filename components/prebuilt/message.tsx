@@ -1,40 +1,57 @@
+"use client"
+
 import Markdown from "react-markdown";
 //import Markdown from "markdown-to-jsx";
 import { cn } from "@/lib/utils"
 import { Avatar } from "../common/message";
-export interface MessageTextProps {
-  content: string;
-}
+import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages";
 
+// export interface MessageTextProps {
+//   content: string| HumanMessage | AIMessage | SystemMessage;
+// }
+
+export interface MessageTextProps {
+  content: string | {
+    content: string;
+    type?: 'human' | 'ai' | 'system';
+    // Add other serializable properties if needed
+  };
+}
 export function AIMessageText(props: MessageTextProps) {
+  const content = typeof props.content === 'string' 
+    ? props.content 
+    : props.content.content;
+
   return (
-   <article>
-    <div 
-    className="flex mr-auto w-fit max-w-[700px] bg-purple-50 rounded-md px-2 py-1 mt-3">
-      <div className="text-normal text-left break-words">
-      <Avatar isUser={false} />
-        <Markdown>
-          { props.content }
-        </Markdown>
+    <article>
+      <div className="flex mr-auto w-fit max-w-[700px] bg-purple-50 dark:bg-black rounded-md px-2 py-1 mt-3 mb-10">
+        <div className="text-normal text-left break-words">
+          <div className="flex flex-row items-center justify-start gap-1">
+            <Avatar isUser={false} />
+            <p className="font-semibold text-md">Tai</p>
+          </div>
+          <Markdown className="">
+            {content}
+          </Markdown>
+        </div>
       </div>
-    </div>
-   </article>
+    </article>
   );
 }
 
 export function HumanMessageText(props: MessageTextProps) {
+  const content = typeof props.content === 'string'
+    ? props.content
+    : props.content.content;
+
   return (
-    <>
-    <div className="flex flex-row items-center justify-start gap-1">
+    <div className="flex flex-row items-center justify-start gap-1 mb-10">
       <div className="flex ml-auto w-fit max-w-[700px] bg-gray-200 rounded-md px-2 py-1">
         <div className="text-normal text-gray-800 text-left break-words">
-          {props.content}
+          {content}
         </div>
       </div>
       <Avatar isUser={true} />
     </div>
-
-    </>
-
   );
 }

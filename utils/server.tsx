@@ -31,6 +31,11 @@ type ToolComponentMap = {
   [tool: string]: ToolComponent;
 };
 
+interface PriceResultProps{
+  symbol: string;
+  price: string
+}
+
 const TOOL_COMPONENT_MAP: ToolComponentMap = {
     "market-analyzer": {
       loading: (props?: any) => <ChartLoading {...props} />,
@@ -57,6 +62,24 @@ const TOOL_COMPONENT_MAP: ToolComponentMap = {
         final: (props?: any) => <InsiderTransactionsTable {...props} />,
     }
   };
+
+  // Add this utility function at the top level
+const sanitizeLangChainObject = (obj: any) => {
+  if (!obj) return obj;
+  
+  // Handle HumanMessage/AIMessage
+  if (obj._type === 'HumanMessage' || obj._type === 'AIMessage') {
+    return {
+      content: obj.content,
+      type: obj._type,
+      name: obj.name,
+      // Add other needed properties
+    };
+  }
+
+  // Handle other LangChain objects
+  return JSON.parse(JSON.stringify(obj));
+};
 
 export type RunUICallbacks = Record<
   string,
@@ -102,11 +125,26 @@ export function streamRunnableUI<RunInput, RunOutput>(
         const { output,chunk} = streamEvent.data;
         const [ type ] = streamEvent.event.split("_").slice(2);
 
+        console.log("STREAM EVENT TYPE", type)
+
+        if (
+          streamEvent.name === STREAM_UI_RUN_NAME &&
+          isValidElement(streamEvent.data.output.value)
+        ) {
+          if (streamEvent.data.output.type === "append") {
+            ui.append(streamEvent.data.output.value);
+          } else if (streamEvent.data.output.type === "update") {
+            ui.update(streamEvent.data.output.value);
+          }
+        }
+
         const handleInvokeModelEvent = (output: Record<string, any>)=>{
+          console.log("Streaming model event result", output);
             if("tool_calls" in output && output.tool_calls.length > 0){
               const toolCall = output.tool_calls[0];
               if(!selectedToolComponent && !selectedToolUI){
                 selectedToolComponent = TOOL_COMPONENT_MAP[toolCall.type];
+                console.log("selected tool component type", selectedToolComponent)
                 selectedToolUI = createStreamableUI(
                   selectedToolComponent.loading(),
                 );
@@ -115,12 +153,39 @@ export function streamRunnableUI<RunInput, RunOutput>(
             }
         }
 
-        const handleInvokeToolsEvent = (output: Record<string, any>)=>{
-          if(selectedToolUI && selectedToolComponent){
-            const toolData = output.tool_result;
-            selectedToolUI.done(selectedToolComponent.final(toolData));
+        // const handleInvokeToolsEvent = (output: Record<string, any>)=>{
+        //   console.log("Streaming tool result", output);
+        //   if(selectedToolUI && selectedToolComponent){
+        //     const toolData = output.tool_result;
+        //     console.log("TOOL DATA", toolData)
+        //     selectedToolUI.done(selectedToolComponent.final(toolData));
+        //   }
+        // }
+        // const handleInvokeToolsEvent = (output: Record<string, any>) => {
+        //   if (selectedToolUI && selectedToolComponent) {
+        //     // Convert LangChain objects to plain objects
+        //     const sanitizeData = (data: any) => {
+        //       if (data?.content && data?._type) { // Check for LangChain message structure
+        //         return {
+        //           content: data.content,
+        //           type: data._type,
+        //           // Add other serializable properties
+        //         };
+        //       }
+        //       return data;
+        //     };
+        
+        //     const toolData = sanitizeData(output.tool_result);
+        //     selectedToolUI.done(selectedToolComponent.final(toolData));
+        //   }
+        // };
+        const handleInvokeToolsEvent = (output: Record<string, any>) => {
+          if (selectedToolUI && selectedToolComponent) {
+            const rawData = output.tool_result;
+            const safeData = sanitizeLangChainObject(rawData);
+            selectedToolUI.done(selectedToolComponent.final(safeData));
           }
-        }
+        };
 
         const handleChatModelStreamEvent = (
           streamEvent: StreamEvent,
@@ -128,13 +193,18 @@ export function streamRunnableUI<RunInput, RunOutput>(
         )=>{
           if(!callbacks[streamEvent.run_id]){
             const textStream = createStreamableValue();
-            ui.append(<AIMessage value={textStream.value} />);
+            console.log("STREAMABLE VALUE ", textStream.value)
+
+            const safeValue = sanitizeLangChainObject(chunk);
+            //key={streamEvent.run_id.toString()}
+            ui.append(<AIMessage value={safeValue} />);
             callbacks[streamEvent.run_id]= textStream;
            }
 
-           if(callbacks[streamEvent.run_id]){
-            callbacks[streamEvent.run_id].append(chunk.content);
-           }
+           if (callbacks[streamEvent.run_id]) {
+            const safeChunk = sanitizeLangChainObject(chunk);
+            callbacks[streamEvent.run_id].append(safeChunk);
+          }
         }
 
         if(type === "end" && output && typeof output === "object"){
@@ -145,21 +215,34 @@ export function streamRunnableUI<RunInput, RunOutput>(
           }
         }
 
-        if(
+        console.log("Stream Event:", streamEvent);
+        console.log("Chunk Type:", typeof chunk, "Chunk Value:", chunk);
+
+        console.log(streamEvent.event === "on_chat_model_stream")
+
+        const chunkData = streamEvent.data?.chunk;
+
+        if (
           streamEvent.event === "on_chat_model_stream" && 
-          chunk && 
-          typeof chunk === "object"
+          chunkData && 
+          typeof chunkData === "object" && 
+          !Array.isArray(chunkData)
         ) {
-            handleChatModelStreamEvent(streamEvent, chunk);
+            handleChatModelStreamEvent(streamEvent, chunkData);
         }
 
         lastEventValue = streamEvent;
       }
 
-      resolve(lastEventValue?.data.output);
-
-      Object.values(callbacks).forEach((cb) => cb.done())
-      ui.done();
+      //resolve(lastEventValue?.data.output);
+      //resolve(JSON.parse(JSON.stringify(lastEventValue?.data.output)));
+      //Object.values(callbacks).forEach((cb) => cb.done())
+      //ui.done();
+    const resolveValue =
+    lastEventValue?.data.output || lastEventValue?.data.chunk?.data?.output;
+    resolve(JSON.parse(JSON.stringify(resolveValue)))
+    Object.values(callbacks).forEach((cb) => cb.done());
+    ui.done();
     })();
 
     return {ui: ui.value, lastEvent}

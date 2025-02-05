@@ -32,16 +32,31 @@ export function MobileSidebar({ className }: SidebarProps) {
           <div className="space-y-4 py-4">
             <div className="px-3 py-2">
               <div className="flex flex-row gap-0 items-center justify-start">
-                <Image 
+              <Link
+            href="/"
+            //target="_blank"
+            className='flex flex-row items-center justify-center gap-2'
+          >
+            <Image 
+              src={logo.src}
+              height={28}
+              width={28}
+              alt={'eagle-ai-logo'}  
+              className="dark:h-10 dark:w-h-10"
+            />
+              <p className="font-extrabold text-lg text-orange-500">Tai<span className="text-purple-600">AI</span></p>
+          </Link>
+                {/* <Image 
                 src={logo.src}
                 height={28}
                 width={28}
                 alt={'eagle-ai-logo'}  
                 className="dark:h-10 dark:w-h-10"
                 />
-                <h2 className="mb-2 px-2 text-lg font-semibold tracking-tight">
-                    TaiAI
-                </h2>
+
+                <h2 className="mb-2 px-2 text-lg font-semibold tracking-tight text-orange-500">
+                    Tai<span className="text-purple-600">AI</span>
+                </h2> */}
               </div>
               <div className="space-y-1">
                 <DashboardNav items={navItems} setOpen={setOpen} />

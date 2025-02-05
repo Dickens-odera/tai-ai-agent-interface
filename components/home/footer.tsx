@@ -4,7 +4,7 @@ import Image from "next/image";
 
 function Footer() {
   return (
-      <footer className="bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] flex h-20 py-24 px-12 z-20 relative overflow-hidden flex-col gap-2 items-center justify-center">
+      <footer className=" [background-size:16px_16px] flex h-20 py-24 px-12 z-20 relative overflow-hidden flex-col gap-2 items-center justify-center">
       <div className="flex flex-row gap-2">
         <a href="https://twitter.com/ajiraPayDefi" target="_blank">
           <Image src={images.XLogo} className="w-6 h-6" alt="xLogo"/>

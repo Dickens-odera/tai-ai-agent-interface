@@ -11,6 +11,8 @@ import Image from 'next/image'
 import { Button } from "@/components/ui/button";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import Sidebar from './sidebar';
+import { ThemeToggle } from '../theme/theme-toggle';
+import { useTheme } from 'next-themes';
 
 const NavLink = ({
     href,
@@ -30,6 +32,8 @@ const NavLink = ({
   };
 
 export default function DashboardHeader() {
+  const { setTheme, theme } = useTheme()
+
   return (
     <div className="sticky top-0 z-50 left-0 right-0 supports-backdrop-blur:bg-background/60 border-b bg-background/95 backdrop-blur">
       <nav className="h-14 flex items-center justify-between px-4">
@@ -54,13 +58,19 @@ export default function DashboardHeader() {
         </div>
 
             <div className="flex items-center gap-2">
-            <div className="flex lg:justify-end lg:flex-1">
+            <div className="flex lg:justify-end lg:flex-1 gap-2">
                 <SignedIn>
+                  <ThemeToggle/>
                 <div className="flex gap-2 items-center">
                     <UserButton 
                       afterSwitchSessionUrl="/" 
-                      showName
+                      //showName
                       userProfileMode='modal'
+                      appearance={{
+                        variables:{
+                          //colorBackground: 'transparent',
+                        }
+                      }}
                        />
                 </div>
                 </SignedIn>

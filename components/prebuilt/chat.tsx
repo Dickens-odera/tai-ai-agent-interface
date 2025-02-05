@@ -1,13 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { isValidElement, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { EndspointsContext } from "@/utils/agent";
-import { useActions } from "@/utils/client";
+import { useActions } from "@/utils/v2-graph-agent/client";
 import { LocalContext } from "@/lib/shared/local-context";
 import { HumanMessageText } from "./message";
 import { Textarea } from "@/components/ui/textarea"
+import { Avatar } from "../common/message";
+import { cn } from "@/lib/utils";
+import { IconArrowBack } from "@tabler/icons-react";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { AIMessage, HumanMessage } from "@langchain/core/messages";
+import { CornerDownLeft } from 'lucide-react';
 
 function convertFileToBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -31,11 +37,31 @@ function FileUploadMessage({ file }: { file: File }) {
   );
 }
 
+const serializeLastEvent = (event: any) => JSON.parse(JSON.stringify(event));
+
+
+export const convertChatHistoryToMessages = (
+  chat_history: [role: string, content: string][],
+) => {
+  return chat_history.map(([role, content]) => {
+    switch (role) {
+      case "human":
+        return new HumanMessage(content);
+      case "assistant":
+      case "ai":
+        return new AIMessage(content);
+      default:
+        return new HumanMessage(content);
+    }
+  });
+};
+
 export default function Chat() {
   const actions = useActions<typeof EndspointsContext>();
+  const isMobile = useIsMobile();
 
   const [elements, setElements] = useState<React.JSX.Element[]>([]);
-  const [history, setHistory] = useState<[role: string, content: string][]>([]);
+  const [history, setHistory] = useState<[role: string, content: any][]>([]);
   const [input, setInput] = useState("");
   const [selectedFile, setSelectedFile] = useState<File>();
 
@@ -46,6 +72,7 @@ export default function Chat() {
     if (selectedFile) {
       base64File = await convertFileToBase64(selectedFile);
     }
+
     const element = await actions.agent({
       input,
       chat_history: history,
@@ -58,48 +85,63 @@ export default function Chat() {
           : undefined,
     });
 
+    const aiResponseKey = `${Date.now()}-ai`;
+
     newElements.push(
-      <div className="flex flex-col w-full gap-1 mt-auto" key={history.length}>
+      <div className="flex flex-col w-full gap-1 mt-auto" key={aiResponseKey}>
         {selectedFile && <FileUploadMessage file={selectedFile}/>}
         <HumanMessageText content={input}/>
         <div className="flex flex-col gap-1 w-full max-w-fit mr-auto">
-          {element.ui}
+        {isValidElement(element.ui) ? element.ui : null}
         </div>
       </div>,
     );
-
-    // consume the value stream to obtain the final string value
-    // after which we can append to our chat history state
+   
+    //consume the value stream to obtain the final string value
+    //after which we can append to our chat history state
     (async () => {
-      let lastEvent = await element.lastEvent;
-      if (Array.isArray(lastEvent)) {
-        if (lastEvent[0].invoke_model && lastEvent[0].invoke_model.result) {
+      let lastEvent:Record<string, any> = await element.lastEvent;
+      console.log("LAST EVENT", lastEvent);
+
+      if (typeof lastEvent === "object" && lastEvent !== null) {
+        if (lastEvent.result) {
+          console.log("RESULT TYPE")
+          const aiMessage = lastEvent.result;
+          const aiResponseKey = `${Date.now()}-ai`;
+          // setHistory((prev) => [
+          //   ...prev, 
+          //   ["human", input], 
+          //   ["ai", lastEvent.invoke_model.result]
+          // ]);
           setHistory((prev) => [
-            ...prev,
+            ...prev, 
             ["human", input],
-            ["ai", lastEvent[0].invoke_model.result],
+            ["ai", lastEvent.result],
+            //["ai", aiMessage]
           ]);
-        } else if (lastEvent[1].invoke_tools) {
+        }
+        else if (lastEvent.tool_result) {
+          const toolResult = JSON.stringify(lastEvent.tool_result, null, 2);
+          const toolResultKey = `${Date.now()}-tool`;
           setHistory((prev) => [
-            ...prev,
-            ["human", input],
+            ...prev, 
+            ["human", input], 
+            ['ai', lastEvent.tool_result]
+            //["ai", `Tool result: ${toolResult}`]
+          ]);
+        }else{
+          setHistory((prev) => [
+            ...prev, ["human", input], 
+            //["ai", lastEvent.result]
             [
               "ai",
-              `Tool result: ${JSON.stringify(lastEvent[1].invoke_tools.tool_result, null)}`,
+              `Tool result: ${JSON.stringify(lastEvent.tool_result, null)}`,
             ],
           ]);
-        } else {
-          setHistory((prev) => [...prev, ["human", input]]);
         }
-      } else if (lastEvent.invoke_model && lastEvent.invoke_model.result) {
-        setHistory((prev) => [
-          ...prev,
-          ["human", input],
-          ["ai", lastEvent.invoke_model.result],
-        ]);
       }
+      
     })();
-
     setElements(newElements);
     setInput("");
     setSelectedFile(undefined);
@@ -119,15 +161,54 @@ export default function Chat() {
           e.preventDefault();
           await onSubmit(input);
         }}
-        className="w-[70vw] flex flex-row gap-2 fixed bottom-0 left-1/2 transform -translate-x-1/2 p-3 bg-gray-50/25 items-center justify-center"
+        className="w-[98%] sm:w-[70vw] mx-auto flex flex-row gap-2 fixed bottom-0 left-1/2 transform -translate-x-1/2 p-3 bg-transparent items-center justify-center"
       >
-        <Textarea
+        {/* <Textarea
           placeholder="What's the current price of Bitcoin?"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           className="flex-grow items-center justify-center"
         />
-        <Button type="submit">Submit</Button>
+        <Button type="submit">Submit</Button> */}
+
+        {
+          !isMobile && (
+            <Avatar isUser={true} className="md:size-10 bg-gray-300" />
+          )
+        }
+      
+
+      <textarea
+        placeholder="Ask me anything about crypto..."
+        required
+        onChange={(e) => setInput(e.target.value)}
+        value={input}
+        //{...inputProps}
+        className={cn(
+          "transition h-10 md:h-12 pl-4 pr-12 flex-1 rounded-xl p-2",
+          "border border-gray-400 text-base",
+          "disabled:bg-gray-100",
+          //inputProps.className,
+        )}
+        //type="text"
+      />
+
+      <button
+
+        type="submit"
+        tabIndex={-1}
+        className={cn(
+          "absolute right-3 top-1/2 -translate-y-1/2",
+          "opacity-100"
+          ,
+        )}
+      >
+        <CornerDownLeft  style={{
+          //backgroundColor: "transparent"
+        }}
+        className="bg-gray-50 dark:bg-gray-900"
+        />
+      </button>
       </form>
     </div>
   );

@@ -10,11 +10,24 @@ import images from '@/lib/shared/images';
 import CTA from "@/components/home/cta";
 import Footer from "@/components/home/footer";
 import TaiInAction from "./home/tai-in-action";
+import EnhancedBackground from "./home/enhanched-background";
+import LightBackground from "./home/ligh-background";
+import EnhancedLightBackground from "./home/ligh-background";
+import GradientBackground from "./home/gradient-background";
+import BackgroundAnimation from "./home/animated-backgroun";
+import LightBackgroundAnimation from "./home/framer-light-background-animation";
+import Developers from "./home/developers";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto w-full inset-0 h-full bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
+    <main className="mx-auto w-full inset-0 h-full
+    bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"
+    >
       <BgGradient />
+      {/* <EnhancedBackground/> */}
+      {/* <LightBackground/> */}
+      {/* <BackgroundAnimation/> */}
+      {/* <LightBackgroundAnimation/> */}
       <Banner />
       <div className="flex items-center justify-center">
         <Dot className="text-orange-400"></Dot>
@@ -45,7 +58,20 @@ export default function HomePage() {
         <Dot className="text-orange-400"></Dot>
       </div>
 
+      <Developers/>
+      
+      <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+      </div>
+    
       <CTA/>
+      <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+      </div>
 
     <Footer />
     </main>

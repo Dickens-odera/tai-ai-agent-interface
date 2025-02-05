@@ -6,6 +6,7 @@ import { IBM_Plex_Sans as FontSans } from "next/font/google";
 import { Toaster } from "@/components/ui/toaster";
 import { ClerkProvider } from "@clerk/nextjs";
 import Header from "@/components/home/header";
+import MouseMoveEffect from "@/components/mouse-move-effect";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -57,7 +58,11 @@ export default function RootLayout({
           )}
         >
            {/* <Header /> */}
-              <main>{children}</main>
+              <main>
+                <MouseMoveEffect/>
+                {children}
+                
+              </main>
             <Toaster />
         </body>
       </html>

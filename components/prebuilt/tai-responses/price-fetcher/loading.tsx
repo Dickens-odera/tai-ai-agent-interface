@@ -5,7 +5,7 @@ import React from 'react'
 function PriceLoader() {
   return (
     <>
-        <p>Price Loading...</p>
+        <p>Fetching price...</p>
     </>
   )
 }
