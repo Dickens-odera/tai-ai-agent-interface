@@ -133,7 +133,7 @@ export function NavigationMenuDemo() {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-            <Link href="#developers" legacyBehavior passHref>
+            <Link href="/#developers" legacyBehavior passHref>
                 <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
                     Developers
                 </NavigationMenuLink>
