@@ -1,6 +1,6 @@
 "use client";
 
-import React, { isValidElement, useState } from "react";
+import React, { isValidElement, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { EndspointsContext } from "@/utils/agent";
@@ -14,6 +14,7 @@ import { IconArrowBack } from "@tabler/icons-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { AIMessage, HumanMessage } from "@langchain/core/messages";
 import { CornerDownLeft } from 'lucide-react';
+import { INITIAL_QUESTIONS } from "../ui/dashboard/agents";
 
 function convertFileToBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -64,6 +65,10 @@ export default function Chat() {
   const [history, setHistory] = useState<[role: string, content: any][]>([]);
   const [input, setInput] = useState("");
   const [selectedFile, setSelectedFile] = useState<File>();
+
+  const formRef = useRef<HTMLFormElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [streaming, setStreaming] = useState<boolean>(false);
 
   async function onSubmit(input: string) {
     const newElements = [...elements];
@@ -147,6 +152,18 @@ export default function Chat() {
     setSelectedFile(undefined);
   }
 
+  const onClickQuestion = (value: string) => {
+    setInput(value);
+    setTimeout(() => {
+      formRef.current?.dispatchEvent(
+        new Event("submit", {
+          cancelable: true,
+          bubbles: true,
+        }),
+      );
+    }, 1);
+  };
+
   return (
     <div
       //className="w-[90%] overflow-y-scroll h-[80vh] flex flex-col gap-4 mx-auto border-[1px] border-gray-200 rounded-lg p-3 shadow-sm bg-gray-50/25"
@@ -155,7 +172,27 @@ export default function Chat() {
       <LocalContext.Provider value={onSubmit}>
         <div className="flex flex-col w-full gap-1 mt-auto">{elements}</div>
       </LocalContext.Provider>
+
+              {/* {history.length === 0 && (
+                <div className="mt-4 md:mt-6 grid md:grid-cols-2 gap-2 md:gap-4">
+                  {INITIAL_QUESTIONS.map((message) => {
+                    return (
+                      <button
+                        key={message.content}
+                        type="button"
+                        className="cursor-pointer select-none text-left bg-white font-normal
+                        border border-gray-200 rounded-xl p-3 md:px-4 md:py-3
+                        hover:bg-zinc-50 hover:scale-105 hover:border-zinc-400 transition-all duration-500 ease-in-out hover:mx-2"
+                        onClick={() => onClickQuestion(message.content)}
+                      >
+                        {message.content}
+                      </button>
+                    );
+                  })}
+                </div>
+              )} */}
       <form
+        ref={formRef}
         onSubmit={async (e) => {
           e.stopPropagation();
           e.preventDefault();
