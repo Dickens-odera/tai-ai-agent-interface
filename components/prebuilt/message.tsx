@@ -24,7 +24,7 @@ export function AIMessageText(props: MessageTextProps) {
 
   return (
     <article>
-      <div className="flex mr-auto w-fit max-w-[700px] bg-purple-50 dark:bg-black rounded-md px-2 py-1 mt-3 mb-10">
+      <div className="flex mr-auto w-fit max-w-[700px] bg-purple-50 dark:bg-black rounded-md px-2 py-1 mt-2 mb-2">
         <div className="text-normal text-left break-words">
           <div className="flex flex-row items-center justify-start gap-1">
             <Avatar isUser={false} />
@@ -45,13 +45,14 @@ export function HumanMessageText(props: MessageTextProps) {
     : props.content.content;
 
   return (
-    <div className="flex flex-row items-center justify-start gap-1 mb-10">
+    <div className="flex flex-row items-center justify-start gap-1 mb-2">
+       <Avatar isUser={true} />
       <div className="flex ml-auto w-fit max-w-[700px] bg-gray-200 rounded-md px-2 py-1">
         <div className="text-normal text-gray-800 text-left break-words">
           {content}
         </div>
       </div>
-      <Avatar isUser={true} />
+      {/* <Avatar isUser={true} /> */}
     </div>
   );
 }

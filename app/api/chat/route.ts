@@ -1,63 +1,103 @@
 import { openai } from '@ai-sdk/openai';
-import { generateText, LanguageModel, streamText, type CoreMessage } from 'ai';
-import { AIMessage, ChatMessage, HumanMessage } from "@langchain/core/messages";
-import { ChatOpenAI, OpenAIEmbeddings } from "@langchain/openai";
-import {
-  ChatPromptTemplate,
-  MessagesPlaceholder,
-} from "@langchain/core/prompts";
-import { deepseek } from '@ai-sdk/deepseek';
-import { createDeepSeek } from '@ai-sdk/deepseek';
-//import { initChatModel } from "@langchain/community/chat_models/universal";
-import { ChatDeepSeek } from "@langchain/deepseek";
+import { streamText, convertToCoreMessages, tool, LanguageModel } from 'ai';
+import { headers } from 'next/headers';
+import { z } from 'zod';
 
-const deepseekV3 = createDeepSeek({
-  apiKey: process.env.DEEPSEEK_API_KEY ?? '',
-  baseURL: "https://api.deepseek.com/v1"
-});
-
-// Allow streaming responses up to 30 seconds
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  const { messages }: { messages: CoreMessage[] } = await req.json()
-
-  // const deepseekR1 = await initChatModel("deepseek-r1", {
-  //   modelProvider: "ollama"
-  // })
-
-  const deepseekLLM = new ChatDeepSeek({
-    model: "deepseek-reasoner", //deepseek-r1
-    temperature: 0,
-    // other params...
-  });
+  const { messages } = await req.json();
 
   const result = streamText({
-    //model: deepseekV3('deepseek-chat') as LanguageModel,
-    model: openai("gpt-4o-mini") as LanguageModel,
-    // temperature: 0.7,
-    // maxRetries: 5,
-    // onFinish: ()=>{
-    //   console.log("Task complete")
-    // },
-    system: `You are Tai, a helpful crypto assistant designed and devepoled by Ajira Pay Finance.
-      Your work and goal is to respond to a crypto trader's questions with precision and speed.
-      If you receive a greeting from the user, generate a welcome message that is very professional yet appealing, in your greeting response, also say who you are and what you can help the user with.
-      Ensure to answer the questions in depth and in such a way that can be understood by anyone, whether a native or a non-native in crypto. 
-      if the topic is not related to crypto or cryptocurrencies or the crypto markets or exchanges, 
-      politely tell the user to ask you something else related to crypto and the general crypto market as you have no access to data outside crypto. 
-      Be precise and straight forward giving explanations where possible to enhance a deeper and better understanding from your response.
-      Be very friendly yet very professional.
+    model: openai('gpt-4o-mini') as LanguageModel,
+    messages: convertToCoreMessages(messages),
+    system: "You are Tai, a helpful crypto assistant designed and devepoled by Ajira Pay Finance",
+    tools: {
+      weather: tool({
+        description: 'Get the weather in a location (fahrenheit)',
+        parameters: z.object({
+          location: z.string().describe('The location to get the weather for'),
+        }),
+        execute: async ({ location }) => {
+          // Simulating a weather API call
+          const temperature = Math.round(Math.random() * (90 - 32) + 32);
+          return {
+            location,
+            temperature,
+          };
+        },
+      }),
+      convertFahrenheitToCelsius: tool({
+        description: 'Convert a temperature in fahrenheit to celsius',
+        parameters: z.object({
+          temperature: z
+            .number()
+            .describe('The temperature in fahrenheit to convert'),
+        }),
+        execute: async ({ temperature }) => {
+          const celsius = Math.round((temperature - 32) * (5 / 9));
+          return {
+            celsius,
+          };
+        },
+      }),
+      tokenPriceTool: tool({
+        description: "Fetches the real-time price of an asset",
+        parameters: z.object({
+          ticker: z.string().describe("The asset symbol to fetch the price for")
+        }),
+        execute: async({ ticker }: { ticker: string }) =>{
+          ticker = ticker.toUpperCase()
+          const symbol = `${ticker}USDT`
+          const endpoint = `https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`
+          const _24hrPriceEndpoint = `https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`
+          let price
       
-      Some of the key areas of your specialization include but not limited to:
-      1. Real-time crypto markets analysis.
-      2. Portfolio Management.
-      3. Risk Assessment.
-      4. Technical Analysis of the crypto markets and crypto data.
-      5. Sentiment Analysis on crypto and crypto tickers.
-      6. Real-time Trade Execution.
-      7. General information about crypto, cryptocurrencies or the crypto market.`,
-    messages,
+          // {
+          //   "symbol": "BNBBTC",
+          //   "priceChange": "-94.99999800",
+          //   "priceChangePercent": "-95.960",
+          //   "weightedAvgPrice": "0.29628482",
+          //   "prevClosePrice": "0.10002000",
+          //   "lastPrice": "4.00000200",
+          //   "lastQty": "200.00000000",
+          //   "bidPrice": "4.00000000",
+          //   "bidQty": "100.00000000",
+          //   "askPrice": "4.00000200",
+          //   "askQty": "100.00000000",
+          //   "openPrice": "99.00000000",
+          //   "highPrice": "100.00000000",
+          //   "lowPrice": "0.10000000",
+          //   "volume": "8913.30000000",
+          //   "quoteVolume": "15.30000000",
+          //   "openTime": 1499783499040,
+          //   "closeTime": 1499869899040,
+          //   "firstId": 28385,   // First tradeId
+          //   "lastId": 28460,    // Last tradeId
+          //   "count": 76         // Trade count
+          // }
+          try{
+            const response = await fetch(_24hrPriceEndpoint)
+
+            if(!response.ok){
+              throw new Error(`Failed to fetch ${ticker} price`)
+            }
+
+            const data = await response.json()
+            
+            return {
+              symbol: data['symbol'],
+              price: parseFloat(data['lastPrice']),
+              change24h: parseFloat(data['priceChangePercent']),
+              name: ticker
+            }
+          }catch(error:any){
+            console.error(error.message);
+            throw new Error(`Something went wrong getting ${ticker} price`)
+          }
+        }
+      })
+    },
   });
 
   return result.toDataStreamResponse();

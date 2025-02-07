@@ -35,7 +35,7 @@ export default function DashboardHeader() {
   const { setTheme, theme } = useTheme()
 
   return (
-    <div className="sticky top-0 z-50 left-0 right-0 supports-backdrop-blur:bg-background/60 border-b bg-background/95 backdrop-blur">
+    <div className="bg-white dark:bg-[#0F0F12] sticky top-0 z-50 left-0 right-0 supports-backdrop-blur:bg-background/60 border-b bg-background/95 backdrop-blur">
       <nav className="h-14 flex items-center justify-between px-4">
         <div className="hidden lg:block">
           <Link

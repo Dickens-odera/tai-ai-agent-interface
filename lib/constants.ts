@@ -178,11 +178,17 @@ export const navItems: NavItem[] = [
       label: "Dashboard",
     },
     {
-        title: "Agents",
-        href: "/dashboard/agents",
+        title: "Chat",
+        href: "/chat",
         icon: "agent",
         label: "agent",
     },
+  //   {
+  //     title: "Agents",
+  //     href: "/dahbaord/agents",
+  //     icon: "agent",
+  //     label: "agent",
+  // },
     {
       title: "Markets",
       href: "/dashboard/markets",

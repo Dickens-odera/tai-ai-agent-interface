@@ -75,7 +75,7 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
               <span
                 className={cn(
                   "group flex items-center rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground",
-                  path === item.href ? "bg-gray-300 dark:bg-black text-primary dark:text-orange-600" : "transparent",
+                  path === item.href ? "bg-white dark:bg-[#0F0F12] text-primary dark:text-orange-600" : "transparent",
                   item.disabled && "cursor-not-allowed opacity-80",
                 )}
                 //bg-[#4B49AC]
