@@ -76,7 +76,16 @@ export async function POST(req: Request) {
           //   "count": 76         // Trade count
           // }
           try{
-            const response = await fetch(_24hrPriceEndpoint)
+
+            const headers = {
+              "Access-Control-Allow-Origin": "*",
+              "Accept": "application/json",
+              "Content-Type": "application/json"
+            }
+
+            const response = await fetch(_24hrPriceEndpoint,{
+              headers: headers
+            })
 
             if(!response.ok){
               throw new Error(`Failed to fetch ${ticker} price`)
