@@ -57,7 +57,8 @@ export default function TaiInAction() {
                 allowFullScreen
                 color="transparent"
                 className=""
-                src="https://www.loom.com/embed/6108bb2965a04e65afe483b0b821484a?sid=aed19cc9-419d-482e-9ac8-8b1ebd20e6f7" 
+                //src="https://www.loom.com/embed/6108bb2965a04e65afe483b0b821484a?sid=aed19cc9-419d-482e-9ac8-8b1ebd20e6f7"
+                src="https://www.loom.com/embed/5587a1422d474f8cb39110b244f6dbc7?sid=27a87352-aadd-40a8-95e4-7f3565375c0d" 
                 //src={demo}
                 frameBorder={0}
                 >

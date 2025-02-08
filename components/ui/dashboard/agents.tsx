@@ -17,7 +17,7 @@ export const INITIAL_QUESTIONS = [
       content: "Which is the top performing asset on Binance today?",
     },
     {
-      content: "Show me some market charts and derive meaningful statistical data from the response.",
+      content: "Based on the price of various crypto assets right now, which asset do you recommend for a buy signal?",
     },
     {
       content: "What is the sentiment out there on Bitcoin?",
