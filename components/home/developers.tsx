@@ -59,12 +59,12 @@ technical_analyzer = TechnicalAnalyzer(
   period=60
 )
 
-btcAnalysis = await technical_analyzer.analyze_market(
+btc_analysis = await technical_analyzer.analyze_market(
   ticker="BTCUSDT",
   exchange=ExchangeManager.binance
 )
 
-print(btcAnalysis)
+print(btc_analysis)
 \`\`\`
                 `}
               </Markdown>
