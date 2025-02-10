@@ -2,6 +2,7 @@ import { openai } from '@ai-sdk/openai';
 import { streamText, convertToCoreMessages, tool, LanguageModel } from 'ai';
 import { headers } from 'next/headers';
 import { z } from 'zod';
+import Binance from 'binance-api-node'
 
 export const maxDuration = 30;
 
@@ -51,6 +52,8 @@ export async function POST(req: Request) {
           const endpoint = `https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`
           const _24hrPriceEndpoint = `https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`
           let price
+
+          const taiBackendURL = `https://tai-backend-v1.ajirapay.finance/api/v1/${symbol}/price`
       
           // {
           //   "symbol": "BNBBTC",
@@ -83,7 +86,7 @@ export async function POST(req: Request) {
               "Content-Type": "application/json"
             }
 
-            const response = await fetch(_24hrPriceEndpoint,{
+            const response = await fetch(taiBackendURL,{
               headers: headers
             })
 

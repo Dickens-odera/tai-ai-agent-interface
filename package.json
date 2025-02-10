@@ -40,6 +40,7 @@
     "@typescript-eslint/eslint-plugin": "^8.20.0",
     "@uiw/react-md-editor": "^4.0.5",
     "ai": "^4.1.0",
+    "binance-api-node": "^0.12.9",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",

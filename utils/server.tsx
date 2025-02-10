@@ -183,7 +183,7 @@ export function streamRunnableUI<RunInput, RunOutput>(
           if (selectedToolUI && selectedToolComponent) {
             const rawData = output.tool_result;
             const safeData = sanitizeLangChainObject(rawData);
-            selectedToolUI.done(selectedToolComponent.final(safeData));
+            selectedToolUI.done(selectedToolComponent.final(rawData));
           }
         };
 
@@ -197,13 +197,13 @@ export function streamRunnableUI<RunInput, RunOutput>(
 
             const safeValue = sanitizeLangChainObject(chunk);
             //key={streamEvent.run_id.toString()}
-            ui.append(<AIMessage value={safeValue} />);
+            ui.append(<AIMessage value={textStream.value} />);
             callbacks[streamEvent.run_id]= textStream;
            }
 
            if (callbacks[streamEvent.run_id]) {
             const safeChunk = sanitizeLangChainObject(chunk);
-            callbacks[streamEvent.run_id].append(safeChunk);
+            callbacks[streamEvent.run_id].append(chunk.content);
           }
         }
 

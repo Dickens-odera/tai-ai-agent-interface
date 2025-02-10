@@ -4,8 +4,8 @@
 import React, { isValidElement, JSX, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { EndpointsContext } from "@/app/ai/agent";
-import { useActions } from "@/utils/v2-graph-agent/client";
+import { EndspointsContext } from "@/utils/agent";
+import { useActions } from "@/utils/client";
 import { LocalContext } from "@/lib/shared/local-context";
 import { HumanMessageText } from "./message";
 import { Textarea } from "@/components/ui/textarea"
@@ -38,7 +38,7 @@ function FileUploadMessage({ file }: { file: File }) {
 }
 
 export default function ChatV2() {
-  const actions = useActions<typeof EndpointsContext>();
+  const actions = useActions<typeof EndspointsContext>();
   console.log("ACTIONS", actions)
 
   const [elements, setElements] = useState<JSX.Element[]>([]);
