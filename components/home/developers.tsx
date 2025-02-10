@@ -20,7 +20,7 @@ export default function Developers() {
             >
             Harness the power of our AI-driven crypto trading algorithms in your own applications. Our SDK provides
             seamless integration for developers, allowing you to tap into advanced market analysis and automated
-            trading capabilities.
+            trading capabilities with just a few lines of code.
         </p>
       </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -42,7 +42,9 @@ export default function Developers() {
 \`\`\`python
 import os
 from dotenv import load_dotenv
-from tai_ai import TaiAIClient, ExchangeManager
+from tai_ai import TaiAIClient
+from tai_ai.exchanges import ExchangeManager
+from tai_ai.agents import TechnicalAnalyzer
 
 load_dotenv()
 
@@ -50,9 +52,16 @@ TAI_API_KEY = os.environ.get("TAI_API_KEY")
 
 taiAI = TaiAIClient(api_key=TAI_API_KEY)
 
-btcAnalysis = await taiAI.analyzeMarket(
-  exchange=ExchangeManager.binance, 
-  ticker='BTCUSDT'
+technical_analyzer = TechnicalAnalyzer(
+  client=taiAI,
+  model="o3-mini", 
+  indicators=["RSI", "MACD, "EMA", "ADX"],
+  period=60
+)
+
+btcAnalysis = await technical_analyzer.analyze_market(
+  ticker="BTCUSDT",
+  exchange=ExchangeManager.binance
 )
 
 print(btcAnalysis)
@@ -98,13 +107,22 @@ print(btcAnalysis)
               <Markdown>
                 {`
 \`\`\`javascript
-import { TaiAIClient, ExchangeManager } from "@tai-ai/sdk";
+import { TaiAIClient } from "@tai-ai/client";
+import { TechnicalAnalyzer } from "@tai-ai/agents";
+import { ExchangeManager } from "@tai-ai/exchanges";
 
 const TAI_API_KEY = process.env.TAI_API_KEY;
 
 const taiAI = new TaiAIClient(apiKey=TAI_API_KEY);
 
-const btcAnalysis = await taiAI.analyzeMarket(
+const technicalAnalyzer = new TechnicalAnalyzer(
+  client=taiAI, 
+  model="o3-mini", 
+  indicators=["RSI", "MACD, "EMA", "ADX"],
+  period=60
+)
+
+const btcAnalysis = await technicalAnalyzer.analyzeMarket(
   exchange=ExchangeManager.binance, 
   ticker='BTCUSDT'
 );

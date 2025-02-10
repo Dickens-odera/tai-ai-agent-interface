@@ -68,7 +68,7 @@ export default function Pricing() {
                   {
                     plan.isHighlighted && (
                       <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-sm font-medium text-primary-foreground">
-                        Popular
+                        Recommended
                     </div>
                     )
                   }
