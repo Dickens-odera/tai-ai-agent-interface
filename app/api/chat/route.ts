@@ -53,7 +53,7 @@ export async function POST(req: Request) {
           const _24hrPriceEndpoint = `https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`
           let price
 
-          const taiBackendURL = `https://tai-backend-v1.ajirapay.finance/api/v1/${symbol}/price`
+          const taiBackendURL = `https://tai-backend-v1.ajirapay.finance/api/v1/${ticker}/price`
       
           // {
           //   "symbol": "BNBBTC",
