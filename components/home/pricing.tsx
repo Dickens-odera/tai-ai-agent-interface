@@ -45,7 +45,7 @@ export default function Pricing() {
       <BackgroundAnimationV2 />
       <div className="py-12 lg:py-24 max-w-5xl mx-auto px-12 lg:px-0">
         <div className="flex items-center justify-center w-full pb-0">
-          <h2 className="font-bold text-xl uppercase mb-8 text-orange-600">
+          <h2 className="font-bold text-xl mb-8 text-orange-600">
             Pricing
           </h2>
         </div>

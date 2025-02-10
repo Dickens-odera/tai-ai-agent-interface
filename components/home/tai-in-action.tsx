@@ -23,15 +23,15 @@ export default function TaiInAction() {
         />
       </div>
       <div className="flex items-center justify-center w-full pb-6">
-        <h2 className="font-bold text-xl uppercase mb-0 text-orange-600">
-         See Tai In Action
+        <h2 className="font-bold text-xl mb-0 text-orange-600">
+         See Tai in Action
         </h2>
       </div>
       <div className="justify-center items-center flex">
         <p 
             className="text-center px-4 lg:px-0 lg:max-w-4xl mb-24"
             >
-            Discover the power of Tai in navigating the complexities of the crypto market, delivering tailored insights and intelligent responses designed specifically for the ever-evolving world of cryptocurrency
+            Discover the power of Tai AI agent in navigating the complexities of the crypto market, delivering tailored insights and intelligent responses designed specifically for the ever-evolving world of cryptocurrency
         </p>
       </div>
 

@@ -55,7 +55,8 @@ export default function HomePage() {
         <Dot className="text-orange-400"></Dot>
       </div>
 
-      <Pricing />
+      <Developers/>
+     
 
       <div className="flex items-center justify-center">
         <Dot className="text-orange-400"></Dot>
@@ -63,7 +64,7 @@ export default function HomePage() {
         <Dot className="text-orange-400"></Dot>
       </div>
 
-      <Developers/>
+      <Pricing />
       
       <div className="flex items-center justify-center">
         <Dot className="text-orange-400"></Dot>

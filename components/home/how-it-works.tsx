@@ -22,8 +22,8 @@ export default function HowItWorks() {
         />
       </div>
       <div className="flex items-center justify-center w-full pb-6">
-        <h2 className="font-bold text-xl uppercase mb-0 text-orange-600">
-          How it works
+        <h2 className="font-bold text-xl  mb-0 text-orange-600">
+          How It Works
         </h2>
       </div>
       <div className="justify-center items-center flex">

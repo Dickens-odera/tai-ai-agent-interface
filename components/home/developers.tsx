@@ -10,8 +10,8 @@ export default function Developers() {
     <section id="developers" className="py-20  ">
       <div className="max-w-5xl mx-auto">
       <div className="flex items-center justify-center w-full pb-0">
-          <h2 className="font-bold text-xl uppercase mb-8 text-orange-600">
-          Are you a developer?
+          <h2 className="font-bold text-xl  mb-8 text-orange-600">
+            Integrate with just a few lines of code
           </h2>
         </div>
         <div className="flex items-center justify-center w-full pb-12">
@@ -20,7 +20,7 @@ export default function Developers() {
             >
             Harness the power of our AI-driven crypto trading algorithms in your own applications. Our SDK provides
             seamless integration for developers, allowing you to tap into advanced market analysis and automated
-            trading capabilities with just a few lines of code.
+            trading capabilities.
         </p>
       </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
