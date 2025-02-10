@@ -4,6 +4,7 @@ import Header from "@/components/home/header";
 import Footer from "@/components/home/footer";
 import images from '@/lib/shared/images';
 import Image from "next/image";
+import { BackgroundAnimationV2 } from "@/components/home/backgrounds/background-animation";
 
 export default function Page() {
   return (
@@ -11,6 +12,7 @@ export default function Page() {
     <Header/>
     <main className="flex justify-center items-center py-16 mx-auto w-full inset-0 h-full bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
       <BgGradient>
+         <BackgroundAnimationV2 />
         <SignUp />
       </BgGradient>
     </main>

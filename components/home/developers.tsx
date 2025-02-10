@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Code2, ArrowRight } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 import Markdown from "react-markdown"
 
 export default function Developers() {
@@ -20,23 +21,33 @@ export default function Developers() {
               seamless integration for developers, allowing you to tap into advanced market analysis and automated
               trading capabilities.
             </p>
-            <div className="flex bg-muted p-4 rounded-lg mb-6 overflow-scroll">
+            <div className="flex p-4 rounded-lg mb-6 overflow-scroll bg-black text-white">
               <Markdown>
                 {`
-\`\`\`bash
-import { TaiAI } from '@tai-ai/sdk';
+\`\`\`python
+import os
+from dotenv import load_dotenv
+from tai_ai import TaiAIClient
 
-const taiAI = new TaiAI(apiKey);
-const analysis = await taiAI.analyzeMarket('BTC/USD');
-console.log(analysis);
+load_dotenv()
+
+TAI_API_KEY = os.environ.get("TAI_API_KEY")
+
+taiAI = TaiAIClient(api_key=TAI_API_KEY)
+
+btcAnalysis = await taiAI.analyzeMarket('BTCUSDT')
+
+print(btcAnalysis)
 \`\`\`
                 `}
               </Markdown>
             </div>
             <div className="flex space-x-4">
               <Button>
-                Get API Key
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <Link href="/waitlist" className="flex flex-row items-center justify-center gap-2">
+                  Get API Key
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
               </Button>
               <Button variant="outline">
                 View Docs
