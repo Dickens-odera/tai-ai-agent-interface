@@ -1,7 +1,8 @@
 'use client'
 
 import * as React from 'react'
-import { Home, MessageSquare, Settings } from 'lucide-react'
+import { Home, MessageSquare, Settings, LayoutDashboard, ListCheckIcon } from 'lucide-react'
+import Link from "next/link"
 
 import {
   Sidebar,
@@ -17,8 +18,9 @@ import {
 } from '@/components/ui/sidebar'
 
 const sidebarItems = [
-  { icon: Home, label: 'Home', href: '/dashboard' },
+  { icon: Home, label: 'Dashboard', href: '/dashboard' },
   { icon: MessageSquare, label: 'Chat', href: '/chat' },
+  { icon: ListCheckIcon, label: 'History', href: '/chat' },
 ]
 
 export function AppSidebar() {
@@ -35,10 +37,10 @@ export function AppSidebar() {
               {sidebarItems.map((item) => (
                 <SidebarMenuItem key={item.label}>
                   <SidebarMenuButton asChild>
-                    <a href={item.href}>
+                    <Link href={item.href}>
                       <item.icon className="mr-2 h-4 w-4" />
                       <span>{item.label}</span>
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
