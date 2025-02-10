@@ -8,8 +8,8 @@ import React from 'react'
 function Agents() {
   return (
     // <AgentPage />
-    // <Chat />
-    <ChatV2/>
+    <Chat />
+    // <ChatV2/>
   )
 }
 
