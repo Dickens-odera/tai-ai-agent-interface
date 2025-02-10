@@ -18,8 +18,7 @@ import {
 } from '@/components/ui/sidebar'
 
 const sidebarItems = [
-  { icon: Home, label: 'Dashboard', href: '/dashboard' },
-  { icon: MessageSquare, label: 'Chat', href: '/chat' },
+  { icon: Home, label: 'Home', href: '/dashboard' },
   { icon: ListCheckIcon, label: 'History', href: '/chat' },
 ]
 

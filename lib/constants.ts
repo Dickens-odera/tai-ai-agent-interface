@@ -178,7 +178,7 @@ export const navItems: NavItem[] = [
       label: "Dashboard",
     },
     {
-        title: "Chat",
+        title: "Ask Tai",
         href: "/chat",
         icon: "agent",
         label: "agent",
