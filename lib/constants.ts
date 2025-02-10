@@ -4,6 +4,7 @@ import { ISubscriptionPlan } from "@/lib/shared/interfaces";
 export const subscriptionPlans: ISubscriptionPlan[] = [
     {
       index: 0,
+      isHighlighted: false,
       id: "basic",
       name: "Basic",
       hasFreeTrial: true,
@@ -27,6 +28,7 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
     },
     {
       index: 1,
+      isHighlighted: true,
       id: "pro",
       name: "Pro",
       hasFreeTrial: false,
@@ -51,6 +53,7 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
     },
     {
         index: 2,
+        isHighlighted: false,
         id: "enterprice",
         name: "Enterprise",
         hasFreeTrial: false,

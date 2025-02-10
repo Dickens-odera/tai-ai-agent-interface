@@ -60,7 +60,7 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
   },[userId])
 
   return (
-    <nav className="grid items-start gap-1 2xl:gap-2">
+    <nav className="grid items-start gap-1 2xl:gap-2 ">
       {items.map((item, index) => {
         const Icon = Icons[item.icon || "arrowRight"];
         return (

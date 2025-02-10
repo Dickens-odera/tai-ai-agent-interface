@@ -30,6 +30,7 @@ export interface ISubscriptionPlan{
     priceId?: string;
     hasFreeTrial?: boolean;
     freeTrialPeriod?: Number;
+    isHighlighted?: boolean;
 }
 
 export interface IStripeCheckoutTransactionParams{

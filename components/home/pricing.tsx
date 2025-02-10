@@ -62,9 +62,16 @@ export default function Pricing() {
                 <div
                   className={cn(
                     "shadow-lg transition-transform hover:scale-105 relative flex flex-col h-full gap-4 lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl",
-                    plan.id === "pro" && "border-orange-500 gap-5 border-2"
+                    plan.id === "pro" && "border-orange-500 gap-5 border-2 mt-4 sm:mt-0"
                   )}
                 >
+                  {
+                    plan.isHighlighted && (
+                      <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-sm font-medium text-primary-foreground">
+                        Popular
+                    </div>
+                    )
+                  }
                   <div className="flex justify-between items-center gap-4">
                     <div>
                       <p className="text-lg lg:text-xl font-bold capitalize">

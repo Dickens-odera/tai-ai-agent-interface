@@ -6,7 +6,7 @@ export default function CTA(){
     return (
         <>
             <section className="relative overflow-hidden" id="cta">
-                <div className="py-12 lg:py-24 max-w-5xl mx-auto px-12 lg:px-0">
+                <div className="py-12 lg:py-24 w-full mx-auto sm:max-w-5xl px-12 lg:px-0">
                     <div className="w-full rounded-lg bg-gradient-to-tr from-indigo-500 via-orange-500  to-indigo-500 h-[300px] content-center">
                         <div className="flex flex-col gap-1 items-center justify-center">
                                 <h2 className="text-white text-center max-w-2xl">Ready to unlock the power of AI in your crypto trading strategy?</h2>
