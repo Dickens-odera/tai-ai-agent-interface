@@ -17,6 +17,8 @@ import GradientBackground from "./home/gradient-background";
 import BackgroundAnimation from "./home/animated-backgroun";
 import LightBackgroundAnimation from "./home/framer-light-background-animation";
 import Developers from "./home/developers";
+import { BackgroundAnimationV2 } from "./home/backgrounds/background-animation";
+import { SmoothScrollWrapper } from "./home/SmoothScrollWrapper";
 
 export default function HomePage() {
   return (
@@ -24,8 +26,11 @@ export default function HomePage() {
     bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"
     >
       <BgGradient />
+      <BackgroundAnimationV2 />
+      {/* <BackgroundAnimationV2 /> */}
       {/* <EnhancedBackground/> */}
       {/* <LightBackground/> */}
+      {/* <SmoothScrollWrapper /> */}
       {/* <BackgroundAnimation/> */}
       {/* <LightBackgroundAnimation/> */}
       <Banner />

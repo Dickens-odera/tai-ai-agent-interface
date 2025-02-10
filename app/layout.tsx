@@ -7,6 +7,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { ClerkProvider } from "@clerk/nextjs";
 import Header from "@/components/home/header";
 import MouseMoveEffect from "@/components/mouse-move-effect";
+import { BackgroundAnimationV2 } from "@/components/home/backgrounds/background-animation";
+import { SmoothScrollWrapper } from "@/components/home/SmoothScrollWrapper";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -59,8 +61,15 @@ export default function RootLayout({
         >
            {/* <Header /> */}
               <main>
-                <MouseMoveEffect/>
-                {children}
+                {/* <MouseMoveEffect/> */}
+               
+                {/* <BackgroundAnimationV2 /> */}
+                
+               
+
+                <SmoothScrollWrapper>
+                    {children}
+                  </SmoothScrollWrapper>
                 
               </main>
             <Toaster />

@@ -24,7 +24,7 @@ const sidebarItems = [
 
 export function AppSidebar() {
   return (
-    <Sidebar>
+    <Sidebar className=''>
       <SidebarHeader>
         <h2 className="font-semibold text-lg text-orange-500">Tai<span className="text-purple-600">AI</span></h2>
       </SidebarHeader>

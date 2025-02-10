@@ -15,6 +15,8 @@ import { Avatar } from "@/components/common/message"
 import { AIMessageText, HumanMessageText } from "@/components/prebuilt/message"
 import CryptoCard from "@/components/prebuilt/tai-responses/price-fetcher/CryptoCard"
 import { INITIAL_QUESTIONS } from "@/components/ui/dashboard/agents"
+import BgGradient from "@/components/common/bg-gradient"
+import {SendIcon} from "lucide-react"
 
 export default function ChatPage() {
   const { messages, input, handleInputChange, handleSubmit, isLoading, stop , error, reload, setInput} = useChat({
@@ -63,15 +65,29 @@ export default function ChatPage() {
   };
 
   return (
-    <SidebarProvider>
+    <SidebarProvider className="bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
       <div className="flex h-screen  w-full sm:w-[90%] mx-auto ">
+        
         <AppSidebar />
-        <SidebarInset className="flex-1 overflow-hidden flex flex-col mt-4 ">
-          <Card className="flex-1 overflow-hidden flex flex-col bg-[radial-gradient(#e5e7eb_1px,transparent_1px)]">
+        <SidebarInset className="flex-1 overflow-hidden flex flex-col mt-4">
+          <Card className="flex-1 overflow-hidden flex flex-col bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
             <CardHeader>
-              <CardTitle>Chat</CardTitle>
+              {
+                messages.length > 0 ? (
+                  <>
+                    <CardTitle></CardTitle>
+                  </>
+                ):
+
+                (
+                  <>
+                    <CardTitle>Start a conversation with Tai</CardTitle>
+                  </>
+                )
+              }
             </CardHeader>
             <CardContent className="flex-1 overflow-y-auto pb-4">
+              
               {messages.map((m, index) => (
                 <div key={m.content} className="mb-4 flex flex-row items-start gap-2 justify-start"> 
                   {m.role === "assistant" && m.toolInvocations ? (
@@ -163,7 +179,7 @@ export default function ChatPage() {
                       )}
             </CardContent>
           </Card>
-          <div className="p-4 bg-background border-t ">
+          <div className="p-4 bg-background border-t bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
             <form ref={formRef} onSubmit={handleSubmit} className="flex space-x-2 bottom-2 left-0 right-0 items-center justify-center">
               <Textarea
                 ref={textareaRef}
@@ -176,7 +192,7 @@ export default function ChatPage() {
                 rows={1}
                 readOnly={isLoading}
               />
-              <Button disabled={isLoading} type="submit">Send</Button>
+              <Button disabled={isLoading} type="submit"><SendIcon/></Button>
             </form>
           </div>
         </SidebarInset>

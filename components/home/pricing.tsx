@@ -9,6 +9,7 @@ import { useAuth } from "@clerk/nextjs";
 import { initiatePlanUpgrade } from "@/actions/stripe";
 import { ISubscriptionPlan, IStripeCheckoutTransactionParams } from "@/lib/shared/interfaces";
 import { redirect } from 'next/navigation'
+import { BackgroundAnimationV2 } from "./backgrounds/background-animation";
 
 export default function Pricing() {
     const [loading, setLoading] = useState<boolean>(false);
@@ -41,6 +42,7 @@ export default function Pricing() {
 
   return (
     <section className="relative overflow-hidden" id="pricing">
+      <BackgroundAnimationV2 />
       <div className="py-12 lg:py-24 max-w-5xl mx-auto px-12 lg:px-0">
         <div className="flex items-center justify-center w-full pb-0">
           <h2 className="font-bold text-xl uppercase mb-8 text-orange-600">
@@ -56,10 +58,10 @@ export default function Pricing() {
       </div>
         <div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8">
           {subscriptionPlans.map((plan: ISubscriptionPlan, index) => (
-              <div className="relative w-full max-w-lg" key={index}>
+              <div className="relative w-full max-w-lg " key={index}>
                 <div
                   className={cn(
-                    "relative flex flex-col h-full gap-4 lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl",
+                    "shadow-lg transition-transform hover:scale-105 relative flex flex-col h-full gap-4 lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl",
                     plan.id === "pro" && "border-orange-500 gap-5 border-2"
                   )}
                 >
