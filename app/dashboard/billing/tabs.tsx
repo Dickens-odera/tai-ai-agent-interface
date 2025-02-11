@@ -12,6 +12,7 @@ import { initiatePlanUpgrade } from "@/actions/stripe"
 import { useAuth } from "@clerk/nextjs"
 import { useGlobalContext } from "@/hooks/useGlobalContext"
 import { ThreeDots } from "react-loader-spinner"
+import moment, { Moment } from "moment"
 
 export default function TabSection() {
     const [selectedTab, setSelectedTab] = useState("plans")
@@ -23,6 +24,13 @@ export default function TabSection() {
     const otherLetters = userSubscriptionPlan?.planAlias?.slice(1)
     const planName = (firstLetter?.toString() || "") + (otherLetters?.toString() || "");
 
+    let planExpiry = "";
+
+    if(isProUser){
+      planExpiry = moment(userSubscriptionPlan?.stripeCurrentPeriodEnd).format("LLL")
+    }
+
+    
     const triggerPlanUpgrade = async(
       plan: IStripeCheckoutTransactionParams, 
       index: number
@@ -246,7 +254,7 @@ export default function TabSection() {
                             <div className="">
                               <p>Next Billing Period</p>
                             </div>
-                            <div className="font-bold"> { userSubscriptionPlan?.stripeCurrentPeriodEnd?.toLocaleDateString() }</div>
+                            <div className="font-bold"> { planExpiry }</div>
                           </div>
                           <div className="mt-2">
                             <Button className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">

@@ -151,7 +151,7 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
 
                       <CardFooter>
                           <Button className="w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">
-                            <Link href="/dashboard/billing">Upgrade</Link>
+                            <Link href="/dashboard/billing">Upgrade to Pro</Link>
                           </Button>
                       </CardFooter>
             </Card>

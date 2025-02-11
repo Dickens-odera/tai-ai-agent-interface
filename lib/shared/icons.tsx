@@ -51,7 +51,8 @@ import {
     History,
     BrainIcon,
     ChartPie,
-    ChartCandlestick
+    ChartCandlestick,
+    Flashlight
   } from "lucide-react";
   
   export type Icon = LucideIcon;
@@ -103,6 +104,7 @@ import {
     history: History,
     agent: BrainIcon,
     chart: ChartPie,
+    flash: Flashlight,
     bollingerBands: ChartCandlestick,
     gitHub: ({ ...props }: LucideProps) => (
       <svg
