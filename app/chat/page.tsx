@@ -192,7 +192,7 @@ export default function ChatPage() {
                 rows={1}
                 readOnly={isLoading}
               />
-              <Button disabled={isLoading} type="submit"><SendIcon/></Button>
+              <Button disabled={isLoading} type="submit" className="bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600"><SendIcon/></Button>
             </form>
           </div>
         </SidebarInset>

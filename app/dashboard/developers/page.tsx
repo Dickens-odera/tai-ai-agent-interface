@@ -32,7 +32,7 @@ function Developers() {
                 <div className="mt-6 space-y-4">
                   <div className="flex flex-row items-center justify-between">
                     <h3 className="text-lg font-medium">Projects</h3>
-                    <Button className="rounded-full">
+                    <Button className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600">
                       Create New Project
                     </Button>
                   </div>
@@ -76,7 +76,7 @@ function Developers() {
                 <div className="mt-6 space-y-4 ">
                 <div className="flex flex-row items-center justify-between">
                     <h3 className="text-lg font-medium">API Keys</h3>
-                    <Button className="rounded-full">
+                    <Button className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600">
                       Generate New Key
                     </Button>
                   </div>
