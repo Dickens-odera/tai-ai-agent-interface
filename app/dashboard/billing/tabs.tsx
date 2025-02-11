@@ -18,6 +18,9 @@ export default function TabSection() {
     const [planIndex, setPlanIndex] = useState<Number|null>(null)
     const { userId, userSubscriptionPlan, isProUser } = useGlobalContext();
 
+    const firstLetter = userSubscriptionPlan?.planAlias?.charAt(0)?.toUpperCase();
+    const otherLetters = userSubscriptionPlan?.planAlias?.slice(1)
+    const planName = (firstLetter?.toString() || "") + (otherLetters?.toString() || "");
 
     const triggerPlanUpgrade = async(
       plan: IStripeCheckoutTransactionParams, 
@@ -183,7 +186,7 @@ export default function TabSection() {
                   {
                     isProUser && (
                       <>
-                         <p>Current Plan: <span className="font-bold"> { userSubscriptionPlan?.planAlias}</span></p>
+                         <p>Current Plan: <span className="font-bold"> { planName }</span></p>
                          <p className="mb-2">Next Billing Period: <span className="font-bold"> { userSubscriptionPlan?.stripeCurrentPeriodEnd?.toLocaleDateString()}</span></p>
                          <Button className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">
                             Manage Subscription
