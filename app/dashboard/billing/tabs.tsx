@@ -244,7 +244,7 @@ export default function TabSection() {
                       {
                         isProUser && (
                           <>
-                          <div className="flex flex-row items-center justify-start gap-2">
+                          <div className="flex flex-row items-center justify-start gap-2 mb-1">
                             <div className="">
                               <p>Current Plan</p>
                             </div>
