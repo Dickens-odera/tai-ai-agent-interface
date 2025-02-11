@@ -185,6 +185,9 @@ export default function TabSection() {
                       <>
                          <p>Current Plan: <span className="font-bold"> { userSubscriptionPlan?.planAlias}</span></p>
                          <p>Next Billing Period: <span className="font-bold"> { userSubscriptionPlan?.stripeCurrentPeriodEnd?.toLocaleDateString()}</span></p>
+                         <Button className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">
+                            Manage Subscription
+                         </Button>
                       </>
                     )
                   }
