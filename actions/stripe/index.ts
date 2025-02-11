@@ -47,7 +47,7 @@ export const initiatePlanUpgrade = async(
             mode: 'subscription',
             success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard/billing/success`,
             cancel_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard/billing`,
-            payment_method_types: ["card"],
+            payment_method_types: ["card", "cashapp"],
             customer_email : user.emailAddresses[0].emailAddress,
             payment_method_collection: "always"
         }

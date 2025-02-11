@@ -23,7 +23,7 @@ export default function Pricing() {
     ) =>{
 
       if(!userId){
-        redirect('/sign-in?redirect_url=/pricing')
+        redirect('/sign-in?redirect_url=/dashboard/billing')
       }
 
       try{
@@ -41,7 +41,7 @@ export default function Pricing() {
     }
 
   return (
-    <section className="relative overflow-hidden" id="pricing">
+    <section className="relative overflow-scroll h-full scrollbar-hide" id="pricing">
       <BackgroundAnimationV2 />
       <div className="py-12 lg:py-24 max-w-5xl mx-auto px-12 lg:px-0">
         <div className="flex items-center justify-center w-full pb-0">
@@ -53,7 +53,7 @@ export default function Pricing() {
         <p 
             className="text-center px-4 lg:px-0 lg:max-w-4xl mb-10"
             >
-            Start with a 7 day free trial then upgrade to unlock more trading features with TaiAI as per your trading and market needs.
+            Flexible pricing for your trading needs.
         </p>
       </div>
         <div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8">

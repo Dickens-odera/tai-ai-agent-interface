@@ -86,7 +86,7 @@ export default function ChatPage() {
                 )
               }
             </CardHeader>
-            <CardContent className="flex-1 overflow-y-auto pb-4">
+            <CardContent className="flex-1 overflow-scroll h-full scrollbar-hide pb-4">
               
               {messages.map((m, index) => (
                 <div key={m.content} className="mb-4 flex flex-row items-start gap-2 justify-start"> 

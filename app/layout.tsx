@@ -67,9 +67,9 @@ export default function RootLayout({
                 
                
 
-                <SmoothScrollWrapper>
+                {/* <SmoothScrollWrapper> */}
                     {children}
-                  </SmoothScrollWrapper>
+                  {/* </SmoothScrollWrapper> */}
                 
               </main>
             <Toaster />
