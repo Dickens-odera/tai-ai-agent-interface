@@ -6,15 +6,15 @@ import { usePathname } from "next/navigation";
 import { Icons } from "@/lib/shared/icons";
 import { cn } from "@/lib/utils";
 import { NavItem } from "@/lib/constants";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction } from "react";
 import {Separator} from '@/components/ui/separator'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../ui/card";
 import { Button } from "../ui/button";
 import Image from "next/image";
 import Logo from '@/app/assets/logo/apple-touch-icon.png';
-import { SignedIn, SignedOut, SignInButton, useAuth, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import { useClientMediaQuery } from '@/hooks/use-client-media-query';
-import { useCheckActiveSubscription } from "@/hooks/use-check-subscription";
+import { useGlobalContext } from "@/hooks/useGlobalContext";
 
 interface DashboardNavProps {
   items: NavItem[];
@@ -40,24 +40,12 @@ const NavLink = ({
 export function DashboardNav({ items, setOpen }: DashboardNavProps) {
   const path = usePathname();
   const isMobile = useClientMediaQuery('(max-width: 600px)')
-  const [isSubScribed, setIsSubscribed] = useState<boolean>(false);
-  const [isCheckingSubscription, setIsCheckingSubscription] = useState<boolean>(true);
 
-  const {userId} = useAuth();
+  const { isProUser, userSubscriptionPlan } = useGlobalContext()
 
   if (!items?.length) {
     return null;
   }
-
-  const checkSubscription = async() =>{
-    const hasActiveSubscrition = await useCheckActiveSubscription(userId!);
-    setIsSubscribed(hasActiveSubscrition);
-    setIsCheckingSubscription(false);
-  }
-
-  useEffect(() =>{
-    checkSubscription();
-  },[userId])
 
   return (
     <nav className="grid items-start gap-1 2xl:gap-2 overflow-scroll h-full scrollbar-hide">
@@ -125,7 +113,7 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
         {/* <Separator className="my-3" /> */}
 
         {
-          !isCheckingSubscription && !isSubScribed && (
+          !isProUser || userSubscriptionPlan == null || userSubscriptionPlan == undefined && (
             <>
             <Card
                   //className="bg-muted/50 relative mt-8 flex flex-col justify-center items-center"
@@ -163,7 +151,7 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
 
                       <CardFooter>
                           <Button className="w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">
-                            <Link href="/#pricing">Upgrade</Link>
+                            <Link href="/dashboard/billing">Upgrade</Link>
                           </Button>
                       </CardFooter>
             </Card>
