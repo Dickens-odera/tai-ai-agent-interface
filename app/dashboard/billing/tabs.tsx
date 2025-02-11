@@ -171,7 +171,25 @@ export default function TabSection() {
           <TabsContent value="billing">
             <div className="mt-6 space-y-4">
                 <h3 className="text-lg font-medium">Billing</h3>
-                <p>Billing information and reminders will be shown here.</p>
+                {
+                  !isProUser && (
+                    <>
+                      <p>Billing information and reminders will be shown here.</p>
+                    </>
+                  )
+                }
+                
+                <div>
+                  {
+                    isProUser && (
+                      <>
+                         <p>Current Plan: <span className="font-bold"> { userSubscriptionPlan?.planAlias}</span></p>
+                         <p>Next Billing Period: <span className="font-bold"> { userSubscriptionPlan?.stripeCurrentPeriodEnd?.toLocaleDateString()}</span></p>
+                      </>
+                    )
+                  }
+                 
+                </div>
             </div>
           </TabsContent>
         </Tabs>
