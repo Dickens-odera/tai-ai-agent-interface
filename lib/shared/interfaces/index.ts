@@ -17,7 +17,7 @@ export interface IStripeSubscription{
     stripeSubscriptionId?: string;
     stripePriceId?: string;
     stripeCurrentPeriodEnd?: Date;
-    planAlias:string;
+    planAlias?:string;
 }
 
 export interface ISubscriptionPlan{

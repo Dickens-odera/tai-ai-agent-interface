@@ -40,6 +40,7 @@ export async function POST(request: NextRequest){
             stripeSubscriptionId: subscription.id,
             stripeCustomerId: subscription.customer as string,
             stripePriceId: subscription.items.data[0].price.id,
+            planAlias: session?.metadata?.plan_alias,
             stripeCurrentPeriodEnd: new Date(
                 subscription.current_period_end * 1000
             ),

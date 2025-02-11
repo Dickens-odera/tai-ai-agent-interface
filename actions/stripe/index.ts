@@ -42,7 +42,8 @@ export const initiatePlanUpgrade = async(
             ],
             client_reference_id: user.id,
             metadata: {
-                userId: user.id
+                userId: user.id,
+                plan_alias: planParams.plan.id
             },
             mode: 'subscription',
             success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/dashboard/billing/success`,
