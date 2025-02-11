@@ -41,7 +41,7 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
   const path = usePathname();
   const isMobile = useClientMediaQuery('(max-width: 600px)')
 
-  const { isProUser, userSubscriptionPlan } = useGlobalContext()
+  const { isDataLoaded, isProUser } = useGlobalContext()
 
   if (!items?.length) {
     return null;
@@ -113,7 +113,7 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
         {/* <Separator className="my-3" /> */}
 
         {
-          !isProUser && (
+          isDataLoaded && !isProUser && (
             <>
             <Card
                   //className="bg-muted/50 relative mt-8 flex flex-col justify-center items-center"
