@@ -10,13 +10,14 @@ import { IStripeCheckoutTransactionParams, ISubscriptionPlan } from "@/lib/share
 import { cn } from "@/lib/utils"
 import { initiatePlanUpgrade } from "@/actions/stripe"
 import { useAuth } from "@clerk/nextjs"
+import { useGlobalContext } from "@/hooks/useGlobalContext"
 
 export default function TabSection() {
     const [selectedTab, setSelectedTab] = useState("plans")
     const [loading, setLoading] = useState<boolean>(false);
     const [planIndex, setPlanIndex] = useState<Number|null>(null)
-    
-    const { userId } = useAuth()
+    const { userId, userSubscriptionPlan, isProUser } = useGlobalContext();
+
 
     const triggerPlanUpgrade = async(
       plan: IStripeCheckoutTransactionParams, 
@@ -99,7 +100,7 @@ export default function TabSection() {
                             <div className="space-y-2 flex items-center justify-center">
                                 <Button
                                 variant={"link"}
-                                disabled={loading && plan.index == planIndex}
+                                disabled={loading && plan.index == planIndex || userSubscriptionPlan != null || userSubscriptionPlan != undefined}
                                 onClick={() => triggerPlanUpgrade({
                                     amount: plan.price,
                                     description: plan.description,
@@ -114,7 +115,8 @@ export default function TabSection() {
                                 <div
                                     className="flex gap-1 items-center"
                                 >
-                                    { planIndex == index ? "Loading...": plan.hasFreeTrial ? "Start Free Trial": "Get Started"} <ArrowRight size={18} />
+                                    { 
+                                    planIndex == index ? "Loading...": userSubscriptionPlan != null ? "Current Plan" : plan.hasFreeTrial ? "Start Free Trial": "Get Started"} <ArrowRight size={18} />
                                 </div>
                                 </Button>
                             </div>

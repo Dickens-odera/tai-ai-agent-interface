@@ -1,5 +1,8 @@
+"use client"
+
 import { Button } from '@/components/ui/button'
-import React from 'react'
+import { useGlobalContext } from '@/hooks/useGlobalContext'
+import React, { useState } from 'react'
 
 function History() {
   return (
