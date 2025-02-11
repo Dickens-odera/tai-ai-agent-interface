@@ -11,12 +11,13 @@ import { cn } from "@/lib/utils"
 import { initiatePlanUpgrade } from "@/actions/stripe"
 import { useAuth } from "@clerk/nextjs"
 import { useGlobalContext } from "@/hooks/useGlobalContext"
+import { ThreeDots } from "react-loader-spinner"
 
 export default function TabSection() {
     const [selectedTab, setSelectedTab] = useState("plans")
     const [loading, setLoading] = useState<boolean>(false);
     const [planIndex, setPlanIndex] = useState<Number|null>(null)
-    const { userId, userSubscriptionPlan, isProUser } = useGlobalContext();
+    const { userId, userSubscriptionPlan, isProUser, isDataLoaded } = useGlobalContext();
 
     const firstLetter = userSubscriptionPlan?.planAlias?.charAt(0)?.toUpperCase();
     const otherLetters = userSubscriptionPlan?.planAlias?.slice(1)
@@ -56,8 +57,31 @@ export default function TabSection() {
           </TabsList>
           <TabsContent value="plans">
             <div className="mt-6 space-y-4 ">
-                <h3 className="text-lg font-medium">Plans</h3>
-                <div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8 mb-10">
+              {
+                !isDataLoaded && (
+                  <>
+                    <div className="flex flex-row gap-1 items-center justify-start">
+                      <p>Loading</p>
+                      <ThreeDots
+                        visible={true}
+                        height="20"
+                        width="20"
+                        color="purple"
+                        radius="9"
+                        ariaLabel="three-dots-loading"
+                        wrapperStyle={{}}
+                        wrapperClass=""
+                        />
+                   </div>
+                  </>
+                )
+              }
+                
+                {
+                  isDataLoaded && (
+                    <>
+                    <h3 className="text-lg font-medium">Plans</h3>
+                    <div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8 mb-10">
                     {subscriptionPlans.map((plan: ISubscriptionPlan, index) => (
                         <div className="relative w-full max-w-lg " key={index}>
                             <div
@@ -129,6 +153,10 @@ export default function TabSection() {
                         )
                     )}
                     </div>
+                    </>
+                  )
+                }
+                
             </div>
           
           </TabsContent>
@@ -173,29 +201,55 @@ export default function TabSection() {
 
           <TabsContent value="billing">
             <div className="mt-6 space-y-4">
-                <h3 className="text-lg font-medium">Billing</h3>
-                {
-                  !isProUser && (
-                    <>
-                      <p>Billing information and reminders will be shown here.</p>
-                    </>
-                  )
-                }
-                
-                <div>
-                  {
-                    isProUser && (
-                      <>
-                         <p>Current Plan: <span className="font-bold"> { planName }</span></p>
-                         <p className="mb-2">Next Billing Period: <span className="font-bold"> { userSubscriptionPlan?.stripeCurrentPeriodEnd?.toLocaleDateString()}</span></p>
-                         <Button className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">
-                            Manage Subscription
-                         </Button>
-                      </>
-                    )
-                  }
-                 
-                </div>
+              {
+                !isDataLoaded && (
+                  <>
+                    <div className="flex flex-row gap-1 items-center justify-start">
+                      <p>Loading</p>
+                      <ThreeDots
+                        visible={true}
+                        height="20"
+                        width="20"
+                        color="purple"
+                        radius="9"
+                        ariaLabel="three-dots-loading"
+                        wrapperStyle={{}}
+                        wrapperClass=""
+                        />
+                   </div>
+                  </>
+                )
+              }
+              {
+                isDataLoaded && (
+                  <>
+                    <h3 className="text-lg font-medium">Billing</h3>
+                    {
+                      !isProUser && (
+                        <>
+                          <p>Billing information and reminders will be shown here.</p>
+                        </>
+                      )
+                    }
+                    
+                    <div>
+                      {
+                        isProUser && (
+                          <>
+                            <p>Current Plan: <span className="font-bold"> { planName }</span></p>
+                            <p className="mb-2">Next Billing Period: <span className="font-bold"> { userSubscriptionPlan?.stripeCurrentPeriodEnd?.toLocaleDateString()}</span></p>
+                            <Button className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">
+                                Manage Subscription
+                            </Button>
+                          </>
+                        )
+                      }
+                    
+                    </div>
+                  </>
+                )
+              }
+
             </div>
           </TabsContent>
         </Tabs>
