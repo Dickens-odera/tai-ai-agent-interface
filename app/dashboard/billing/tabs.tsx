@@ -236,15 +236,26 @@ export default function TabSection() {
                       {
                         isProUser && (
                           <>
-                            <p>Current Plan: <span className="font-bold"> { planName }</span></p>
-                            <p className="mb-2">Next Billing Period: <span className="font-bold"> { userSubscriptionPlan?.stripeCurrentPeriodEnd?.toLocaleDateString()}</span></p>
+                          <div className="flex flex-row items-center justify-start gap-2">
+                            <div className="">
+                              <p>Current Plan</p>
+                            </div>
+                            <div className="font-bold">{ planName }</div>
+                          </div>
+                          <div className="flex flex-row items-center justify-start gap-2">
+                            <div className="">
+                              <p>Next Billing Period</p>
+                            </div>
+                            <div className="font-bold"> { userSubscriptionPlan?.stripeCurrentPeriodEnd?.toLocaleDateString() }</div>
+                          </div>
+                          <div className="mt-2">
                             <Button className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">
-                                Manage Subscription
-                            </Button>
+                                  Manage Subscription
+                              </Button>
+                          </div>
                           </>
                         )
                       }
-                    
                     </div>
                   </>
                 )
