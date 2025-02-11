@@ -20,11 +20,8 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
         "Basic portfolio tracking and risk management",
         "24/7 support"
     ],
-      paymentLink: "https://buy.stripe.com/test_00g5la7cY04UbaEbIK",
-      priceId:
-        process.env.NODE_ENV === "development"
-          ? "price_1QifLoCRGqmlwKfpgKc4YlRb"
-          : "",
+      paymentLink: "",
+      priceId: ""
     },
     {
       index: 1,
@@ -45,11 +42,8 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
         "Multi-exchange integration (e.g., Binance, Coinbase Pro, Kraken)",
         "Priority email and chat support"
     ],
-      paymentLink: "https://buy.stripe.com/test_14kaFu2WIeZO2E8fYZ",
-      priceId:
-        process.env.NODE_ENV === "development"
-          ? "price_1QifMICRGqmlwKfpbpwQY36I"
-          : "",
+      paymentLink: "",
+      priceId: "",
     },
     {
         index: 2,
@@ -69,11 +63,8 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
             "Dedicated account manager & 24/7 VIP support",
             "Customizable alerts & notifications (unlimited assets)"
         ],
-        paymentLink: "https://buy.stripe.com/test_fZe4h640MdVKbaEaEE",
-        priceId:
-          process.env.NODE_ENV === "development"
-            ? "price_1QifMoCRGqmlwKfpYS5Olvu7"
-            : "",
+        paymentLink: "",
+        priceId: ""
       },
   ];
   

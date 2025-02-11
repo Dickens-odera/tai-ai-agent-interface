@@ -83,7 +83,8 @@ export const storeSubscriptionData = async(
             stripeSubscriptionId: subscription.stripeSubscriptionId,
             stripeCurrentPeriodEnd: subscription.stripeCurrentPeriodEnd,
             stripeCustomerId: subscription.stripeCustomerId,
-            stripePriceId: subscription.stripePriceId
+            stripePriceId: subscription.stripePriceId,
+            planAlias: subscription.planAlias
         }
     });
 }
@@ -130,7 +131,8 @@ export const getUserSubscription = async(
             deletedAt: true,
             updatedAt: true,
             id: true,
-            userId: true
+            userId: true,
+            planAlias: true
         }
     });
 }

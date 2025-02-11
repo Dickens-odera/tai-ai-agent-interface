@@ -116,7 +116,8 @@ export default function TabSection() {
                                     className="flex gap-1 items-center"
                                 >
                                     { 
-                                    planIndex == index ? "Loading...": userSubscriptionPlan != null ? "Current Plan" : plan.hasFreeTrial ? "Start Free Trial": "Get Started"} <ArrowRight size={18} />
+                                      planIndex == index ? "Loading...": userSubscriptionPlan != null  && userSubscriptionPlan.planAlias == plan.id ? "Current Plan" : plan.hasFreeTrial ? "Start Free Trial": "Get Started"
+                                    } <ArrowRight size={18} />
                                 </div>
                                 </Button>
                             </div>

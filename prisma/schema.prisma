@@ -30,6 +30,7 @@ model StripeSubscription{
   stripeSubscriptionId      String?       @unique @map(name: "stripe_subscription_id")
   stripePriceId             String?       @map(name: "stripe_price_id")
   stripeCurrentPeriodEnd    DateTime?     @map(name:"stripe_current_period_end")
+  planAlias                 String?       @map(name:"stripe_plan_alias")
   createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
   updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
   deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")
