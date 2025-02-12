@@ -52,7 +52,10 @@ import {
     BrainIcon,
     ChartPie,
     ChartCandlestick,
-    Flashlight
+    Flashlight,
+    Settings2,
+    LayoutDashboard,
+    InfoIcon,
   } from "lucide-react";
   
   export type Icon = LucideIcon;
@@ -106,6 +109,8 @@ import {
     chart: ChartPie,
     flash: Flashlight,
     bollingerBands: ChartCandlestick,
+    settings2: Settings2,
+    info:InfoIcon,
     gitHub: ({ ...props }: LucideProps) => (
       <svg
         aria-hidden="true"

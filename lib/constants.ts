@@ -134,31 +134,37 @@ export interface NavItem {
 export const homePageMobileNavItems: NavItem[] =[
   {
     title: "How It Works",
-    href: "#how-it-works",
-    icon: "agent",
+    href: "/#how-it-works",
+    icon: "info",
     label: "How It Works"
   },
   {
+    title: "Agents",
+    href: "/#agents",
+    icon: "agent",
+    label: "agents"
+  },
+  {
+    title: "Features",
+    href: "/#features",
+    icon: "bollingerBands",
+    label: "features"
+  },
+  {
     title: "Pricing",
-    href: "#pricing",
+    href: "/#pricing",
     icon: "billing",
     label: "Pricing"
   },
   {
-    title: "Agents",
-    href: "#agents",
-    icon: "agent",
-    label: "agents"
-  },
-  {
     title: "Company",
-    href: "#company",
-    icon: "bollingerBands",
-    label: "agents"
+    href: "/#company",
+    icon: "dashboard",
+    label: "company"
   },
   {
     title: "Developers",
-    href: "#developers",
+    href: "/#developers",
     icon: "developers",
     label: "developers"
   }
