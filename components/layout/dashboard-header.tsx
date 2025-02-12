@@ -34,6 +34,10 @@ const NavLink = ({
 export default function DashboardHeader() {
   const { setTheme, theme } = useTheme()
 
+  const handleConnectWallet = async(e:React.FormEvent) =>{
+      e.preventDefault()
+  }
+
   return (
     <div className="bg-white dark:bg-[#0F0F12] sticky top-0 z-50 left-0 right-0 supports-backdrop-blur:bg-background/60 border-b bg-background/95 backdrop-blur bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
       <nav className="h-14 flex items-center justify-between px-4">
@@ -56,8 +60,12 @@ export default function DashboardHeader() {
         <div className={cn("block lg:!hidden")}>
           <MobileSidebar />
         </div>
-
             <div className="flex items-center gap-2">
+              <Button 
+                onClick={(e) => handleConnectWallet(e) }
+                className='bg-gradient-to-tr from-purple-500 to-orange-600'>
+                  Connect Wallet
+                </Button>
             <div className="flex lg:justify-end lg:flex-1 gap-2">
                 <SignedIn>
                   <ThemeToggle/>
