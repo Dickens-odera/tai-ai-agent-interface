@@ -9,6 +9,7 @@ import { Slider } from "@/components/ui/slider"
 import { Button } from "@/components/ui/button"
 import { CreditCard, BarChart, Users, CheckIcon, ArrowRight } from "lucide-react"
 import { useGlobalContext } from "@/hooks/useGlobalContext"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 function StakeComponent() {
     const [selectedTab, setSelectedTab] = useState<string>("staking")
@@ -16,11 +17,28 @@ function StakeComponent() {
     
     const [stakeAmount, setStakeAmount] = useState<number>(0)
     const [stakeDuration, setStakeDuration] = useState<number>(30)
-  
+    const [percentageStake, setPercentageStake] = useState("0")
+
+    const userBalance = 20000
+
     const handleStake = () => {
       console.log(`Staking ${stakeAmount} TaiAi tokens for ${stakeDuration} days`)
     }
 
+    const handlePercentageChange = (value: string) => {
+        setPercentageStake(value)
+        if (value !== "custom") {
+          const amount = (Number.parseInt(value) / 100) * userBalance
+          setStakeAmount(amount)
+        }
+      }
+    
+      const handleStakeAmountChange = (value: string) => {
+        const numericValue = Number.parseFloat(value)
+        setStakeAmount(isNaN(numericValue) ? 0 : numericValue)
+        setPercentageStake("custom")
+      }
+      
   return (
     <div className='mx-auto max-w-7xl overflow-scroll scrollbar-hide h-full'>
         <div className='w-full'>
@@ -44,15 +62,31 @@ function StakeComponent() {
                         </CardHeader>
                        
                         <CardContent className="space-y-6">
+                        <div className="space-y-2">
+                            <Label>Select Stake Amount</Label>
+                            <RadioGroup value={percentageStake} onValueChange={handlePercentageChange} className="flex flex-wrap gap-2">
+                                {["10", "25", "50", "75", "100"].map((percent) => (
+                                <div key={percent} className="flex items-center space-x-2">
+                                    <RadioGroupItem value={percent} id={`percent-${percent}`} />
+                                    <Label htmlFor={`percent-${percent}`}>{percent}%</Label>
+                                </div>
+                                ))}
+                                <div className="flex items-center space-x-2">
+                                <RadioGroupItem value="custom" id="percent-custom" />
+                                <Label htmlFor="percent-custom">Custom</Label>
+                                </div>
+                            </RadioGroup>
+                        </div>
                             <div className="space-y-2">
                             <Label htmlFor="stake-amount">Stake Amount</Label>
                             <Input
                                 id="stake-amount"
                                 type="number"
                                 placeholder="Enter amount to stake"
-                                value={stakeAmount}
-                                onChange={(e) => setStakeAmount(Number(e.target.value))}
+                                value={stakeAmount.toString()}
+                                onChange={(e) => handleStakeAmountChange(e.target.value)}
                             />
+                            <p className="text-sm text-muted-foreground">Available balance: {userBalance} TaiAi</p>
                             </div>
                             <div className="space-y-2">
                             <Label htmlFor="stake-duration">Stake Duration (days): {stakeDuration}</Label>
