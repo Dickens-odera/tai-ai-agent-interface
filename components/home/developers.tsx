@@ -7,11 +7,11 @@ import Markdown from "react-markdown"
 
 export default function Developers() {
   return (
-    <section id="developers" className="py-20  ">
+    <section id="developers" className="overflow-scroll h-full scrollbar-hide w-[90%] lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-28 sm:pt-10 2xl:pt-32 transition-all animate-in">
       <div className="max-w-5xl mx-auto">
       <div className="flex items-center justify-center w-full pb-0">
           <h2 className="font-bold text-xl  mb-8 text-orange-600">
-            Integrate with just a few lines of code
+            Developer Integrations with just a few lines of code
           </h2>
         </div>
         <div className="flex items-center justify-center w-full pb-12">
