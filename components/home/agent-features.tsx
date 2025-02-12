@@ -1,4 +1,5 @@
 import { Brain, BarChartIcon as ChartBar, Lock, Zap, Bot, BarChart3, Shield, Settings2 } from "lucide-react"
+import { BackgroundAnimationV2 } from "./backgrounds/background-animation"
 
 const features = [
   {
@@ -45,7 +46,8 @@ const features = [
 
 export default function AgenticFeatures() {
   return (
-    <section id="features" className="w-[90%] lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-28 sm:pt-10 2xl:pt-32 transition-all animate-in">
+    <section id="features" className="overflow-scroll h-full scrollbar-hide w-[90%] lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-28 sm:pt-10 2xl:pt-32 transition-all animate-in">
+        {/* <BackgroundAnimationV2 /> */}
               <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 transform-gpu overflow-hidden blur-3xl"
