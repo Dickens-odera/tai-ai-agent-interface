@@ -231,7 +231,7 @@ export default function TabSection() {
               {
                 isDataLoaded && (
                   <>
-                    <h3 className="text-lg font-medium">Billing</h3>
+                    <h3 className="text-lg font-medium">Billing Info</h3>
                     {
                       !isProUser && (
                         <>
