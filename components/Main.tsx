@@ -19,6 +19,7 @@ import LightBackgroundAnimation from "./home/framer-light-background-animation";
 import Developers from "./home/developers";
 import { BackgroundAnimationV2 } from "./home/backgrounds/background-animation";
 import { SmoothScrollWrapper } from "./home/SmoothScrollWrapper";
+import AgenticFeatures from "./home/agent-features";
 
 export default function HomePage() {
   return (
@@ -39,6 +40,7 @@ export default function HomePage() {
         <Dot className="text-orange-400"></Dot>
         <Dot className="text-orange-400"></Dot>
       </div>
+
       <HowItWorks />
       <div className="flex items-center justify-center">
         <Dot className="text-orange-400"></Dot>
@@ -47,8 +49,15 @@ export default function HomePage() {
       </div>
 
       <TaiInAction />
-      
 
+      <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+      </div>
+
+      <AgenticFeatures />
+      
       <div className="flex items-center justify-center">
         <Dot className="text-orange-400"></Dot>
         <Dot className="text-orange-400"></Dot>
