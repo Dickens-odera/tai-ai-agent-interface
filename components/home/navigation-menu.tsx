@@ -88,6 +88,13 @@ export function NavigationMenuDemo() {
             </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
+            <Link href="/#agents" legacyBehavior passHref>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
+                    Agents
+                </NavigationMenuLink>
+            </Link>
+        </NavigationMenuItem>
+        {/* <NavigationMenuItem>
           <NavigationMenuTrigger className="transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500">Agents</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
@@ -122,7 +129,7 @@ export function NavigationMenuDemo() {
               </ListItem>
             </ul>
           </NavigationMenuContent>
-        </NavigationMenuItem>
+        </NavigationMenuItem> */}
         <NavigationMenuItem>
           <NavigationMenuTrigger className="transition-colors duration-200 text-gray-600 hover:text-orange-500 bg-inherit">Company</NavigationMenuTrigger>
           <NavigationMenuContent>
