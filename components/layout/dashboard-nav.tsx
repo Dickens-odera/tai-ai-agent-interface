@@ -20,6 +20,7 @@ interface DashboardNavProps {
   items: NavItem[];
   setOpen?: Dispatch<SetStateAction<boolean>>;
 }
+
 const NavLink = ({
     href,
     children,

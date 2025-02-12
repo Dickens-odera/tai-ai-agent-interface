@@ -202,17 +202,17 @@ export const navItems: NavItem[] = [
       label: "chart",
     },
     {
-        title: 'History',
-        href: '/dashboard/history',
-        icon: 'history',
-        label: 'history'
+        title: 'Stake',
+        href: '/dashboard/token',
+        icon: 'stake',
+        label: 'stake'
     },
-    {
-      title: "Settings",
-      href: "/dashboard/settings",
-      icon: "settings",
-      label: "settings",
-    },
+    // {
+    //   title: "Settings",
+    //   href: "/dashboard/settings",
+    //   icon: "settings",
+    //   label: "settings",
+    // },
     {
         title: 'Plans & Billing',
         href: '/dashboard/billing',
