@@ -67,7 +67,7 @@ function StakeComponent() {
                             <RadioGroup value={percentageStake} onValueChange={handlePercentageChange} className="flex flex-wrap gap-2">
                                 {["10", "25", "50", "75", "100"].map((percent) => (
                                 <div key={percent} className="flex items-center space-x-2">
-                                    <RadioGroupItem value={percent} id={`percent-${percent}`} />
+                                    <RadioGroupItem className="" value={percent} id={`percent-${percent}`} />
                                     <Label htmlFor={`percent-${percent}`}>{percent}%</Label>
                                 </div>
                                 ))}
