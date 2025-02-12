@@ -15,51 +15,59 @@ import {
 } from "@/components/ui/navigation-menu"
 import { SignedIn } from "@clerk/nextjs"
 
-const components: { title: string; href: string; description: string }[] = [
-  {
-    title: "About",
-    href: "/#",
-    description:
-      "Coming Soon.",
-  },
+const components: { title: string; href: string; description: string, externalTarget: boolean }[] = [
+  // {
+  //   title: "About",
+  //   externalTarget: false,
+  //   href: "/#",
+  //   description:
+  //     "Learn More",
+  // },
   {
     title: "Legal",
-    href: "/#",
+    externalTarget: true,
+    href: "https://docs.ajirapay.finance/legal",
     description:
-      "Coming Soon.",
+      "Learn More",
   },
   {
     title: "Privacy Policy",
-    href: "/#",
+    externalTarget: true,
+    href: "https://docs.ajirapay.finance/legal/terms-of-use",
     description:
-      "Coming Soon.",
+      "Learn More",
   },
   {
     title: "TaiAi Token",
+    externalTarget: false,
     href: "/#",
     description:
       "Coming Soon.",
   },
-  {
-    title: "Products",
-    href: "/#",
-    description: "Coming Soon.",
-  },
+  // {
+  //   title: "Products",
+  //   externalTarget: false,
+  //   href: "/#",
+  //   description: "Coming Soon.",
+  // },
   {
     title: "Light Paper",
+    externalTarget: false,
     href: "/#",
     description: "Coming Soon.",
   },
-  {
-    title: "Partner Portal",
-    href: "/#",
-    description: "Coming Soon.",
-  },
-  {
-    title: "Investor Portal",
-    href: "/#",
-    description: "Coming Soon.",
-  },
+  // {
+  //   title: "Partner Portal",
+  //   externalTarget: false,
+  //   href: "/#",
+  //   description: "Coming Soon.",
+  // },
+  // {
+  //   title: "Investor Portal",
+  //   externalTarget: false,
+  //   href: "/#",
+  //   description: "Coming Soon.",
+  // },
 ]
 
 export function NavigationMenuDemo() {
@@ -139,6 +147,7 @@ export function NavigationMenuDemo() {
                   key={component.title}
                   title={component.title}
                   href={component.href}
+                  target={component.externalTarget ? "_blank": "_self"}
                 >
                   {component.description}
                 </ListItem>
