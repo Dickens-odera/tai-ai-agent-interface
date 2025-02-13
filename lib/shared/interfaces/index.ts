@@ -39,4 +39,13 @@ export interface IStripeCheckoutTransactionParams{
     amount: string;
     userId: string;
     description: string;
-  }
+}
+
+export interface IChat{
+    id: string;
+    userId: string;
+    title: string;
+    createdAt: any;
+    updatedAt: any;
+    deletedAt: any;
+}

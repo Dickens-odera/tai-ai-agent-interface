@@ -1,12 +1,13 @@
 'use client'
 
 import * as React from 'react'
-import { Home, MessageSquare, Settings, LayoutDashboard, ListCheckIcon } from 'lucide-react'
+import { Home, MessageSquare, Settings, LayoutDashboard, ListCheckIcon, PlusIcon } from 'lucide-react'
 import Link from "next/link"
 
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -15,18 +16,61 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  useSidebar
 } from '@/components/ui/sidebar'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+import { Button } from '../ui/button'
+import { useRouter } from 'next/navigation'
+import ChatSidebarFooter from '../ChatSidebarFooter'
+import ChatSidebarHistory from '../ChatSidebarHistory'
+import { useGlobalContext } from '@/hooks/useGlobalContext'
 
 const sidebarItems = [
   { icon: Home, label: 'Home', href: '/dashboard' },
-  { icon: ListCheckIcon, label: 'History', href: '/chat' },
+  //{ icon: ListCheckIcon, label: 'History', href: '/chat' },
 ]
 
 export function AppSidebar() {
+  const router = useRouter();
+  const { setOpenMobile } = useSidebar();
+  const { userId } = useGlobalContext()
+
+  console.log("User ID", userId)
+
   return (
     <Sidebar className=''>
       <SidebarHeader>
-        <h2 className="font-semibold text-lg text-orange-500">Tai<span className="text-purple-600">AI</span></h2>
+        <SidebarMenu>
+          <div className='flex flex-row justify-between items-center'>
+              <Link href='/chat'>
+                <span className="font-semibold text-md text-orange-500">Tai<span className="text-purple-600">AI</span></span>
+              </Link>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    type='button'
+                    className='p-2 h-fit'
+                    onClick={() => {
+                      setOpenMobile(false);
+                      router.push('/chat');
+                      router.refresh();
+                    }}
+                  >
+                    <PlusIcon />
+                    </Button>
+                </TooltipTrigger>
+                <TooltipContent align='end'>
+                    New Chat
+                </TooltipContent>
+              </Tooltip>
+          </div>
+        </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
@@ -46,7 +90,16 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>History</SidebarGroupLabel>
+          <SidebarGroupContent>
+              <ChatSidebarHistory userId={userId as string} />
+          </SidebarGroupContent>
+        </SidebarGroup>
       </SidebarContent>
+      <SidebarFooter>
+        <ChatSidebarFooter />
+      </SidebarFooter>
     </Sidebar>
   )
 }
