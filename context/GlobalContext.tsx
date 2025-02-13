@@ -16,12 +16,14 @@ interface IGlobalContextProps{
     isDataLoaded: boolean
 }
 
-export const GlobalContext = React.createContext<IGlobalContextProps>({
+const initialGlobalContextValues: IGlobalContextProps = {
     userId: null,
     userSubscriptionPlan: null,
     isProUser: false,
     isDataLoaded: false
-})
+}
+
+export const GlobalContext = React.createContext<IGlobalContextProps>(initialGlobalContextValues);
 
 export const GlobaContextProvider = ({children}: { children:React.ReactNode}) =>{
     const [user, setUser] = React.useState(null)
