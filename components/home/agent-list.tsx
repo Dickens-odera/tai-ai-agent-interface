@@ -51,7 +51,7 @@ export default function AgentsList() {
             Our specialized AI agents work together to optimize your trading experience
         </p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 items-center justify-center gap-4 lg:gap-10 lg:max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-2 items-center justify-center gap-4 lg:gap-10 lg:max-w-4xl mx-auto">
           {agents.map((agent, index) => (
             <div
               key={index}

@@ -1,115 +1,309 @@
 import { openai } from '@ai-sdk/openai';
-import { streamText, convertToCoreMessages, tool, LanguageModel } from 'ai';
-import { headers } from 'next/headers';
+import { streamText, convertToCoreMessages, createDataStreamResponse, tool, LanguageModel, JSONValue, type Message, generateObject } from 'ai';
 import { z } from 'zod';
-import Binance from 'binance-api-node'
+import { generateUUID, getMostRecentUserMessage } from '@/utils/chat/chatUtils';
+import { createChat, generateTitleFromUserMessage, getChatById, saveMessages } from '@/actions/chat';
+import { useGlobalContext } from '@/hooks/useGlobalContext';
+import { auth, currentUser } from '@clerk/nextjs/server'
+import { sanitizeResponseMessages } from '@/lib/utils';
 
 export const maxDuration = 30;
 
+type AllowedTools = 
+| 'tokenPriceTool'
+| 'weatherTool'
+| 'convertFahrenheitToCelsius'
+
+const taiAiTools: AllowedTools[] =[
+  'tokenPriceTool',
+  'weatherTool',
+  'convertFahrenheitToCelsius'
+]
+
+const allTools: AllowedTools[] = [...taiAiTools];
+
 export async function POST(req: Request) {
-  const { messages } = await req.json();
+  const { id, messages } : {
+    id: string,
+    messages: Array<Message>
+  } = await req.json();
 
-  const result = streamText({
-    model: openai('gpt-4o-mini') as LanguageModel,
-    messages: convertToCoreMessages(messages),
-    system: "You are Tai, a helpful crypto assistant designed and devepoled by Ajira Pay Finance",
-    tools: {
-      weather: tool({
-        description: 'Get the weather in a location (fahrenheit)',
-        parameters: z.object({
-          location: z.string().describe('The location to get the weather for'),
-        }),
-        execute: async ({ location }) => {
-          const temperature = Math.round(Math.random() * (90 - 32) + 32);
-          return {
-            location,
-            temperature,
-          };
-        },
-      }),
-      convertFahrenheitToCelsius: tool({
-        description: 'Convert a temperature in fahrenheit to celsius',
-        parameters: z.object({
-          temperature: z
-            .number()
-            .describe('The temperature in fahrenheit to convert'),
-        }),
-        execute: async ({ temperature }) => {
-          const celsius = Math.round((temperature - 32) * (5 / 9));
-          return {
-            celsius,
-          };
-        },
-      }),
-      tokenPriceTool: tool({
-        description: "Fetches the real-time price of an asset",
-        parameters: z.object({
-          ticker: z.string().describe("The asset symbol to fetch the price for")
-        }),
-        execute: async({ ticker }: { ticker: string }) =>{
-          ticker = ticker.toUpperCase()
-          const symbol = `${ticker}USDT`
-          const endpoint = `https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`
-          const _24hrPriceEndpoint = `https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`
-          let price
+  const coreMessages = convertToCoreMessages(messages);
+  const userMessage = getMostRecentUserMessage(coreMessages);
 
-          const taiBackendURL = `https://tai-backend-v1.ajirapay.finance/api/v1/${ticker}/price`
-      
-          // {
-          //   "symbol": "BNBBTC",
-          //   "priceChange": "-94.99999800",
-          //   "priceChangePercent": "-95.960",
-          //   "weightedAvgPrice": "0.29628482",
-          //   "prevClosePrice": "0.10002000",
-          //   "lastPrice": "4.00000200",
-          //   "lastQty": "200.00000000",
-          //   "bidPrice": "4.00000000",
-          //   "bidQty": "100.00000000",
-          //   "askPrice": "4.00000200",
-          //   "askQty": "100.00000000",
-          //   "openPrice": "99.00000000",
-          //   "highPrice": "100.00000000",
-          //   "lowPrice": "0.10000000",
-          //   "volume": "8913.30000000",
-          //   "quoteVolume": "15.30000000",
-          //   "openTime": 1499783499040,
-          //   "closeTime": 1499869899040,
-          //   "firstId": 28385,   // First tradeId
-          //   "lastId": 28460,    // Last tradeId
-          //   "count": 76         // Trade count
-          // }
-          try{
+  const { userId } = await auth();
 
-            const headers = {
-              "Access-Control-Allow-Origin": "*",
-              "Accept": "application/json",
-              "Content-Type": "application/json"
-            }
+  if(!userId){
+    return new Response('Unauthorized', { status: 400 });
+  }
 
-            const response = await fetch(taiBackendURL,{
-              headers: headers
-            })
+  if (!userMessage) {
+    return new Response('No user message found', { status: 400 });
+  }
 
-            if(!response.ok){
-              throw new Error(`Failed to fetch ${ticker} price`)
-            }
+  const chat = await getChatById({ id });
 
-            const data = await response.json()
-            
-            return {
-              symbol: data['symbol'],
-              price: parseFloat(data['lastPrice']),
-              change24h: parseFloat(data['priceChangePercent']),
-              name: ticker
-            }
-          }catch(error:any){
-            console.error(error.message);
-            throw new Error(`Something went wrong getting ${ticker} price`)
-          }
-        }
-      })
-    },
+  if (!chat) {
+    const title = await generateTitleFromUserMessage({ message: userMessage });
+    await createChat({ title: title, userId: userId });
+  }
+
+  const userMessageId = generateUUID();
+
+  await saveMessages({
+    messages: [
+      { 
+        ...userMessage, 
+        id: userMessageId, 
+        chatId: id,
+        createdAt: new Date(),
+        //updatedAt: new Date(),
+        //deletedAt: null,
+        content: userMessage.content as JSONValue
+      },
+    ],
   });
 
-  return result.toDataStreamResponse();
+  const toolCallCache = new Set<string>()
+
+  const shouldExecuteToolCall = (toolName: string, params: any): boolean =>{
+    const key = JSON.stringify({ toolName, params});
+    if(toolCallCache.has(key)){
+      return false;
+    }
+    toolCallCache.add(key);
+    return true;
+  }
+
+  return createDataStreamResponse({
+    execute: async (dataStream) =>{
+      dataStream.writeData({
+        type: "user-message-id",
+        content: userMessageId
+      })
+
+      dataStream.writeData({
+        type: 'query-loading',
+        content: {
+          isLoading: true,
+          taskNames: ['Analyzing your query...']
+        }
+      });
+
+      const { object } = await generateObject({
+        model: openai('gpt-4o-mini') as LanguageModel,
+        output: 'array',
+        schema: z.object({
+          task_name: z.string(),
+          class: z
+            .string()
+            .describe('The name of the sub-task'),
+        }),
+        prompt: `You are a reasoning agent.  
+        Given the following user query: ${userMessage.content}, 
+        break it down to small, tightly-scoped sub-tasks 
+        that need to be taken to answer the query.  
+        The task name should include the ticker only if the question suggests to request for a price.  
+        The task name must be in the present progressive tense as if you are telling another agent what to do.
+        The task name should be short (max 5 words), but comprehensive.
+        Create the least number of tasks possible, but make sure they are comprehensive to answer the query.
+        Your output will be given to another LLM, which will use tools to execute the tasks.
+        Make sure your tasks are not too complex and can be completed with the optimal number of tools.
+        Make your task names friendly, concise, easy to understand, and accessible.`,
+      });
+
+      // Stream the tasks in the query loading state
+      dataStream.writeData({
+        type: 'query-loading',
+        content: {
+          isLoading: true,
+          taskNames: object.map(task => task.task_name)
+        }
+      });
+
+      let receivedFirstChunk = false;
+
+      // Create a transient version of coreMessages with task names
+      const coreMessagesWithTaskNames = [...coreMessages];
+      // Replace the last user message content with task names
+      const lastMessage = coreMessagesWithTaskNames[coreMessagesWithTaskNames.length - 1];
+      if (coreMessagesWithTaskNames.length > 0 && lastMessage?.role === 'user') {
+        const taskList = object.map(task => task.task_name).join('\n');
+        coreMessagesWithTaskNames[coreMessagesWithTaskNames.length - 1] = {
+          role: 'user',
+          content: taskList
+        };
+      }
+
+      const result = streamText({
+        model: openai('gpt-4o-mini') as LanguageModel,
+        messages: coreMessagesWithTaskNames,//convertToCoreMessages(messages),
+        system: `You are Tai, a helpful crypto assistant designed and devepoled by Ajira Pay Finance. 
+        The current date is ${new Date().toLocaleDateString()}. 
+        Additionally, try to make the least number of API requests as possible, but make sure to get all the information needed to answer the query.
+        Many of our tools let you pass in parameters that can help you get more aggregate data in a single request.`,
+        experimental_activeTools: allTools,
+        onChunk(event) {
+          const isToolCall = event.chunk.type === 'tool-call';
+          if (!receivedFirstChunk && !isToolCall) {
+            receivedFirstChunk = true;
+            // Set query-loading to false on first token
+            dataStream.writeData({
+              type: 'query-loading',
+              content: {
+                isLoading: false,
+                taskNames: []
+              }
+            });
+          }
+        },
+        onFinish: async({ response }) =>{
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+
+          if(userId){
+            try{
+              const responseMessagesWithoutIncompleteToolCalls = sanitizeResponseMessages(response.messages);
+              if(responseMessagesWithoutIncompleteToolCalls.length > 0){
+                await saveMessages({
+                  messages: responseMessagesWithoutIncompleteToolCalls.map((message) => {
+                    const messageId = generateUUID();
+  
+                    if(message.role === "assistant"){
+                      dataStream.writeMessageAnnotation({
+                        messageIdFromServer: messageId
+                      })
+                    }
+  
+                    return {
+                      id: messageId,
+                      chatId: id,
+                      role: message.role,
+                      content: message.content,
+                      createdAt: new Date()
+                    }
+                  })
+                })
+              }else{
+                console.log('No valid messages to save');
+              }
+            }catch(error){
+              console.error('Failed to save chat:', error);
+            }
+          }
+        },
+        tools: {
+          weatherTool: tool({
+            description: 'Get the weather in a location (fahrenheit)',
+            parameters: z.object({
+              location: z.string().describe('The location to get the weather for'),
+            }),
+            execute: async ({ location }) => {
+              if(!shouldExecuteToolCall("weatherTool", { location })){
+                return null;
+              }
+              const temperature = Math.round(Math.random() * (90 - 32) + 32);
+              return {
+                location,
+                temperature,
+              };
+            },
+          }),
+          convertFahrenheitToCelsius: tool({
+            description: 'Convert a temperature in fahrenheit to celsius',
+            parameters: z.object({
+              temperature: z
+                .number()
+                .describe('The temperature in fahrenheit to convert'),
+            }),
+            execute: async ({ temperature }) => {
+              if(!shouldExecuteToolCall("convertFahrenheitToCelsius", { temperature })){
+                return null;
+              }
+              const celsius = Math.round((temperature - 32) * (5 / 9));
+              return {
+                celsius,
+              };
+            },
+          }),
+          tokenPriceTool: tool({
+            description: "Fetches the real-time price of an asset",
+            parameters: z.object({
+              ticker: z.string().describe("The asset symbol to fetch the price for")
+            }),
+            execute: async({ ticker }: { ticker: string }) =>{
+              if(!shouldExecuteToolCall("tokenPriceTool", { ticker })){
+                return null;
+              }
+              ticker = ticker.toUpperCase()
+              const symbol = `${ticker}USDT`
+              const endpoint = `https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`
+              const _24hrPriceEndpoint = `https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`
+              let price
+    
+              const taiBackendURL = `https://tai-backend-v1.ajirapay.finance/api/v1/${ticker}/price`
+          
+              // {
+              //   "symbol": "BNBBTC",
+              //   "priceChange": "-94.99999800",
+              //   "priceChangePercent": "-95.960",
+              //   "weightedAvgPrice": "0.29628482",
+              //   "prevClosePrice": "0.10002000",
+              //   "lastPrice": "4.00000200",
+              //   "lastQty": "200.00000000",
+              //   "bidPrice": "4.00000000",
+              //   "bidQty": "100.00000000",
+              //   "askPrice": "4.00000200",
+              //   "askQty": "100.00000000",
+              //   "openPrice": "99.00000000",
+              //   "highPrice": "100.00000000",
+              //   "lowPrice": "0.10000000",
+              //   "volume": "8913.30000000",
+              //   "quoteVolume": "15.30000000",
+              //   "openTime": 1499783499040,
+              //   "closeTime": 1499869899040,
+              //   "firstId": 28385,   // First tradeId
+              //   "lastId": 28460,    // Last tradeId
+              //   "count": 76         // Trade count
+              // }
+              try{
+    
+                const headers = {
+                  "Access-Control-Allow-Origin": "*",
+                  "Accept": "application/json",
+                  "Content-Type": "application/json"
+                }
+    
+                const response = await fetch(taiBackendURL,{
+                  headers: headers
+                })
+    
+                if(!response.ok){
+                  throw new Error(`Failed to fetch ${ticker} price`)
+                }
+    
+                const data = await response.json()
+                
+                return {
+                  symbol: data['symbol'],
+                  price: parseFloat(data['lastPrice']),
+                  change24h: parseFloat(data['priceChangePercent']),
+                  name: ticker
+                }
+              }catch(error:any){
+                console.error(error.message);
+                throw new Error(`Something went wrong getting ${ticker} price`)
+              }
+            }
+          })
+        },
+      });
+
+      //return result.toDataStreamResponse();
+      result.mergeIntoDataStream(dataStream);
+    }
+  })
+
+
+
+  
 }

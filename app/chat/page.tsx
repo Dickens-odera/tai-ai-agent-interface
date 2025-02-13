@@ -9,19 +9,30 @@ import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { WeatherCard } from "@/components/ui/dashboard/ui/tools/Weathercard"
 import { TemperatureConversionCard } from "@/components/ui/dashboard/ui/tools/TemperatureConversionCard"
 import { useState, useRef, useEffect } from "react"
-import PriceResultComponent from "@/components/prebuilt/tai-responses/price-fetcher/price-result"
-import { Comment, ThreeDots } from "react-loader-spinner"
+import { ThreeDots } from "react-loader-spinner"
 import { Avatar } from "@/components/common/message"
 import { AIMessageText, HumanMessageText } from "@/components/prebuilt/message"
 import CryptoCard from "@/components/prebuilt/tai-responses/price-fetcher/CryptoCard"
 import { INITIAL_QUESTIONS } from "@/components/ui/dashboard/agents"
-import BgGradient from "@/components/common/bg-gradient"
 import {SendIcon} from "lucide-react"
 
 export default function ChatPage() {
-  const { messages, input, handleInputChange, handleSubmit, isLoading, stop , error, reload, setInput} = useChat({
+  const { 
+    messages, 
+    input, 
+    handleInputChange, 
+    handleSubmit, 
+    isLoading, 
+    stop , 
+    error, 
+    reload, 
+    setInput
+  } = useChat({
     api: "/api/chat",
     maxSteps: 5, //5
+    onFinish(message, options) {
+        console.log(message);
+    },
   })
 
   const [textareaHeight, setTextareaHeight] = useState("auto")

@@ -72,7 +72,7 @@ export default function AgenticFeatures() {
              Powerful tools and features designed to give you an edge in the crypto market
         </p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 2xl:grid-cols-4 items-center justify-center gap-4 lg:gap-10 lg:max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-3 2xl:grid-cols-3 items-center justify-center gap-4 lg:gap-10 lg:max-w-4xl mx-auto">
           {features.map((feature, index) => (
             <div
               key={index}

@@ -9,9 +9,9 @@ datasource db {
 }
 
 model User {
-  id              String      @id @default(uuid())
-  clerkId         String      @unique
-  email           String      @unique
+  id              String        @id @default(uuid())
+  clerkId         String        @unique
+  email           String        @unique
   username        String?
   fistName        String?
   lastName        String?
@@ -19,7 +19,7 @@ model User {
   createdAt       DateTime      @default(now()) @db.Timestamptz(6)
   updatedAt       DateTime?     @updatedAt @db.Timestamptz(6)
   deletedAt       DateTime?     @db.Timestamptz(6)
-  chats           Chat[]        @relation
+  //chats           Chat[]        @relation
 }
 
 //Subscriptions
@@ -38,19 +38,19 @@ model StripeSubscription{
 
 model Chat{
   id                        String        @id @default(uuid())
-  userId                    String        @unique
+  userId                    String        
   title                     String
-  user                      User?          @relation(fields: [userId], references: [id])
+  //user                      User?         @relation(fields: [userId], references: [clerkId])
   createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
   updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
   deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")
-  messages                  Message[]     @relation
+  //messages                  Message[]     @relation
 }
 
 model Message {
   id                        String        @id @default(uuid())
   chatId                    String
-  chat                      Chat?          @relation(fields: [chatId], references: [id])
+  //chat                      Chat?         @relation(fields: [chatId], references: [id])
   role                      String
   content                   Json 
   createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
