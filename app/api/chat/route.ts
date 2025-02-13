@@ -2,7 +2,7 @@ import { openai } from '@ai-sdk/openai';
 import { streamText, convertToCoreMessages, createDataStreamResponse, tool, LanguageModel, JSONValue, type Message, generateObject } from 'ai';
 import { z } from 'zod';
 import { generateUUID, getMostRecentUserMessage } from '@/utils/chat/chatUtils';
-import { createChat, generateTitleFromUserMessage, getChatById, saveMessages } from '@/actions/chat';
+import { createChat, deleteChatById, generateTitleFromUserMessage, getChatById, saveMessages } from '@/actions/chat';
 import { useGlobalContext } from '@/hooks/useGlobalContext';
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { sanitizeResponseMessages } from '@/lib/utils';
@@ -302,8 +302,35 @@ export async function POST(req: Request) {
       result.mergeIntoDataStream(dataStream);
     }
   })
+}
 
+export async function DELETE(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const id = searchParams.get('id');
 
+  if (!id) {
+    return new Response('ID Not Found', { status: 404 });
+  }
 
-  
+  const user = await auth();
+
+  if (!user) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
+  try {
+    const chat = await getChatById({ id });
+
+    if (chat?.userId !== user.userId) {
+      return new Response('Unauthorized', { status: 401 });
+    }
+
+    await deleteChatById({ id });
+
+    return new Response('Chat deleted', { status: 200 });
+  } catch (error) {
+    return new Response('An error occurred while processing your request', {
+      status: 500,
+    });
+  }
 }

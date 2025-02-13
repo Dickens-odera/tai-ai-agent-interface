@@ -50,7 +50,6 @@ import React, { memo, useEffect, useState } from 'react'
 import useSWR from 'swr';
 import { toast } from 'sonner';
 import { isToday, isYesterday, subMonths, subWeeks } from 'date-fns';
-import { Chat } from '@prisma/client';
 
 type GroupedChats = {
     today: IChat[];
@@ -126,7 +125,7 @@ function ChatSidebarHistory({ userId }: { userId: string }) {
         data: history,
         isLoading,
         mutate,
-      } = useSWR<Array<IChat>>(userId ? '/api/history' : null, fetcher, {
+      } = useSWR<Array<IChat>>(userId ? '/api/chat/history' : null, fetcher, {
         fallbackData: [],
     });
 

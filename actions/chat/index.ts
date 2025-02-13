@@ -53,6 +53,14 @@ export const getUserChatHistory = async(userId: string): Promise<Chat[] | null> 
     })
 }
 
+export const deleteChatById = async({ id }: { id: string}) =>{
+    return await prisma.chat.delete({
+        where: {
+            id
+        }
+    })
+}
+
 export const saveMessages = async({ messages }: { messages: Array<MessageProps> }) =>{
     return await prisma.message.createMany({
         data: messages.map((message) => ({
