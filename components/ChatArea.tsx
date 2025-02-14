@@ -71,7 +71,7 @@ isReadonly
     const isBlockVisible = useBlockSelector((state) => state.isVisible);
 
     return (
-      <div className="flex flex-col min-w-0 h-dvh bg-background bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
+      <div className="flex flex-col min-w-0 h-dvh bg-background overflow-scroll scrollbar-hide bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
           <PureChatHeader 
             chatId={id}
           />
@@ -87,7 +87,7 @@ isReadonly
             isBlockVisible={isBlockVisible}
           />
 
-      <form className="flex px-4 bg-background pb-4 md:pb-6 gap-2 w-full sm:w-[60%] 2xl:w-[80%] mx-auto">
+      <form className="flex px-4 bg-background pb-4 md:pb-6 gap-2 w-[96%] sm:w-[80%] 2xl:w-[80%] mx-auto">
           {!isReadonly && (
             <MultimodalInput
               chatId={id}
