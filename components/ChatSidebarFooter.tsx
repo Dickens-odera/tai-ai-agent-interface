@@ -13,6 +13,7 @@ import {
 import { ChevronUp, Moon, Settings, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { ThemeToggle } from '@/components/sidebar-toggle'
+import { SignedIn, UserButton } from '@clerk/nextjs'
 
 function ChatSidebarFooter() {
     const { setTheme, theme } = useTheme();
@@ -32,7 +33,7 @@ function ChatSidebarFooter() {
                     side='top'
                     className="w-[--radix-popper-anchor-width]"
                 >
-                    <DropdownMenuItem
+                    {/* <DropdownMenuItem
                         className="cursor-pointer"
                         onSelect={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                     >
@@ -41,19 +42,18 @@ function ChatSidebarFooter() {
                 ) : (
                   <Sun className="mr-2 size-4" />
                 )}
-                {/* <ThemeToggle /> */}
+                
                   Theme
-                </DropdownMenuItem> 
-                <DropdownMenuSeparator />
-              {/* <DropdownMenuItem asChild>
-                <button
-                  type="button"
-                  className="w-full cursor-pointer flex items-center"
-                  //onClick={() => setIsApiKeysModalOpen(true)}
-                >
-                  Test
-                </button>
-              </DropdownMenuItem>        */}
+                </DropdownMenuItem>  */}
+                {/* <DropdownMenuSeparator /> */}
+                  <DropdownMenuItem className="cursor-pointer" asChild>
+                    <SignedIn>
+                      <div className='flex flex-row items-center justify-start gap-2'>
+                        <UserButton showName={false}/>
+                        <p>Profile</p>
+                      </div>
+                    </SignedIn>
+                  </DropdownMenuItem>       
                 </DropdownMenuContent>
             </DropdownMenu>
         </SidebarMenuItem>

@@ -6,6 +6,7 @@ import { cookies } from 'next/headers'
 import { AppSidebar } from '@/components/gen-ui-v2/Sidebar'
 import { GlobaContextProvider } from '@/context/GlobalContext'
 import Script from 'next/script';
+import { ClerkProvider } from '@clerk/nextjs'
 
 export const experimental_ppr = true;
 
@@ -24,18 +25,32 @@ export default async function RootLayout({
         src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"
         strategy="beforeInteractive"
       />
-
-      <GlobaContextProvider>
-        <SidebarProvider 
-          defaultOpen={isCollapsed}
-          className='bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'
-          >
-            <AppSidebar/>
-            <SidebarInset className='flex-1 overflow-hidden flex flex-col mt-4 '>
-              {children}
-            </SidebarInset>
-        </SidebarProvider>
-      </GlobaContextProvider>
+      
+      <ClerkProvider 
+        waitlistUrl="/waitlist"
+        appearance={{
+          variables: {
+            colorPrimary: '#f97316'
+          },
+          layout: {
+            socialButtonsPlacement: 'bottom',
+            shimmer: true,
+            socialButtonsVariant: "iconButton"
+          }
+        }}>
+          <GlobaContextProvider>
+                  <SidebarProvider 
+                    defaultOpen={isCollapsed}
+                    className='bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'
+                    >
+                      <AppSidebar/>
+                      <SidebarInset className='flex-1 overflow-hidden flex flex-col mt-4 '>
+                        {children}
+                      </SidebarInset>
+                  </SidebarProvider>
+                </GlobaContextProvider>
+        </ClerkProvider>
+          
     </>
 
    

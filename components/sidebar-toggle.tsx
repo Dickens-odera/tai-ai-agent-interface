@@ -28,7 +28,9 @@ export function SidebarToggle({
           <SidebarLeftIcon size={16} />
         </Button>
       </TooltipTrigger>
-      <TooltipContent align="start" className='bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600'>Toggle Sidebar</TooltipContent>
+      <TooltipContent align="start" className='bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600'>
+        Toggle Sidebar
+      </TooltipContent>
     </Tooltip>
   );
 }
