@@ -290,7 +290,7 @@ function PureMultimodalInput({
   };
 
   return (
-    <div className="relative w-full flex flex-col gap-4">
+    <div className="relative w-full flex flex-col gap-4 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
       {messages.length === 0 &&
         attachments.length === 0 &&
         uploadQueue.length === 0 && (

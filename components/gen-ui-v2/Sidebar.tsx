@@ -29,6 +29,7 @@ import { useRouter } from 'next/navigation'
 import ChatSidebarFooter from '../ChatSidebarFooter'
 import ChatSidebarHistory from '../ChatSidebarHistory'
 import { useGlobalContext } from '@/hooks/useGlobalContext'
+import { useQueryLoading } from '@/hooks/use-query-loading';
 
 const sidebarItems = [
   { icon: Home, label: 'Home', href: '/dashboard' },
@@ -37,10 +38,14 @@ const sidebarItems = [
 export function AppSidebar() {
   const router = useRouter();
   const { setOpenMobile } = useSidebar();
+    const { setQueryLoading } = useQueryLoading();
+
   const { userId, isDataLoaded } = useGlobalContext()
 
   return (
-    <Sidebar className='scrollbar-hide '>
+    <Sidebar 
+      //className='group-data-[side=left]:border-r-0 bg-sidebar'
+    >
       <SidebarHeader>
         <SidebarMenu>
           <div className='flex flex-row justify-between items-center'>
@@ -55,6 +60,7 @@ export function AppSidebar() {
                     className='p-2 h-fit'
                     onClick={() => {
                       setOpenMobile(false);
+                      setQueryLoading(false, []);
                       router.push('/chat');
                       router.refresh();
                     }}
@@ -69,40 +75,40 @@ export function AppSidebar() {
           </div>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent className='scrollbar-hide'>
+      <SidebarContent className=''>
         <SidebarGroup>
-          <SidebarGroupLabel>Dashboard</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {sidebarItems.map((item) => (
-                <SidebarMenuItem key={item.label}>
-                  <SidebarMenuButton asChild>
-                    <Link href={item.href}>
-                      <item.icon className="mr-2 h-4 w-4" />
-                      <span>{item.label}</span>
+          <SidebarMenu>
+            <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+                <Link href="/dashboard">
+                    <Home className='mr-2 h-4 w-4'/>
+                      <span>Dashboard</span>
+                    </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+                    <Link href="/chat">
+                      <ListCheckIcon className='mr-2 h-4 w-4'/>
+                      <span>History</span>
                     </Link>
                   </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel>History</SidebarGroupLabel>
-          <SidebarGroupContent>
+              </SidebarMenuItem>
               {
-                !isDataLoaded ? (
-                  <>
-                    <p>Fetching history...</p> 
-                  </>
-                ):
-                (
-                  <>
-                    <ChatSidebarHistory userId={userId as string} />
-                  </>
-                )
-              }
-          </SidebarGroupContent>
+                    !isDataLoaded ? (
+                      <>
+                        <SidebarMenuItem>
+                        <p>Fetching history...</p> 
+                        </SidebarMenuItem>
+                      </>
+                    ):
+                    (
+                      <>
+                        <ChatSidebarHistory userId={userId as string} />
+                      </>
+                    )
+                  }
+            </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>

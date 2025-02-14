@@ -18,7 +18,6 @@ export function TickerSuggestions({
 
   return (
     <div
-      className="fixed z-50 bg-muted dark:bg-zinc-900/95 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden min-w-[300px]"
       style={{
         bottom: `calc(100vh - ${position.top}px)`,
         left: `${position.left}px`,
