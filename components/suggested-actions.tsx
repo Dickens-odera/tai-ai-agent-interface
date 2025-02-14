@@ -46,7 +46,7 @@ function PureSuggestedActions({ chatId, append }: SuggestedActionsProps) {
   ];
 
   return (
-    <div className="flex flex-col sm:grid sm:grid-cols-2 gap-2 w-full">
+    <div className="flex flex-col sm:grid sm:grid-cols-2 gap-2 w-full ">
       {suggestedActions.map((suggestedAction, index) => (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -54,7 +54,7 @@ function PureSuggestedActions({ chatId, append }: SuggestedActionsProps) {
           exit={{ opacity: 0, y: 20 }}
           transition={{ delay: 0.05 * index }}
           key={`suggested-action-${suggestedAction.title}-${index}`}
-          className="block"
+          className="block hover:bg-zinc-50 hover:scale-105 hover:border-zinc-400 transition-all duration-500 ease-in-out hover:mx-2"
         >
           <Button
             variant="ghost"
