@@ -18,6 +18,8 @@ import CryptoCard from './prebuilt/tai-responses/price-fetcher/CryptoCard';
 import { WeatherCard } from './ui/dashboard/ui/tools/Weathercard';
 import { TemperatureConversionCard } from './ui/dashboard/ui/tools/TemperatureConversionCard';
 import { IVote } from '@/lib/shared/interfaces';
+import { Avatar } from './common/message';
+import { ThreeDots } from 'react-loader-spinner';
 
 const PurePreviewMessage = ({
   chatId,
@@ -44,7 +46,7 @@ const PurePreviewMessage = ({
   return (
     <AnimatePresence>
       <motion.div
-        className="w-full mx-auto max-w-3xl px-4 group/message"
+        className="w-full mx-auto max-w-5xl px-4 group/message"
         initial={{ y: 5, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         data-role={message.role}
@@ -160,7 +162,7 @@ const PurePreviewMessage = ({
                 key={`action-${message.id}`}
                 chatId={chatId}
                 message={message}
-                //vote={vote}
+                vote={vote}
                 isLoading={isLoading}
               />
             )}
@@ -208,12 +210,25 @@ export const ThinkingMessage = () => {
         )}
       >
         <div className="size-8 flex items-center rounded-full justify-center ring-1 shrink-0 ring-border">
-          <SparklesIcon size={14} />
+          <Avatar isUser={false}/>
         </div>
 
         <div className="flex flex-col gap-2 w-full">
           <div className="flex flex-col gap-4 text-muted-foreground text-sm">
-            Thinking...
+            
+            <div className='flex flex-row items-center justify-start gap-1'>
+              Thinking
+              <ThreeDots
+                  visible={true}
+                  height="20"
+                  width="20"
+                  color="purple"
+                  radius="9"
+                  ariaLabel="three-dots-loading"
+                  wrapperStyle={{}}
+                  wrapperClass=""
+              />
+            </div>
           </div>
         </div>
       </div>

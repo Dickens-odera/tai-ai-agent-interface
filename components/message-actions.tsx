@@ -3,7 +3,6 @@ import { toast } from 'sonner';
 import { useSWRConfig } from 'swr';
 import { useCopyToClipboard } from 'usehooks-ts';
 
-//import type { Vote } from '@/lib/db/schema';
 import { getMessageIdFromAnnotations } from '@/lib/utils';
 
 import { CopyIcon, ThumbDownIcon, ThumbUpIcon } from './icons';
@@ -16,16 +15,17 @@ import {
 } from './ui/tooltip';
 import { memo } from 'react';
 import equal from 'fast-deep-equal';
+import { IVote } from '@/lib/shared/interfaces';
 
 export function PureMessageActions({
   chatId,
   message,
-  //vote,
+  vote,
   isLoading,
 }: {
   chatId: string;
   message: Message;
-  //vote: Vote | undefined;
+  vote: IVote | undefined;
   isLoading: boolean;
 }) {
   const { mutate } = useSWRConfig();
@@ -59,7 +59,7 @@ export function PureMessageActions({
           <TooltipTrigger asChild>
             <Button
               className="py-1 px-2 h-fit text-muted-foreground !pointer-events-auto"
-              //disabled={vote?.isUpvoted}
+              disabled={vote?.isUpvoted}
               variant="outline"
               onClick={async () => {
                 const messageId = getMessageIdFromAnnotations(message);
@@ -76,26 +76,26 @@ export function PureMessageActions({
                 toast.promise(upvote, {
                   loading: 'Upvoting Response...',
                   success: () => {
-                    // mutate<Array<Vote>>(
-                    //   `/api/vote?chatId=${chatId}`,
-                    //   (currentVotes) => {
-                    //     if (!currentVotes) return [];
+                    mutate<Array<IVote>>(
+                      `/api/vote?chatId=${chatId}`,
+                      (currentVotes) => {
+                        if (!currentVotes) return [];
 
-                    //     const votesWithoutCurrent = currentVotes.filter(
-                    //       (vote) => vote.messageId !== message.id,
-                    //     );
+                        const votesWithoutCurrent = currentVotes.filter(
+                          (vote) => vote.messageId !== message.id,
+                        );
 
-                    //     return [
-                    //       ...votesWithoutCurrent,
-                    //       {
-                    //         chatId,
-                    //         messageId: message.id,
-                    //         isUpvoted: true,
-                    //       },
-                    //     ];
-                    //   },
-                    //   { revalidate: false },
-                    // );
+                        return [
+                          ...votesWithoutCurrent,
+                          {
+                            chatId,
+                            messageId: message.id,
+                            isUpvoted: true,
+                          },
+                        ];
+                      },
+                      { revalidate: false },
+                    );
 
                     return 'Upvoted Response!';
                   },
@@ -114,7 +114,7 @@ export function PureMessageActions({
             <Button
               className="py-1 px-2 h-fit text-muted-foreground !pointer-events-auto"
               variant="outline"
-              //disabled={vote && !vote.isUpvoted}
+              disabled={vote && !vote.isUpvoted}
               onClick={async () => {
                 const messageId = getMessageIdFromAnnotations(message);
 
@@ -130,26 +130,26 @@ export function PureMessageActions({
                 toast.promise(downvote, {
                   loading: 'Downvoting Response...',
                   success: () => {
-                    // mutate<Array<Vote>>(
-                    //   `/api/vote?chatId=${chatId}`,
-                    //   (currentVotes) => {
-                    //     if (!currentVotes) return [];
+                    mutate<Array<IVote>>(
+                      `/api/vote?chatId=${chatId}`,
+                      (currentVotes) => {
+                        if (!currentVotes) return [];
 
-                    //     const votesWithoutCurrent = currentVotes.filter(
-                    //       (vote) => vote.messageId !== message.id,
-                    //     );
+                        const votesWithoutCurrent = currentVotes.filter(
+                          (vote) => vote.messageId !== message.id,
+                        );
 
-                    //     return [
-                    //       ...votesWithoutCurrent,
-                    //       {
-                    //         chatId,
-                    //         messageId: message.id,
-                    //         isUpvoted: false,
-                    //       },
-                    //     ];
-                    //   },
-                    //   { revalidate: false },
-                    // );
+                        return [
+                          ...votesWithoutCurrent,
+                          {
+                            chatId,
+                            messageId: message.id,
+                            isUpvoted: false,
+                          },
+                        ];
+                      },
+                      { revalidate: false },
+                    );
 
                     return 'Downvoted Response!';
                   },
@@ -170,7 +170,7 @@ export function PureMessageActions({
 export const MessageActions = memo(
   PureMessageActions,
   (prevProps, nextProps) => {
-    //if (!equal(prevProps.vote, nextProps.vote)) return false;
+    if (!equal(prevProps.vote, nextProps.vote)) return false;
     if (prevProps.isLoading !== nextProps.isLoading) return false;
 
     return true;

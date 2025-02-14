@@ -4,9 +4,9 @@ import { ChatRequestOptions, Message } from 'ai';
 import { Button } from './ui/button';
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 import { Textarea } from './ui/textarea';
-//import { deleteTrailingMessages } from '@/app/(chat)/actions';
 import { toast } from 'sonner';
 import { useUserMessageId } from '@/hooks/use-user-message-id';
+import { deleteTrailingMessages } from '@/actions/chat';
 
 export type MessageEditorProps = {
   message: Message;
@@ -50,10 +50,10 @@ export function MessageEditor({
   };
 
   return (
-    <div className="flex flex-col gap-2 w-full">
+    <div className="flex flex-col gap-2 w-full ">
       <Textarea
         ref={textareaRef}
-        className="bg-transparent outline-none overflow-hidden resize-none !text-base rounded-xl w-full"
+        className="bg-transparent outline-none overflow-scroll scrollbar-hide resize-none !text-base rounded-xl w-full"
         value={draftContent}
         onChange={handleInput}
       />
@@ -82,9 +82,9 @@ export function MessageEditor({
               return;
             }
 
-            // await deleteTrailingMessages({
-            //   id: messageId,
-            // });
+            await deleteTrailingMessages({
+              id: messageId,
+            });
 
             setMessages((messages) => {
               const index = messages.findIndex((m) => m.id === message.id);

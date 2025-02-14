@@ -32,7 +32,7 @@ import equal from 'fast-deep-equal';
 import { TickerSuggestions } from '@/components/ticker-suggestions';
 import { useQueryLoading } from '@/hooks/use-query-loading';
 
-const TICKER_SUGGESTIONS = ['AAPL', 'GOOGL', 'MSFT', 'NVDA', 'TSLA'];
+const TICKER_SUGGESTIONS = ['BTC', 'SOL', 'ETH', 'DOGE', 'TRUMP'];
 
 function PureMultimodalInput({
   chatId,
@@ -337,7 +337,7 @@ function PureMultimodalInput({
 
       <Textarea
         ref={textareaRef}
-        placeholder="Send a message...type @ to include tickers"
+        placeholder="Ask Tai about crypto...type @ to include asset tickers"
         value={input}
         onChange={handleInput}
         onKeyDown={handleKeyDown}
