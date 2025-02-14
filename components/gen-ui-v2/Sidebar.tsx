@@ -30,6 +30,8 @@ import ChatSidebarFooter from '../ChatSidebarFooter'
 import ChatSidebarHistory from '../ChatSidebarHistory'
 import { useGlobalContext } from '@/hooks/useGlobalContext'
 import { useQueryLoading } from '@/hooks/use-query-loading';
+import Image from "next/image";
+import logo from '@/app/assets/logo/android-chrome-192x192.png'
 
 const sidebarItems = [
   { icon: Home, label: 'Home', href: '/dashboard' },
@@ -43,15 +45,26 @@ export function AppSidebar() {
   const { userId, isDataLoaded } = useGlobalContext()
 
   return (
-    <Sidebar 
-      //className='group-data-[side=left]:border-r-0 bg-sidebar'
-    >
-      <SidebarHeader>
+        <Sidebar 
+            //className='group-data-[side=left]:border-r-0 bg-sidebar'
+          >
+          <SidebarHeader>
         <SidebarMenu>
           <div className='flex flex-row justify-between items-center'>
-              <Link href='/chat'>
-                <span className="font-semibold text-md text-orange-500">Tai<span className="text-purple-600">AI</span></span>
-              </Link>
+                        <Link
+                        href="/dashboard"
+                    
+                        className='flex flex-row items-center justify-center gap-2'
+                      >
+                        <Image 
+                          src={logo.src}
+                          height={28}
+                          width={28}
+                          alt={'eagle-ai-logo'}  
+                          className="dark:h-10 dark:w-h-10"
+                        />
+                          <p className="font-extrabold text-lg text-orange-500">Tai<span className="text-purple-600">AI</span></p>
+                      </Link>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
