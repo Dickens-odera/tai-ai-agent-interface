@@ -62,7 +62,7 @@ export function AppSidebar() {
                     <PlusIcon />
                     </Button>
                 </TooltipTrigger>
-                <TooltipContent align='end'>
+                <TooltipContent align='end' className='bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600'>
                     New Chat
                 </TooltipContent>
               </Tooltip>

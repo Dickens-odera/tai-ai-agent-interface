@@ -1,6 +1,5 @@
 "use client"
 
-import { useGlobalContext } from '@/hooks/useGlobalContext'
 import React from 'react'
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from './ui/sidebar'
 import {
@@ -15,7 +14,6 @@ import { ChevronUp, Moon, Settings, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 
 function ChatSidebarFooter() {
-    const {isDataLoaded, isProUser, userId } = useGlobalContext()
     const { setTheme, theme } = useTheme();
 
   return (

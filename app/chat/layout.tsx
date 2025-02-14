@@ -7,6 +7,8 @@ import { AppSidebar } from '@/components/gen-ui-v2/Sidebar'
 import { GlobaContextProvider } from '@/context/GlobalContext'
 import Script from 'next/script';
 
+export const experimental_ppr = true;
+
 export default async function RootLayout({
   children,
 }: {
@@ -24,7 +26,10 @@ export default async function RootLayout({
       />
 
       <GlobaContextProvider>
-        <SidebarProvider className='bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'>
+        <SidebarProvider 
+          defaultOpen={isCollapsed}
+          className='bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'
+          >
             <AppSidebar/>
             <SidebarInset className='flex-1 overflow-hidden flex flex-col mt-4 '>
               {children}
