@@ -1,8 +1,9 @@
 "use server"
 
+import { VisibilityType } from "@/components/visibility-selector";
 import { prisma } from "@/lib/prisma";
 import { openai } from "@ai-sdk/openai";
-import { Chat } from "@prisma/client";
+import { Chat, Message } from "@prisma/client";
 import { CoreUserMessage, generateText, LanguageModel} from "ai";
 
 interface IChatProps{
@@ -71,6 +72,17 @@ export const saveMessages = async({ messages }: { messages: Array<MessageProps> 
     })
 }
 
+export const getMessagesByChatId = async({ id }: { id: string }): Promise<Message[] | []> =>{
+    return await prisma.message.findMany({
+        where: {
+            chatId: id
+        },
+        orderBy: {
+            createdAt: 'asc'
+        }
+    })
+}
+
 export async function generateTitleFromUserMessage({
     message,
   }: {
@@ -88,3 +100,41 @@ export async function generateTitleFromUserMessage({
   
     return title;
 }
+
+export const deleteMessagesByChatIdAfterTimestamp = async({ chatId, timestamp}: { chatId: string, timestamp:any}) =>{
+    return await prisma.chat.delete({
+        where: {
+            id: chatId
+        }
+    })
+}
+
+export async function deleteTrailingMessages({ id }: { id: string }) {
+    const [message] = await getMessagesByChatId({ id });
+  
+    await deleteMessagesByChatIdAfterTimestamp({
+      chatId: message.chatId,
+      timestamp: message.createdAt,
+    });
+}
+
+export const updateChatVisiblityById = async({ chatId, visibility}: { chatId: string, visibility: string}) =>{
+    return await prisma.chat.update({
+        where:{
+            id: chatId
+        },
+        data: {
+            visibility: visibility
+        }
+    })
+}
+
+export async function updateChatVisibility({
+    chatId,
+    visibility,
+  }: {
+    chatId: string;
+    visibility: VisibilityType;
+  }) {
+    await updateChatVisiblityById({ chatId, visibility });
+  }

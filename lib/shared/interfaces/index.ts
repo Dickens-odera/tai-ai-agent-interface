@@ -1,3 +1,4 @@
+import { BlockKind } from "@/components/block";
 
 export interface IUser{
     clerkId: string;
@@ -48,4 +49,50 @@ export interface IChat{
     createdAt: any;
     updatedAt: any;
     deletedAt: any;
+    visibility?: string;
+}
+
+export interface IMessage{
+    id: string;
+    chatId: string;
+    role: string;
+    createdAt: any;
+    updatedAt: any;
+    deletedAt: any;
+    content: any
+}
+
+export interface IDocument{
+    id?: string;
+    title: string;
+    userId: string;
+    content: string;
+    createdAt?: any;
+    updatedAt?: any;
+    deletedAt?: any
+    kind?: BlockKind;
+}
+
+export interface ISuggestion{
+    id?: string;
+    userId: string;
+    documentId: string;
+    documentCreatedAt?: Date | null;
+    originalText: string;
+    description: string;
+    suggestedText: string;
+    isResolved?: boolean;
+    createdAt?: Date | null;
+    updatedAt?: Date | null;
+    deletedAt?: Date| null;
+}
+
+export interface IVote{
+    id?: string;
+    messageId: string;
+    chatId?: string;
+    createdAt?: Date | null;
+    updatedAt?: Date | null;
+    deletedAt?: Date| null;
+    isUpvoted?: boolean;
 }

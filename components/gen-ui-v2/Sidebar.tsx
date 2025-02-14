@@ -32,18 +32,15 @@ import { useGlobalContext } from '@/hooks/useGlobalContext'
 
 const sidebarItems = [
   { icon: Home, label: 'Home', href: '/dashboard' },
-  //{ icon: ListCheckIcon, label: 'History', href: '/chat' },
 ]
 
 export function AppSidebar() {
   const router = useRouter();
   const { setOpenMobile } = useSidebar();
-  const { userId } = useGlobalContext()
-
-  console.log("User ID", userId)
+  const { userId, isDataLoaded } = useGlobalContext()
 
   return (
-    <Sidebar className=''>
+    <Sidebar className='scrollbar-hide '>
       <SidebarHeader>
         <SidebarMenu>
           <div className='flex flex-row justify-between items-center'>
@@ -72,7 +69,7 @@ export function AppSidebar() {
           </div>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className='scrollbar-hide'>
         <SidebarGroup>
           <SidebarGroupLabel>Dashboard</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -93,7 +90,18 @@ export function AppSidebar() {
         <SidebarGroup>
           <SidebarGroupLabel>History</SidebarGroupLabel>
           <SidebarGroupContent>
-              <ChatSidebarHistory userId={userId as string} />
+              {
+                !isDataLoaded ? (
+                  <>
+                    <p>Fetching history...</p> 
+                  </>
+                ):
+                (
+                  <>
+                    <ChatSidebarHistory userId={userId as string} />
+                  </>
+                )
+              }
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>

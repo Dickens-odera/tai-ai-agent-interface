@@ -5,6 +5,7 @@ import { auth } from '@clerk/nextjs/server'
 import { cookies } from 'next/headers'
 import { AppSidebar } from '@/components/gen-ui-v2/Sidebar'
 import { GlobaContextProvider } from '@/context/GlobalContext'
+import Script from 'next/script';
 
 export default async function RootLayout({
   children,
@@ -16,10 +17,22 @@ export default async function RootLayout({
   const isCollapsed = cookieStore.get('sidebar:state')?.value !== 'true';
 
   return (
-   <SidebarProvider>
+    <>
+      <Script
+        src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"
+        strategy="beforeInteractive"
+      />
+
       <GlobaContextProvider>
-        <AppSidebar/>
+        <SidebarProvider className='bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'>
+            <AppSidebar/>
+            <SidebarInset className='flex-1 overflow-hidden flex flex-col mt-4 '>
+              {children}
+            </SidebarInset>
+        </SidebarProvider>
       </GlobaContextProvider>
-   </SidebarProvider>
+    </>
+
+   
   )
 }

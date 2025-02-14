@@ -40,6 +40,7 @@ model Chat{
   id                        String        @id @default(uuid())
   userId                    String        
   title                     String
+  visibility                String?
   //user                      User?         @relation(fields: [userId], references: [clerkId])
   createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
   updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
@@ -53,6 +54,46 @@ model Message {
   //chat                      Chat?         @relation(fields: [chatId], references: [id])
   role                      String
   content                   Json 
+  createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
+  updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
+  deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")
+}
+
+model Document {
+  id                        String        @id @default(uuid())
+  userId                    String
+  title                     String
+  content                   String
+  kind                      DocumentType  @default(TEXT)
+  createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
+  updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
+  deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")
+}
+
+enum DocumentType {
+  TEXT
+  CODE
+}
+
+model Suggestion {
+  id                        String        @id @default(uuid())
+  userId                    String
+  documentId                String
+  documentCreatedAt         DateTime
+  originalText              String
+  description               String
+  suggestedText             String
+  isResolved                Boolean       @default(false)
+  createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
+  updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
+  deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")
+}
+
+model Vote {
+  id                        String        @id @default(uuid())
+  chatId                    String
+  messageId                 String
+  isUpvoted                 Boolean
   createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
   updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
   deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")

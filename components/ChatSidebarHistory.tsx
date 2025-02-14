@@ -72,7 +72,7 @@ const PureChatItem = ({
   }) => {
   
     return (
-      <SidebarMenuItem>
+      <SidebarMenuItem className='scrollbar-hide'>
         <SidebarMenuButton asChild isActive={isActive}>
           <Link href={`/chat/${chat.id}`} onClick={() => setOpenMobile(false)}>
             <span>{chat.title}</span>
@@ -361,7 +361,7 @@ function ChatSidebarHistory({ userId }: { userId: string }) {
     </SidebarGroupContent>
   </SidebarGroup>
   <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
-    <AlertDialogContent>
+    <AlertDialogContent asChild>
       <AlertDialogHeader>
         <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
         <AlertDialogDescription>
