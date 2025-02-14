@@ -29,7 +29,7 @@ export function PureChatHeader({
           <TooltipTrigger asChild>
             <Button
               variant="outline"
-              className="order-2 md:order-1 md:px-2 px-2 md:h-fit ml-auto md:ml-0"
+              className="order-2 md:order-1 md:px-2 px-2 md:h-fit ml-auto md:ml-0 "
               onClick={() => {
                 router.push('/chat');
                 router.refresh();
@@ -39,7 +39,7 @@ export function PureChatHeader({
               <span className="md:sr-only">New Chat</span>
             </Button>
           </TooltipTrigger>
-          <TooltipContent>New Chat</TooltipContent>
+          <TooltipContent className='bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600'>New Chat</TooltipContent>
         </Tooltip>
       )}
     </header>

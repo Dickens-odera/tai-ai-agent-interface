@@ -102,9 +102,12 @@ export async function generateTitleFromUserMessage({
 }
 
 export const deleteMessagesByChatIdAfterTimestamp = async({ chatId, timestamp}: { chatId: string, timestamp:any}) =>{
-    return await prisma.chat.delete({
+    return await prisma.message.deleteMany({
         where: {
-            id: chatId
+            chatId: chatId,
+            createdAt: {
+                gt: timestamp
+            }
         }
     })
 }

@@ -12,6 +12,7 @@ import {
   } from "@/components/ui/dropdown-menu"
 import { ChevronUp, Moon, Settings, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
+import { ThemeToggle } from '@/components/sidebar-toggle'
 
 function ChatSidebarFooter() {
     const { setTheme, theme } = useTheme();
@@ -40,7 +41,8 @@ function ChatSidebarFooter() {
                 ) : (
                   <Sun className="mr-2 size-4" />
                 )}
-                Switch Theme
+                {/* <ThemeToggle /> */}
+                  Theme
                 </DropdownMenuItem> 
                 <DropdownMenuSeparator />
               {/* <DropdownMenuItem asChild>

@@ -14,7 +14,16 @@ export default async function ChatItemPage(props: { params: Promise<{ id: string
     const chat = await getChatById({ id });
 
     if (!chat) {
-        notFound();
+      return  <ChatArea 
+      id={id} 
+      initialMessages={[{
+        content: "No history related to this chat",
+        role: "system",
+        id: ""
+      }]}
+      isReadonly={false}
+  />
+        // notFound();
     }
 
     const messagesFromDb = await getMessagesByChatId({

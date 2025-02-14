@@ -11,6 +11,7 @@ import { MultimodalInput } from '@/components/multimodal-input';
 import { IVote } from '@/lib/shared/interfaces';
 import { fetcher } from '@/lib/utils';
 import { useBlockSelector } from '@/hooks/use-block';
+import { Block } from './block';
 
 function ChatArea({
 id,
@@ -71,7 +72,8 @@ isReadonly
     const isBlockVisible = useBlockSelector((state) => state.isVisible);
 
     return (
-      <div className="flex flex-col min-w-0 h-dvh bg-background overflow-scroll scrollbar-hide bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
+     <>
+         <div className="flex flex-col min-w-0 h-dvh bg-background overflow-scroll scrollbar-hide bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
           <PureChatHeader 
             chatId={id}
           />
@@ -105,6 +107,24 @@ isReadonly
           )}
         </form>
       </div>
+
+      <Block
+        chatId={id}
+        input={input}
+        setInput={setInput}
+        handleSubmit={handleFormSubmit}
+        isLoading={isLoading}
+        stop={stop}
+        attachments={attachments}
+        setAttachments={setAttachments}
+        append={append}
+        messages={messages}
+        setMessages={setMessages}
+        reload={reload}
+        votes={votes}
+        isReadonly={isReadonly}
+      />
+     </>
     )
 }
 
