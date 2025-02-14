@@ -96,3 +96,27 @@ export interface IVote{
     deletedAt?: Date| null;
     isUpvoted?: boolean;
 }
+
+export interface IMoralisMarketResponse{
+    symbol: string;
+    name: string;
+    logo? : string;
+    circulating_supply?: string;
+    total_supply?: string;
+    market_cap_usd?: string;
+    market_cap_rank?: string;
+    market_cap_24hr_change?: string;
+    market_cap_24hr_percent_change?: string;
+    total_volume?: string;
+    usd_price?: string;
+    usd_price_24hr_high?: string;
+    usd_price_24hr_low?: string;
+    usd_price_24hr_change?: string;
+    usd_price_24hr_percent_change?: string;
+    usd_price_ath?: string;
+    ath_percent_change?: string;
+    ath_date?: string;
+    usd_price_1hr_percent_change?: string;
+    usd_price_7d_percent_change?: string;
+    usd_price_30d_percent_change?: string;
+}

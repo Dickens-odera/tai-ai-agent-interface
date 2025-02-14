@@ -103,7 +103,7 @@ export function AppSidebar() {
             <SidebarMenuButton asChild>
                     <Link href="/chat">
                       <ListCheckIcon className='mr-2 h-4 w-4'/>
-                      <span>History</span>
+                      <span>Recent Chats</span>
                     </Link>
                   </SidebarMenuButton>
               </SidebarMenuItem>
