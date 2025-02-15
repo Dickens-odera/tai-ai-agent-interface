@@ -1,4 +1,4 @@
-import { Brain, BarChartIcon as ChartBar, Lock, Zap, Bot, BarChart3, Shield, Settings2 } from "lucide-react"
+import { Brain, BarChartIcon as ChartBar, Lock, Zap, Bot, BarChart3, Shield, Settings2, ChartCandlestick } from "lucide-react"
 import { BackgroundAnimationV2 } from "./backgrounds/background-animation"
 
 const features = [
@@ -34,8 +34,13 @@ const features = [
   },
   {
     icon: <Shield className="h-8 w-8 text-orange-500" />,
-    title: "Risk Management",
+    title: "Smart Risk Management & AI Alerts",
     description: "Built-in risk management tools to protect your portfolio.",
+  },
+  {
+    icon: <ChartCandlestick className="h-8 w-8 text-orange-500" />,
+    title: "Advanced Backtesting & Strategy Refinement",
+    description: "Test and refine strategies before deploying real capital.",
   },
   {
     icon: <Settings2 className="h-8 w-8 text-orange-500" />,

@@ -18,6 +18,7 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
         "Automated trading execution (up to 5 trades/month)",
         "Customizable alerts & notifications (limited to 3 assets)",
         "Basic portfolio tracking and risk management",
+        "Basic Backtesting",
         "24/7 support"
     ],
       paymentLink: "",
@@ -39,7 +40,8 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
         "Portfolio & risk management tools",
         "Advanced technical indicators and charts",
         "Customizable alerts & notifications (up to 10 assets)",
-        "Multi-exchange integration (e.g., Binance, Coinbase Pro, Kraken)",
+        "Multi-exchange integration (e.g., OKX, Binance, Coinbase Pro, Kraken)",
+        "Advanced Backtesting",
         "Priority email and chat support"
     ],
       paymentLink: "",
@@ -52,7 +54,7 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
         name: "Enterprise",
         hasFreeTrial: false,
         description: "Institutional investors, hedge funds, or traders requiring advanced features and dedicated support.",
-        price: "299.99",
+        price: "199.99",
         items: [
             "All features from the Pro Plan", 
             "Advanced AI analytics for large portfolios (customizable to business needs)",
@@ -61,6 +63,7 @@ export const subscriptionPlans: ISubscriptionPlan[] = [
             "Premium trading strategies and risk management tools",
             "Advanced reporting and insights (with white-labeled options)",
             "Dedicated account manager & 24/7 VIP support",
+            "Professional Backtesting Suite",
             "Customizable alerts & notifications (unlimited assets)"
         ],
         paymentLink: "",
