@@ -86,14 +86,14 @@ function ProductCard({ product }: { product: ProductProps }) {
         <ProductIcon icon={product.icon} />
         { product.isPremium ? (
           <>
-            <Badge variant="outline" className="">
+            <Badge variant="outline" className="bg-yellow-600 uppercase bg-opacity-50">
               Premium Access
             </Badge>
           </>
         ) 
         : (
         <>
-         <Badge className="bg-green-600 text-black">
+         <Badge className="bg-green-600 text-black bg-opacity-50 uppercase hover:text-black hover:bg-green-600 hover:bg-opacity-50">
               Free Access
           </Badge>
         </>) 
