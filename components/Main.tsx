@@ -45,14 +45,6 @@ export default function HomePage() {
       </div>
 
       <ProductsList />
-      
-      <div className="flex items-center justify-center">
-        <Dot className="text-orange-400"></Dot>
-        <Dot className="text-orange-400"></Dot>
-        <Dot className="text-orange-400"></Dot>
-      </div>
-
-      <HowItWorks />
 
       <div className="flex items-center justify-center">
         <Dot className="text-orange-400"></Dot>
@@ -67,6 +59,22 @@ export default function HomePage() {
         <Dot className="text-orange-400"></Dot>
         <Dot className="text-orange-400"></Dot>
       </div>
+
+      <HowItWorks />
+
+      <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+      </div>
+
+      {/* <TaiInAction />
+
+      <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+      </div> */}
 
       <AgenticFeatures />
       
@@ -102,6 +110,7 @@ export default function HomePage() {
       </div>
     
       <CTA/>
+      
       <div className="flex items-center justify-center">
         <Dot className="text-orange-400"></Dot>
         <Dot className="text-orange-400"></Dot>
