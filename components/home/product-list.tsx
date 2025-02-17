@@ -4,6 +4,7 @@ import { Bot, TrendingUp, Code, HandCoinsIcon, ChartCandlestick } from "lucide-r
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import {redirect} from "next/navigation"
+import { Badge } from "@/components/ui/badge"
 
 type ProductProps = {
     name: string;
@@ -12,6 +13,7 @@ type ProductProps = {
     link?: string;
     buttonLabel?: string;
     isLive: boolean;
+    isPremium?:boolean;
 }
 
 const products:ProductProps[] = [
@@ -22,6 +24,7 @@ const products:ProductProps[] = [
     link: "/chat",
     buttonLabel: "Get Started",
     isLive: true,
+    isPremium: false
   },
   {
     name: "Tai Agent Marketplace",
@@ -29,7 +32,8 @@ const products:ProductProps[] = [
     icon: <Bot size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
     link: "/marketplace",
     buttonLabel: "Coming Soon",
-    isLive: false
+    isLive: false,
+    isPremium: true
   },
   {
     name: "Tai API & SDK",
@@ -37,7 +41,8 @@ const products:ProductProps[] = [
     icon: <Code size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
     link: "/#developers",
     buttonLabel: "Learn More",
-    isLive: true
+    isLive: true,
+    isPremium: true
   },
   {
     name: "Staking",
@@ -45,15 +50,17 @@ const products:ProductProps[] = [
     icon: <HandCoinsIcon size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
     link: "/dashboard/token",
     buttonLabel: "Coming Soon",
-    isLive: false
+    isLive: false,
+    isPremium: false
   },
   {
     name: "TaiAI Alpha",
     description: "Unlock the power of advanced AI powered crypto trading strategies to securely trade and optimize your portfolio on Binance, OKX and other supported exchanges.",
     icon: <ChartCandlestick size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
-    link: "/#",
-    buttonLabel: "Coming Soon",
-    isLive: false
+    link: "/alpha",
+    buttonLabel: "Learn More",
+    isLive: true,
+    isPremium: true
   },
 ]
 
@@ -74,7 +81,25 @@ function ProductCard({ product }: { product: ProductProps }) {
 
   return (
     <div className="flex flex-col gap-4 mb-4 sm:hover:mb-0 hover:mb-10 sm:mb-0 shadow-lg transition-transform hover:scale-105 relative h-full lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl">
-       <ProductIcon icon={product.icon} />
+       {/* <ProductIcon icon={product.icon} /> */}
+       <div className="flex flex-row justify-between items-center">
+        <ProductIcon icon={product.icon} />
+        { product.isPremium ? (
+          <>
+            <Badge variant="outline" className="">
+              Premium Access
+            </Badge>
+          </>
+        ) 
+        : (
+        <>
+         <Badge className="bg-green-600 text-black">
+              Free Access
+          </Badge>
+        </>) 
+        
+        }
+       </div>
         <h3 className="text-xl font-semibold">{product.name}</h3>
         <p className="text-muted-foreground">{product.description}</p>
       <Button
