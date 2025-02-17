@@ -48,7 +48,7 @@ const products:ProductProps[] = [
     isLive: false
   },
   {
-    name: "TaiAlgo",
+    name: "TaiAI Alpha",
     description: "Unlock the power of advanced AI powered crypto trading strategies to securely trade and optimize your portfolio on Binance, OKX and other supported exchanges.",
     icon: <ChartCandlestick size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
     link: "/#",

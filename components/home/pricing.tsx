@@ -46,7 +46,7 @@ export default function Pricing() {
       <div className="py-12 lg:py-24 max-w-5xl mx-auto px-12 lg:px-0">
         <div className="flex items-center justify-center w-full pb-0">
           <h2 className="font-bold text-xl mb-8 text-orange-600">
-            Pricing
+            TaiAI Alpha Pricing
           </h2>
         </div>
         <div className="flex items-center justify-center w-full pb-12">
