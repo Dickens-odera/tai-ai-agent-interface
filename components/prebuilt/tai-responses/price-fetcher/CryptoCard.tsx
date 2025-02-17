@@ -40,11 +40,11 @@ export default function CryptoCard({ name, symbol, price, change24h }: CryptoCar
           </span>
         </p>
       </CardContent>
-      <CardFooter>
+      {/* <CardFooter>
         <Button className="w-full bg-white text-purple-700 hover:bg-gray-200 hover:text-purple-800 transition-colors">
           Trade
         </Button>
-      </CardFooter>
+      </CardFooter> */}
     </Card>
   )
 }

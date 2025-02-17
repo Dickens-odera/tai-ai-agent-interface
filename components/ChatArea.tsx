@@ -40,7 +40,8 @@ isReadonly
           id
         },
         initialMessages,
-        experimental_throttle: 100,
+        maxSteps: 1,
+        //experimental_throttle: 100,
         onFinish: () => {
           mutate('/api/chat/history');
         },

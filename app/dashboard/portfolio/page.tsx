@@ -1,4 +1,8 @@
+'use client'
+
 import { Button } from '@/components/ui/button'
+import StatsOverview from '@/components/ui/dashboard/overview'
+import DashboardChatrOverview from '@/components/ui/dashboard/portfolioChatrs'
 import React from 'react'
 
 function Portfolio() {
@@ -26,6 +30,8 @@ function Portfolio() {
       </div>
     </div>
   </div>
+  // <StatsOverview/>
+  // <DashboardChatrOverview />
   )
 }
 
