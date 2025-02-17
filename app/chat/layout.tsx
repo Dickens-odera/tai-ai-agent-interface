@@ -7,6 +7,7 @@ import { AppSidebar } from '@/components/gen-ui-v2/Sidebar'
 import { GlobaContextProvider } from '@/context/GlobalContext'
 import Script from 'next/script';
 import { ClerkProvider } from '@clerk/nextjs'
+import { Toaster } from 'sonner'
 
 export const experimental_ppr = true;
 
@@ -45,6 +46,7 @@ export default async function RootLayout({
                     >
                       <AppSidebar/>
                       <SidebarInset className='flex-1 overflow-hidden flex flex-col mt-4 '>
+                      <Toaster position="top-center" />
                         {children}
                       </SidebarInset>
                   </SidebarProvider>

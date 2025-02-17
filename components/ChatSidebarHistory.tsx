@@ -128,6 +128,9 @@ function ChatSidebarHistory({ userId }: { userId: string }) {
         mutate,
       } = useSWR<Array<IChat>>(userId ? '/api/chat/history' : null, fetcher, {
         fallbackData: [],
+        revalidateOnFocus: true,
+        revalidateIfStale: true,
+        dedupingInterval: 5000
     });
 
     useEffect(() => {
@@ -139,31 +142,44 @@ function ChatSidebarHistory({ userId }: { userId: string }) {
     const router = useRouter();
     
     const handleDelete = async () => {
+      try {
         const deletePromise = fetch(`/api/chat?id=${deleteId}`, {
           method: 'DELETE',
         });
-    
+  
         toast.promise(deletePromise, {
           loading: 'Deleting chat...',
-          success: () => {
-            mutate((history) => {
+          success: async () => {
+            await mutate((history) => {
               if (history) {
-                return history.filter((h) => h.id !== id);
+                return history.filter((h) => h.id !== deleteId) || [];
               }
+              return history;
             });
+
+            if (deleteId === id) {
+              router.push('/chat');
+            }
+
+            setShowDeleteDialog(false);
+
+            setTimeout(() => {
+              window.location.reload();
+            }, 1000);
             return 'Chat deleted successfully';
           },
           error: 'Failed to delete chat',
         });
-    
-        setShowDeleteDialog(false);
-    
-        if (deleteId === id) {
-          router.push('/chat');
-        }
-    };
+  
+      } catch (error) {
+        console.error('Delete failed:', error);
+      }
+      finally{
+        setDeleteId(null);
+      }
+  };
 
-    if (userId == undefined || userId == null) {
+  if (userId == undefined || userId == null) {
         return (
           <SidebarGroup>
             <SidebarGroupContent />
@@ -205,7 +221,7 @@ function ChatSidebarHistory({ userId }: { userId: string }) {
           <SidebarGroup>
             <SidebarGroupContent>
               <div className="px-2 text-zinc-500 w-full flex flex-row justify-center items-center text-sm gap-2">
-                Your conversation history with Tai agent will appear here!
+                Your conversation history with Tai will appear here!
               </div>
             </SidebarGroupContent>
           </SidebarGroup>
@@ -362,20 +378,22 @@ function ChatSidebarHistory({ userId }: { userId: string }) {
     </SidebarGroupContent>
   </SidebarGroup>
   <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
-    <AlertDialogContent asChild>
-      <AlertDialogHeader>
-        <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-        <AlertDialogDescription>
-          This action cannot be undone. This will permanently delete your
-          chat and remove it from our servers.
-        </AlertDialogDescription>
-      </AlertDialogHeader>
-      <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
-        <AlertDialogAction onClick={handleDelete}>
-          Continue
-        </AlertDialogAction>
-      </AlertDialogFooter>
+    <AlertDialogContent>
+          <div>
+              <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete your
+              chat and remove it from our servers.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setShowDeleteDialog(false)}>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete} className='bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white'>
+              Continue
+            </AlertDialogAction>
+          </AlertDialogFooter>
+          </div>
     </AlertDialogContent>
   </AlertDialog>
 </>
