@@ -96,19 +96,27 @@ export function NavigationMenuDemo() {
             </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
-            <Link href="/#pricing" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
-                    Pricing
-                </NavigationMenuLink>
-            </Link>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
             <Link href="/#agents" legacyBehavior passHref>
                 <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
                     Agents
                 </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>
+        <NavigationMenuItem>
+            <Link href="/#developers" legacyBehavior passHref>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
+                    Developers
+                </NavigationMenuLink>
+            </Link>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+            <Link href="/#pricing" legacyBehavior passHref>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
+                    Pricing
+                </NavigationMenuLink>
+            </Link>
+        </NavigationMenuItem>
+
         {/* <NavigationMenuItem>
           <NavigationMenuTrigger className="transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500">Agents</NavigationMenuTrigger>
           <NavigationMenuContent>
@@ -162,13 +170,7 @@ export function NavigationMenuDemo() {
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
-        <NavigationMenuItem>
-            <Link href="/#developers" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
-                    Developers
-                </NavigationMenuLink>
-            </Link>
-        </NavigationMenuItem>
+
         <SignedIn>
             <NavigationMenuItem>
             <Link href="/dashboard" legacyBehavior passHref>

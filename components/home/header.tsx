@@ -72,7 +72,7 @@ export default function Header() {
         {
           isMobile  ? (
             <>
-            <div className="flex flex-row items-center justify-between gap-2">
+            <div className="flex flex-row items-center justify-between gap-2 ">
             <div className="flex lg:justify-end lg:flex-1">
             <SignedIn>
             <div className="flex flex-row items-center justify-between gap-2">
@@ -115,7 +115,7 @@ export default function Header() {
             <MenuIcon />
           </SheetTrigger>
           <SheetContent side="left" className="!px-0">
-            <div className="space-y-4 py-4">
+            <div className="space-y-4 py-4 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] h-full overflow-scroll scrollbar-hide">
               <div className="px-3 py-2">
               <span className="flex items-center gap-2 shrink-0 ">
             <Image
