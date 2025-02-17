@@ -19,7 +19,7 @@ const products:ProductProps[] = [
     name: "TaiGPT",
     description: "Your ultimate crypto companion that helps you navigate the markets and supercharge your knowledge of the crypto markets with just a prompt.",
     icon: <Bot size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
-    link: "/waitlist",
+    link: "/chat",
     buttonLabel: "Get Started",
     isLive: true,
   },
