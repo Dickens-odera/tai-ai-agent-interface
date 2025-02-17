@@ -53,7 +53,8 @@ export default function Pricing() {
         <p 
             className="text-center px-4 lg:px-0 lg:max-w-4xl mb-10"
             >
-            Flexible pricing for your trading needs.
+            {/* Flexible pricing for your trading needs. */}
+            Flexible pricing for the TaiAI AI powered multiexchange algorithmic trading platform.
         </p>
       </div>
         <div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8">

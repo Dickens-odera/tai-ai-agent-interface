@@ -38,7 +38,7 @@ export default function HowItWorks() {
       <div className="grid 2xl:grid-cols-2 sm:grid-cols-2 items-center justify-center gap-4 lg:gap-10 lg:max-w-4xl mx-auto">
         <div className="flex flex-col gap-4 mb-4 sm:hover:mb-0 hover:mb-10 sm:mb-0 shadow-lg transition-transform hover:scale-105 relative h-full lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl">
             <p className="flex items-center justify-center">
-            <BrainIcon size={80} strokeWidth={0.5}color="#f97316" />
+            <BrainIcon size={80} strokeWidth={0.5} color="#f97316" />
             </p>
           <p 
             className="text-center font-medium">

@@ -24,7 +24,7 @@ export default function TaiInAction() {
       </div>
       <div className="flex items-center justify-center w-full pb-6">
         <h2 className="font-bold text-xl mb-0 text-orange-600">
-         See Tai in Action
+         See TaiGPT in Action
         </h2>
       </div>
       <div className="justify-center items-center flex">

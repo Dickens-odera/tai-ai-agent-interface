@@ -21,6 +21,7 @@ import { BackgroundAnimationV2 } from "./home/backgrounds/background-animation";
 import { SmoothScrollWrapper } from "./home/SmoothScrollWrapper";
 import AgenticFeatures from "./home/agent-features";
 import AgentsList from "./home/agent-list";
+import ProductsList from "./home/product-list";
 
 export default function HomePage() {
   return (
@@ -37,6 +38,14 @@ export default function HomePage() {
       {/* <LightBackgroundAnimation/> */}
       <Banner />
 
+      <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+      </div>
+
+      <ProductsList />
+      
       <div className="flex items-center justify-center">
         <Dot className="text-orange-400"></Dot>
         <Dot className="text-orange-400"></Dot>

@@ -75,6 +75,13 @@ export function NavigationMenuDemo() {
     <NavigationMenu>
       <NavigationMenuList>
       <NavigationMenuItem>
+            <Link href="/#products" legacyBehavior passHref>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
+                    Products
+                </NavigationMenuLink>
+            </Link>
+        </NavigationMenuItem>
+      <NavigationMenuItem>
             <Link href="/#how-it-works" legacyBehavior passHref>
                 <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
                     How It Works
@@ -82,16 +89,16 @@ export function NavigationMenuDemo() {
             </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
-            <Link href="/#pricing" legacyBehavior passHref>
+            <Link href="/#features" legacyBehavior passHref>
                 <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
-                    Pricing
+                    Features
                 </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
-            <Link href="/#features" legacyBehavior passHref>
+            <Link href="/#pricing" legacyBehavior passHref>
                 <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 hover:text-orange-500`}>
-                    Features
+                    Pricing
                 </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>

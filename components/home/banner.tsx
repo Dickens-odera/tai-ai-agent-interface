@@ -18,8 +18,7 @@ export default function Banner() {
         {/* Trade smarter. Trade faster. Trade with confidence, powered by Eagle AI. */}
         {/* With cutting-edge AI-driven market analysis, real-time sentiment tracking, and automated trade execution, Eagle AI empowers you to stay ahead in the fast-moving crypto market. */}
         Tai AI agent is your ultimate crypto companion. Harness the power of AI-driven market analysis, sentiment tracking, and automated trading to make smarter, 
-        faster decisions in the crypto market. Whether you&apos;re a seasoned pro or a newcomer, Tai equips you with the insights and tools you need to trade with confidence and 
-        precision on top both Dexes and centralized exchanges alike.
+        faster decisions in the crypto market. 
       </p>
       
       <SignedOut>
