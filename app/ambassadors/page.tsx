@@ -112,7 +112,7 @@ function Ambassadors() {
           <p className="text-center font-medium">
             Decentralized Compute Providers
           </p>
-          <p className="text-md text-start">You are or run a decentralized compute or cloud platform where the our team can benefit from your infrastructure to deploy TaiAi AI inference tools and services.</p>
+          <p className="text-md text-start">You are a decentralized compute or cloud platform where our team can benefit from your infrastructure to deploy TaiAi AI inference tools and services.</p>
         </div>
       </div>
     </section>
