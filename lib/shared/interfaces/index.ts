@@ -129,3 +129,9 @@ export interface IAmbassador{
     discordId?: string;
     website?: string;
 }
+
+export interface IResponse{
+    error: string;
+    success: string;
+    data: any
+  }

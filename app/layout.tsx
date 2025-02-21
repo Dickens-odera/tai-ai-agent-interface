@@ -3,12 +3,13 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { IBM_Plex_Sans as FontSans } from "next/font/google";
-import { Toaster } from "@/components/ui/toaster";
+//import { Toaster } from "@/components/ui/toaster";
 import { ClerkProvider } from "@clerk/nextjs";
 import Header from "@/components/home/header";
 import MouseMoveEffect from "@/components/mouse-move-effect";
 import { BackgroundAnimationV2 } from "@/components/home/backgrounds/background-animation";
 import { SmoothScrollWrapper } from "@/components/home/SmoothScrollWrapper";
+import { Toaster } from 'sonner'
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -68,11 +69,12 @@ export default function RootLayout({
                
 
                 {/* <SmoothScrollWrapper> */}
+                <Toaster position="top-right" />
                     {children}
                   {/* </SmoothScrollWrapper> */}
                 
               </main>
-            <Toaster />
+            {/* <Toaster /> */}
         </body>
       </html>
     </ClerkProvider>

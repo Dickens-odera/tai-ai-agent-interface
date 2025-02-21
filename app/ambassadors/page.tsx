@@ -5,8 +5,20 @@ import { BackgroundAnimationV2 } from '@/components/home/backgrounds/background-
 import Footer from '@/components/home/footer'
 import Header from '@/components/home/header'
 import { SignedIn, SignedOut } from '@clerk/nextjs'
-import { BrainIcon, ChartCandlestick, CheckIcon, Cog, Cuboid, Dot, Network, PiggyBank, Rocket,Server,Speech   } from 'lucide-react'
-import React from 'react'
+import { 
+  BrainIcon, 
+  ChartCandlestick, 
+  CheckIcon, 
+  Cog, 
+  Cuboid, 
+  Dot, 
+  Network, 
+  PiggyBank, 
+  Rocket,
+  Server,
+  Speech   
+} from 'lucide-react'
+import React, { useTransition } from 'react'
 import images from "@/lib/shared/images"
 import Image from 'next/image'
 import { Button } from "@/components/ui/button";
@@ -28,39 +40,53 @@ import { cn } from "@/lib/utils"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { createAmbassador } from '@/actions/ambassadors'
+import { IResponse } from '@/lib/shared/interfaces'
+import { toast } from 'sonner'
+import { AmbassadorFormSchema } from "@/schema"
 
 function AmbasssadorRegistrationForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
 
-  const FormSchema = z.object({
-    name: z.string({
-      required_error: "Please provide your name."
-    }).min(4, {
-      message: "Name must be at least 4 characters.",
-    }),
-    email: z.string({
-      required_error: "Please provide your email."
-    }).email({
-        message: "Email must be a valid email address."
-    }),
-    website: z.string().url({
-      message: "Website must be a valid url."
-    }).optional(),
-    twitterId: z.string().optional(),
-    telegramId: z.string({
-      required_error: "Please provide your telegram username."
-    }),
-    discordId: z.string().optional()
-})
+  const [isPending, startTransition] = useTransition()
 
-  const form = useForm<z.infer<typeof FormSchema>>({
-      resolver: zodResolver(FormSchema),
+  const form = useForm<z.infer<typeof AmbassadorFormSchema>>({
+      resolver: zodResolver(AmbassadorFormSchema),
+      defaultValues: {
+        discordId: "",
+        twitterId: "",
+        //website: "https://example.com",
+        email: "",
+        name: "",
+        telegramId: ""
+      }
   })
 
-  const handleSubmit = async() =>{
+  const handleSubmit = async(
+    values: z.infer<typeof AmbassadorFormSchema>
+  ) =>{
+    try{
+      startTransition(async() =>{
+        createAmbassador(values)
+        .then((data: any) =>{
+          if(data?.data.error){
+            toast.error(data?.data.error)
+          }
 
+          if(data?.data.success){
+            form.reset()
+            toast.success(data?.data.success)
+          }
+        }).catch((error: any) =>{
+          toast.error("Something went wrong, please try again")
+        })
+      })
+    }catch(error){
+      console.log(error)
+      toast.error("Something went wrong, please try again")
+    }
   }
 
   return (
@@ -86,7 +112,7 @@ function AmbasssadorRegistrationForm({
                         <span className='text-red-600'>*</span>
                       </FormLabel>
                       <FormControl>
-                          <Input placeholder="John Doe" {...field} />
+                          <Input placeholder="Enter your name" {...field} />
                       </FormControl>
                       {/* <FormDescription>
                           How can we call you?
@@ -106,7 +132,7 @@ function AmbasssadorRegistrationForm({
                         <span className='text-red-600'>*</span>
                       </FormLabel>
                       <FormControl>
-                          <Input placeholder="Your email" {...field} />
+                          <Input placeholder="Enter your email" {...field} />
                       </FormControl>
                       {/* <FormDescription>
                           Your email address
@@ -126,7 +152,7 @@ function AmbasssadorRegistrationForm({
                         <span className='text-red-600'>*</span>
                       </FormLabel>
                       <FormControl>
-                          <Input placeholder="Your telegram username" {...field} />
+                          <Input placeholder="Enter your telegram username" {...field} />
                       </FormControl>
                       {/* <FormDescription>
                           Your email address
@@ -146,7 +172,7 @@ function AmbasssadorRegistrationForm({
                         {/* <span className='text-red-600'>*</span> */}
                       </FormLabel>
                       <FormControl>
-                          <Input placeholder="Your X username" {...field} />
+                          <Input placeholder="Enter your X username" {...field} />
                       </FormControl>
                       {/* <FormDescription>
                           Your email address
@@ -166,7 +192,7 @@ function AmbasssadorRegistrationForm({
                         {/* <span className='text-red-600'>*</span> */}
                       </FormLabel>
                       <FormControl>
-                          <Input placeholder="Your discord username" {...field} />
+                          <Input placeholder="Enter your discord username" {...field} />
                       </FormControl>
                       {/* <FormDescription>
                           Your email address
@@ -186,7 +212,7 @@ function AmbasssadorRegistrationForm({
                         {/* <span className='text-red-600'>*</span> */}
                       </FormLabel>
                       <FormControl>
-                          <Input placeholder="Your website url" {...field} />
+                          <Input placeholder="Enter your website url" {...field} />
                       </FormControl>
                       {/* <FormDescription>
                           Your email address
@@ -196,7 +222,11 @@ function AmbasssadorRegistrationForm({
                   )}
                   />
 
-              <Button type="submit" className="w-full bg-gradient-to-r to-orange-600 from-purple-600 hover:to-purple-600 hover:from-orange-600 text-white">
+              <Button 
+                disabled={isPending} 
+                type="submit" 
+                className="w-full bg-gradient-to-r to-orange-600 from-purple-600 hover:to-purple-600 hover:from-orange-600 text-white"
+              >
                 Join Program
               </Button>
             
