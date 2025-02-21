@@ -60,7 +60,7 @@ function AmbasssadorRegistrationForm({
         //website: "https://example.com",
         email: "",
         name: "",
-        telegramId: ""
+        //telegramId: ""
       }
   })
 
