@@ -22,6 +22,7 @@ import { SmoothScrollWrapper } from "./home/SmoothScrollWrapper";
 import AgenticFeatures from "./home/agent-features";
 import AgentsList from "./home/agent-list";
 import ProductsList from "./home/product-list";
+import AmbassadorCTA from "./home/ambassadors-cta";
 
 export default function HomePage() {
   return (
@@ -94,6 +95,14 @@ export default function HomePage() {
 
       <Developers/>
      
+
+      <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+      </div>
+
+      <AmbassadorCTA />
 
       <div className="flex items-center justify-center">
         <Dot className="text-orange-400"></Dot>
