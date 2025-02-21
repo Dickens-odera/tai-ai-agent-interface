@@ -20,6 +20,15 @@ export const createAmbassador = async(
     try{
         const validatedFields = AmbassadorFormSchema.safeParse(values);
         
+        if(validatedFields.data?.telegramId == ""){
+            dataInfo = {
+                error: 'Please provide your telegram username.',
+                success: '',
+                data: ''
+            }
+            return  { data: dataInfo}
+        }
+
         if(!validatedFields.success){
             dataInfo = {
                 error: 'Please check missing fields.',
