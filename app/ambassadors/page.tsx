@@ -1,14 +1,222 @@
+"use client"
+
 import BgGradient from '@/components/common/bg-gradient'
 import { BackgroundAnimationV2 } from '@/components/home/backgrounds/background-animation'
 import Footer from '@/components/home/footer'
 import Header from '@/components/home/header'
-import { Button } from '@/components/ui/button'
 import { SignedIn, SignedOut } from '@clerk/nextjs'
 import { BrainIcon, ChartCandlestick, CheckIcon, Cog, Cuboid, Dot, Network, PiggyBank, Rocket,Server,Speech   } from 'lucide-react'
-import Link from 'next/link'
 import React from 'react'
 import images from "@/lib/shared/images"
 import Image from 'next/image'
+import { Button } from "@/components/ui/button";
+import Link from 'next/link'
+import * as z from "zod"
+
+import {
+    Form,
+    FormControl,
+    FormDescription,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+  } from "@/components/ui/form"
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod"
+import { cn } from "@/lib/utils"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
+function AmbasssadorRegistrationForm({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+
+  const FormSchema = z.object({
+    name: z.string({
+      required_error: "Please provide your name."
+    }).min(4, {
+      message: "Name must be at least 4 characters.",
+    }),
+    email: z.string({
+      required_error: "Please provide your email."
+    }).email({
+        message: "Email must be a valid email address."
+    }),
+    website: z.string().url({
+      message: "Website must be a valid url."
+    }).optional(),
+    twitterId: z.string().optional(),
+    telegramId: z.string({
+      required_error: "Please provide your telegram username."
+    }),
+    discordId: z.string().optional()
+})
+
+  const form = useForm<z.infer<typeof FormSchema>>({
+      resolver: zodResolver(FormSchema),
+  })
+
+  const handleSubmit = async() =>{
+
+  }
+  return (
+    <div className={cn("flex flex-col gap-6", className)} {...props}>
+      <Card className="overflow-hidden">
+        <CardHeader className='items-center justify-center mb-1'>
+          <CardTitle className='text-2xl font-bold'>Become An Ambassador</CardTitle>
+          <CardDescription className='text-balance text-muted-foreground text-center justify-center'>Join our ambassador program or become a partner to help shape the future of crypto intelligence.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid p-0 md:grid-cols-1">
+          <Form {...form}>
+          <form className="p-6 md:p-8" onSubmit={form.handleSubmit(handleSubmit)}>
+            <div className="flex flex-col gap-6">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                      <FormItem>
+                      <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                        Name
+                        <span className='text-red-600'>*</span>
+                      </FormLabel>
+                      <FormControl>
+                          <Input placeholder="John Doe" {...field} />
+                      </FormControl>
+                      {/* <FormDescription>
+                          How can we call you?
+                      </FormDescription> */}
+                      <FormMessage />
+                      </FormItem>
+                  )}
+                  />
+
+                  <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                      <FormItem>
+                      <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                        Email
+                        <span className='text-red-600'>*</span>
+                      </FormLabel>
+                      <FormControl>
+                          <Input placeholder="Your email" {...field} />
+                      </FormControl>
+                      {/* <FormDescription>
+                          Your email address
+                      </FormDescription> */}
+                      <FormMessage />
+                      </FormItem>
+                  )}
+                  />
+
+                <FormField
+                  control={form.control}
+                  name="telegramId"
+                  render={({ field }) => (
+                      <FormItem>
+                      <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                        Telegram ID
+                        <span className='text-red-600'>*</span>
+                      </FormLabel>
+                      <FormControl>
+                          <Input placeholder="Your telegram username" {...field} />
+                      </FormControl>
+                      {/* <FormDescription>
+                          Your email address
+                      </FormDescription> */}
+                      <FormMessage />
+                      </FormItem>
+                  )}
+                  />
+
+                <FormField
+                  control={form.control}
+                  name="twitterId"
+                  render={({ field }) => (
+                      <FormItem>
+                      <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                       X(Formerly Twitter) Username
+                        {/* <span className='text-red-600'>*</span> */}
+                      </FormLabel>
+                      <FormControl>
+                          <Input placeholder="Your X username" {...field} />
+                      </FormControl>
+                      {/* <FormDescription>
+                          Your email address
+                      </FormDescription> */}
+                      <FormMessage />
+                      </FormItem>
+                  )}
+                  />
+
+              <FormField
+                  control={form.control}
+                  name="discordId"
+                  render={({ field }) => (
+                      <FormItem>
+                      <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                       Discord ID
+                        {/* <span className='text-red-600'>*</span> */}
+                      </FormLabel>
+                      <FormControl>
+                          <Input placeholder="Your discord username" {...field} />
+                      </FormControl>
+                      {/* <FormDescription>
+                          Your email address
+                      </FormDescription> */}
+                      <FormMessage />
+                      </FormItem>
+                  )}
+                  />
+
+                <FormField
+                  control={form.control}
+                  name="website"
+                  render={({ field }) => (
+                      <FormItem>
+                      <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                        Website
+                        {/* <span className='text-red-600'>*</span> */}
+                      </FormLabel>
+                      <FormControl>
+                          <Input placeholder="Your website url" {...field} />
+                      </FormControl>
+                      {/* <FormDescription>
+                          Your email address
+                      </FormDescription> */}
+                      <FormMessage />
+                      </FormItem>
+                  )}
+                  />
+
+              <Button type="submit" className="w-full bg-gradient-to-r to-orange-600 from-purple-600 hover:to-purple-600 hover:from-orange-600 text-white">
+                Join Program
+              </Button>
+            
+            </div>
+          </form>
+          </Form>
+          {/* <div className="relative hidden bg-muted md:block">
+            <img
+              src="/placeholder.svg"
+              alt="Image"
+              className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+            />
+          </div> */}
+        </CardContent>
+      </Card>
+      <div className="text-balance text-center text-xs text-muted-foreground [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-primary">
+        By joining the program, you agree to our <a href="https://docs.ajirapay.finance/legal" target='_blank'>Terms of Service</a>{" "}
+        and <a href="https://docs.ajirapay.finance/legal/terms-of-use" target='_blank'>Privacy Policy</a>.
+      </div>
+    </div>
+  )
+}
+
 
 function Ambassadors() {
   return (
@@ -145,9 +353,16 @@ function Ambassadors() {
         <Dot className="text-orange-400"></Dot>
         <Dot className="text-orange-400"></Dot>
     </div>
-    <section className='w-[90%] lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-28 sm:pt-10 2xl:pt-32 transition-all animate-in'>
-
+    <section className='flex min-h-svh flex-col items-center justify-center p-6 md:p-10 '>
+        <div className='w-full mx-auto sm:max-w-xl'>
+            <AmbasssadorRegistrationForm />
+        </div>
     </section>
+    <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+    </div>
     <Footer />
     </main>
     </>

@@ -120,3 +120,12 @@ export interface IMoralisMarketResponse{
     usd_price_7d_percent_change?: string;
     usd_price_30d_percent_change?: string;
 }
+
+export interface IAmbassador{
+    name: string;
+    email: string;
+    twitterId? :string;
+    telegramId?: string;
+    discordId?: string;
+    website?: string;
+}
