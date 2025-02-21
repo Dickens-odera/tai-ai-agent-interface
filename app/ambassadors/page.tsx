@@ -1,0 +1,130 @@
+import BgGradient from '@/components/common/bg-gradient'
+import { BackgroundAnimationV2 } from '@/components/home/backgrounds/background-animation'
+import Footer from '@/components/home/footer'
+import Header from '@/components/home/header'
+import { Button } from '@/components/ui/button'
+import { SignedIn, SignedOut } from '@clerk/nextjs'
+import { BrainIcon, ChartCandlestick, CheckIcon, Cog, Cuboid, Dot, PiggyBank, Rocket,Server,Speech   } from 'lucide-react'
+import Link from 'next/link'
+import React from 'react'
+
+function Ambassadors() {
+  return (
+    <>
+        <Header/>
+
+        <main className='mx-auto w-full inset-0 h-full
+    bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'>
+        <BgGradient />
+        <BackgroundAnimationV2 />
+        <section className="lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-2 sm:py-28 sm:pt-10 2xl:pt-32 transition-all animate-in">
+      <h1 className="py-6 text-center">
+        Join The TaiAi  {" "}
+        <span className="underline underline-offset-8 decoration-dashed decoration-purple-200">
+        Ambassador Program
+        </span>
+      </h1>
+      <p className=" text-center px-4 lg:px-0 lg:max-w-4xl">
+        We are seeking like-minded partners in our journey to shape the future of crypto intelligence with TaiAi. As an ambassador, you will bring onboard your expertise and serve in different capacities to help drive TaiAi forward and achieve the objectives and goals of TaiAi.
+      </p>
+      
+      <Button
+          variant={"link"}
+          className="mt-6 text-xl rounded-full px-12 py-8 lg:mt-20 bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white font-bold shadow-lg hover:no-underline"
+        >
+          <Link href="/waitlist" className="flex gap-2 items-center">
+            <span className="relative">Join Program</span>
+           
+          </Link>
+        </Button>
+    </section>
+    <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+    </div>
+    <section className="w-[90%] lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-28 sm:pt-10 2xl:pt-32 transition-all animate-in" id="how-it-works">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 transform-gpu overflow-hidden blur-3xl"
+      >
+        <div
+          className="relative left-[calc(50%+3rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-gradient-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"
+          style={{
+            clipPath:
+              "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
+          }}
+        />
+      </div>
+      <div className="flex items-center justify-center w-full pb-6">
+        <h2 className="font-bold text-xl  mb-0 text-orange-600">
+          Who are we looking for?
+        </h2>
+      </div>
+      <div className="justify-center items-center flex">
+        <p 
+            className="text-center px-4 lg:px-0 lg:max-w-4xl mb-24"
+            >
+           We are  looking for serious individuals or institutions alike who share in our beliefs and vision of democratizing access to crypto intelligence and ready to bring onboard their expertise, networks or finances aimed at making TaiAi a success.       
+        </p>
+      </div>
+
+      <div className="grid 2xl:grid-cols-2 sm:grid-cols-2 items-center justify-center gap-4 lg:gap-10 lg:max-w-4xl mx-auto">
+        <div className="flex flex-col gap-4 mb-4 sm:hover:mb-0 hover:mb-10 sm:mb-0 shadow-lg transition-transform hover:scale-105 relative h-full lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl">
+            <p className="flex items-center justify-center">
+            <Speech  size={80} strokeWidth={0.5} color="#f97316" />
+            </p>
+          <p 
+            className="text-center font-medium">
+                KOL(s) and Yappers
+          </p>
+          <p className="text-md text-start">You have a huge following on X, Farcaster or other crypto or AI native social platforms where you can use your expertise to help drive awareness about TaiAi and help us expand and grow our community.</p>
+
+        </div>
+       
+        <div className="flex flex-col gap-4 mb-4 sm:hover:mb-0 hover:mb-10 sm:mb-0 shadow-lg transition-transform hover:scale-105 relative h-full lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl">
+          <p className="flex items-center justify-center">
+          <PiggyBank  size={80} strokeWidth={0.5} color="#f97316" />
+          </p>
+          <p className="text-center font-medium">
+            Initial Investors
+          </p>
+          <p className="text-md text-start">You are willing to finance our initial activities either through deploying your initial capital or have connections and networks that you can bring onboard that can help us establish crucial strategic partnerships aimed at making TaiAi a success.</p>
+        
+        </div>
+    
+        <div className="flex flex-col gap-4 mb-4 sm:hover:mb-0 hover:mb-10 sm:mb-0 shadow-lg transition-transform hover:scale-105 relative h-full lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl">
+            <p className="flex items-center justify-center">
+            <Cuboid  size={80} strokeWidth={0.5} color="#f97316" />
+            </p>
+                
+          <p className="text-center font-medium">
+            Web3 Projects.
+          </p>
+          <p className="text-md text-start">You are an established Web3 and blockchain project willing to partner with our team for a mutual vision and help grow our ecosystems together.</p>
+        </div>
+       
+        <div className="flex flex-col gap-4 sm:hover:mb-0 hover:mb-10 shadow-lg transition-transform hover:scale-105 relative h-full lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl">
+            <p className="flex items-center justify-center">
+            <Server size={80} strokeWidth={0.5} color="#f97316"/>
+            </p>
+                
+          <p className="text-center font-medium">
+            Decentralized Compute Providers
+          </p>
+          <p className="text-md text-start">You are or run a decentralized compute our cloud platform where TaiAi team can benefit from your infrastructure to deploy our AI inference tools and services.</p>
+        </div>
+      </div>
+    </section>
+    <div className="flex items-center justify-center">
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+        <Dot className="text-orange-400"></Dot>
+    </div>
+    <Footer />
+    </main>
+    </>
+  )
+}
+
+export default Ambassadors
