@@ -98,6 +98,17 @@ model Vote {
   updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
   deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")
 }
+
+model Ambassador {
+  id                        String        @id @default(uuid())
+  name                      String    
+  email                     String
+  telegramId                String?
+  twitterId                 String?
+  discordId                 String?
+  website                   String? 
+}
+
 //Credits
 
 //Portfolio
