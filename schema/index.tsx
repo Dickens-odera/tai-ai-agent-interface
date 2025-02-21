@@ -12,16 +12,18 @@ export const AmbassadorFormSchema = z.object({
       message: "Email must be a valid email address."
   }),
   website: z.preprocess(
-    // Convert empty strings to undefined
     (val) => val === "" ? undefined : val,
-    // Then validate as URL if defined
-    z.string().url({
-      message: "Website must be a valid URL."
-    }).optional()
+    z.string().url({ message: "Website must be a valid URL." }).optional()
   ),
-  twitterId: z.string().optional(),
+  twitterId: z.preprocess(
+    (val) => val === "" ? undefined : val,
+    z.string().optional()
+  ),
   telegramId: z.string({
     required_error: "Please provide your telegram username."
   }),
-  discordId: z.string().optional()
+  discordId: z.preprocess(
+    (val) => val === "" ? undefined : val,
+    z.string().optional()
+  )
 })

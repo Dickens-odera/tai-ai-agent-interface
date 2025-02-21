@@ -106,7 +106,11 @@ model Ambassador {
   telegramId                String?       @unique
   twitterId                 String?       @unique
   discordId                 String?       @unique
-  website                   String?       
+  hasBeenContacted          Boolean       @default(false) @map(name:"has_been_contacted")  
+  website                   String?     
+  createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
+  updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
+  deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")  
 }
 
 //Credits

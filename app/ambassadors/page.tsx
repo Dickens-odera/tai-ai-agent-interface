@@ -72,20 +72,28 @@ function AmbasssadorRegistrationForm({
         createAmbassador(values)
         .then((data: any) =>{
           if(data?.data.error){
-            toast.error(data?.data.error)
+            toast.error(data?.data.error, {
+              className: "bg-red-500 text-white"
+            })
           }
 
           if(data?.data.success){
             form.reset()
-            toast.success(data?.data.success)
+            toast.success(data?.data.success, {
+              className: "bg-green-600 text-white"
+            })
           }
         }).catch((error: any) =>{
-          toast.error("Something went wrong, please try again")
+          toast.error("Something went wrong, please try again", {
+            className: "bg-red-500 text-white"
+          })
         })
       })
     }catch(error){
       console.log(error)
-      toast.error("Something went wrong, please try again")
+      toast.error("Something went wrong, please try again", {
+        className: "bg-red-500 text-white"
+      })
     }
   }
 

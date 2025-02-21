@@ -202,9 +202,13 @@ function PureMultimodalInput({
         };
       }
       const { error } = await response.json();
-      toast.error(error);
+      toast.error(error, {
+        className: "bg-red-500 text-white"
+      });
     } catch (error) {
-      toast.error('Failed to upload file, please try again!');
+      toast.error('Failed to upload file, please try again!', {
+        className: "bg-red-500 text-white"
+      });
     }
   };
 
@@ -282,7 +286,9 @@ function PureMultimodalInput({
     } else if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       if (isLoading) {
-        toast.error('Please wait for the model to finish its response!');
+        toast.error('Please wait for the model to finish its response!', {
+          className: "bg-red-500 text-white"
+        });
       } else {
         submitForm();
       }
