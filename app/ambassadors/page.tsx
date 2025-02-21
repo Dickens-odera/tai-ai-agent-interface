@@ -276,7 +276,7 @@ function Ambassadors() {
         </span>
       </h1>
       <p className=" text-center px-4 lg:px-0 lg:max-w-4xl">
-        We are seeking like-minded partners in our journey to shape the future of crypto intelligence with TaiAi. As an ambassador, you will bring onboard your expertise and serve in different capacities to help drive TaiAi forward and achieve the objectives and goals of TaiAi.
+        We are seeking like-minded partners in our journey of shaping the future of crypto intelligence with TaiAi. As an ambassador, you will bring onboard your expertise and serve in different capacities to help drive TaiAi forward and achieve the objectives and goals of TaiAi.
       </p>
       
       <Button
