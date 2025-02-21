@@ -4,9 +4,11 @@ import Footer from '@/components/home/footer'
 import Header from '@/components/home/header'
 import { Button } from '@/components/ui/button'
 import { SignedIn, SignedOut } from '@clerk/nextjs'
-import { BrainIcon, ChartCandlestick, CheckIcon, Cog, Cuboid, Dot, PiggyBank, Rocket,Server,Speech   } from 'lucide-react'
+import { BrainIcon, ChartCandlestick, CheckIcon, Cog, Cuboid, Dot, Network, PiggyBank, Rocket,Server,Speech   } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
+import images from "@/lib/shared/images"
+import Image from 'next/image'
 
 function Ambassadors() {
   return (
@@ -43,7 +45,7 @@ function Ambassadors() {
         <Dot className="text-orange-400"></Dot>
         <Dot className="text-orange-400"></Dot>
     </div>
-    <section className="w-[90%] lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-28 sm:pt-10 2xl:pt-32 transition-all animate-in" id="how-it-works">
+    <section className="w-[90%] lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-28 sm:pt-10 2xl:pt-32 transition-all animate-in">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 transform-gpu overflow-hidden blur-3xl"
@@ -92,7 +94,30 @@ function Ambassadors() {
           <p className="text-md text-start">You are willing to finance our initial activities either through deploying your initial capital or have connections and networks that you can bring onboard that can help us establish crucial strategic partnerships aimed at making TaiAi a success.</p>
         
         </div>
-    
+
+        <div className="flex flex-col gap-4 mb-4 sm:hover:mb-0 hover:mb-10 sm:mb-0 shadow-lg transition-transform hover:scale-105 relative h-full lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl">
+            <p className="flex items-center justify-center">
+            <Network  size={80} strokeWidth={0.5} color="#f97316" />
+            {/* <Image src={images.DecentralizedNetwork} className='text-orange-600' width={80} height={80} alt='dex' style={{color: "#f97316"}} /> */}
+            </p>
+          <p 
+            className="text-center font-medium">
+                Centralized Exchanges
+          </p>
+          <p className="text-md text-start">You are a top-tier Centralized Exchange willing to list our ecosystem token and bring it to the masses.</p>
+
+        </div>
+        <div className="flex flex-col gap-4 mb-4 sm:hover:mb-0 hover:mb-10 sm:mb-0 shadow-lg transition-transform hover:scale-105 relative h-full lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl">
+            <p className="flex items-center justify-center">
+            <Network  size={80} strokeWidth={0.5} color="#f97316" />
+            </p>
+          <p 
+            className="text-center font-medium">
+                Decentralized Exchanges
+          </p>
+          <p className="text-md text-start">You are a top-tier Dentralized Exchange willing to list our ecosystem token on your Dex and help bring it to the masses.</p>
+
+        </div>
         <div className="flex flex-col gap-4 mb-4 sm:hover:mb-0 hover:mb-10 sm:mb-0 shadow-lg transition-transform hover:scale-105 relative h-full lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl">
             <p className="flex items-center justify-center">
             <Cuboid  size={80} strokeWidth={0.5} color="#f97316" />
@@ -103,7 +128,6 @@ function Ambassadors() {
           </p>
           <p className="text-md text-start">You are an established Web3 and blockchain project willing to partner with our team for a mutual vision and help grow our ecosystems together.</p>
         </div>
-       
         <div className="flex flex-col gap-4 sm:hover:mb-0 hover:mb-10 shadow-lg transition-transform hover:scale-105 relative h-full lg:gap-8 z-10 p-8 rounded-box border-[1px] border-gray-500/20 rounded-2xl">
             <p className="flex items-center justify-center">
             <Server size={80} strokeWidth={0.5} color="#f97316"/>
@@ -121,6 +145,9 @@ function Ambassadors() {
         <Dot className="text-orange-400"></Dot>
         <Dot className="text-orange-400"></Dot>
     </div>
+    <section className='w-[90%] lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-28 sm:pt-10 2xl:pt-32 transition-all animate-in'>
+
+    </section>
     <Footer />
     </main>
     </>
