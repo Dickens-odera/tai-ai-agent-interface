@@ -58,7 +58,7 @@ function StakeComponent() {
                         <Card className="w-full">
                         <CardHeader>
                             <CardTitle>TaiAi Token Staking</CardTitle>
-                            <CardDescription>Stake your TaiAi tokens to earn rewards</CardDescription>
+                            <CardDescription>Stake your TaiAi tokens to earn rewards and unlock access to premium features.</CardDescription>
                         </CardHeader>
                        
                         <CardContent className="space-y-6">

@@ -143,6 +143,7 @@ export async function POST(req: Request) {
         Additionally, try to make the least number of API requests as possible, but make sure to get all the information needed to answer the query.
         Many of our tools let you pass in parameters that can help you get more aggregate data in a single request.`,
         experimental_activeTools: allTools,
+        maxSteps: 5,
         onChunk(event) {
           const isToolCall = event.chunk.type === 'tool-call';
           if (!receivedFirstChunk && !isToolCall) {
