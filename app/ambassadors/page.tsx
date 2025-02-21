@@ -62,12 +62,15 @@ function AmbasssadorRegistrationForm({
   const handleSubmit = async() =>{
 
   }
+
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
+    <div className={cn("flex flex-col gap-6", className)} {...props} id="ambassador-registration">
       <Card className="overflow-hidden">
         <CardHeader className='items-center justify-center mb-1'>
           <CardTitle className='text-2xl font-bold'>Become An Ambassador</CardTitle>
-          <CardDescription className='text-balance text-muted-foreground text-center justify-center'>Join our ambassador program or become a partner to help shape the future of crypto intelligence.</CardDescription>
+          <CardDescription className='text-balance text-muted-foreground text-center justify-center'>
+            Join our ambassador program or become a partner to help shape the future of crypto intelligence.
+          </CardDescription>
         </CardHeader>
         <CardContent className="grid p-0 md:grid-cols-1">
           <Form {...form}>
@@ -242,7 +245,7 @@ function Ambassadors() {
           variant={"link"}
           className="mt-6 text-xl rounded-full px-12 py-8 lg:mt-20 bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white font-bold shadow-lg hover:no-underline"
         >
-          <Link href="/waitlist" className="flex gap-2 items-center">
+          <Link href="/ambassadors#ambassador-registration" className="flex gap-2 items-center">
             <span className="relative">Join Program</span>
            
           </Link>
@@ -288,7 +291,9 @@ function Ambassadors() {
             className="text-center font-medium">
                 KOL(s) and Yappers
           </p>
-          <p className="text-md text-start">You have a huge following on X, Farcaster or other crypto or AI native social platforms where you can use your expertise to help drive awareness about TaiAi and help us expand and grow our community.</p>
+          <p className="text-md text-start">
+            You have a huge following on X, Farcaster, Youtube or other crypto or AI native social platforms where you can use your expertise to help drive awareness about TaiAi and help us expand and grow our community.
+          </p>
 
         </div>
        

@@ -102,11 +102,11 @@ model Vote {
 model Ambassador {
   id                        String        @id @default(uuid())
   name                      String    
-  email                     String
-  telegramId                String?
-  twitterId                 String?
-  discordId                 String?
-  website                   String? 
+  email                     String        @unique
+  telegramId                String?       @unique
+  twitterId                 String?       @unique
+  discordId                 String?       @unique
+  website                   String?       
 }
 
 //Credits
