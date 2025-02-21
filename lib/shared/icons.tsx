@@ -57,6 +57,7 @@ import {
     LayoutDashboard,
     InfoIcon,
     HandCoinsIcon,
+    Users2Icon,
   } from "lucide-react";
   
   export type Icon = LucideIcon;
@@ -113,6 +114,7 @@ import {
     settings2: Settings2,
     info:InfoIcon,
     stake: HandCoinsIcon,
+    ambassadors: Users2Icon,
     gitHub: ({ ...props }: LucideProps) => (
       <svg
         aria-hidden="true"

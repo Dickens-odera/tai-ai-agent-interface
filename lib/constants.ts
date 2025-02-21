@@ -142,6 +142,12 @@ export const homePageMobileNavItems: NavItem[] =[
     label: "Products"
   },
   {
+    title: "Ambassadors",
+    href: "/ambassadors",
+    icon: "ambassadors",
+    label: "Ambassadors"
+  },
+  {
     title: "How It Works",
     href: "/#how-it-works",
     icon: "info",

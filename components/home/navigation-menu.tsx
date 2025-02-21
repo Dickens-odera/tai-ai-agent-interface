@@ -16,13 +16,13 @@ import {
 import { SignedIn } from "@clerk/nextjs"
 
 const components: { title: string; href: string; description: string, externalTarget: boolean }[] = [
-  // {
-  //   title: "About",
-  //   externalTarget: false,
-  //   href: "/#",
-  //   description:
-  //     "Learn More",
-  // },
+  {
+    title: "Ambassadors",
+    externalTarget: false,
+    href: "/ambassadors",
+    description:
+      "Join our Ambassador Program",
+  },
   {
     title: "Legal",
     externalTarget: true,
