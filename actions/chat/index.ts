@@ -7,6 +7,7 @@ import { Chat, Message } from "@prisma/client";
 import { CoreUserMessage, generateText, LanguageModel} from "ai";
 
 interface IChatProps{
+    id?: string;
     title: string;
     userId: string;
 }
@@ -19,9 +20,10 @@ export type MessageProps = {
     createdAt: Date;
   };
 
-export const createChat = async({ title, userId }: IChatProps) =>{
+export const createChat = async({ id, title, userId }: IChatProps) =>{
     await prisma.chat.create({
         data:{
+            id: id,
             title :title,
             userId: userId
         }
@@ -43,7 +45,7 @@ export const getChatById = async({ id }: { id: string }): Promise<Chat | null> =
     }
 }
 
-export const getUserChatHistory = async(userId: string): Promise<Chat[] | null> =>{
+export const getUserChatHistory = async(userId: string): Promise<Chat[] | []> =>{
     return await prisma.chat.findMany({
         where:{
             userId: userId

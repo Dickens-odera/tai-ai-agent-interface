@@ -127,7 +127,7 @@ function StakeComponent() {
                             <BarChart className="h-4 w-4 text-muted-foreground" />
                           </CardHeader>
                           <CardContent>
-                            <div className="text-2xl font-bold">$302,392.89</div>
+                            <div className="text-2xl font-bold">$0</div>
                             <p className="text-xs text-muted-foreground">Valuation of TaiAi staked</p>
                           </CardContent>
                         </Card>
@@ -137,7 +137,7 @@ function StakeComponent() {
                             <Users className="h-4 w-4 text-muted-foreground" />
                           </CardHeader>
                           <CardContent>
-                            <div className="text-2xl font-bold">2350</div>
+                            <div className="text-2xl font-bold">0</div>
                             <p className="text-xs text-muted-foreground">Total number of stakers</p>
                           </CardContent>
                         </Card>

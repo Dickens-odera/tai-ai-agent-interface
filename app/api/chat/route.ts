@@ -45,7 +45,7 @@ export async function POST(req: Request) {
 
   if (!chat) {
     const title = await generateTitleFromUserMessage({ message: userMessage });
-    await createChat({ title: title, userId: userId });
+    await createChat({ id: id, title: title, userId: userId });
   }
 
   const userMessageId = generateUUID();
