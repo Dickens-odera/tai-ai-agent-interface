@@ -31,7 +31,7 @@ export const voteMessage = async({ chatId, messageId, type}: VoteProps) =>{
     await prisma.vote.create({
         data:{
             chatId: chatId,
-            isUpvoted: true,
+            isUpvoted: type === "up",
             messageId: messageId
         }
     })
