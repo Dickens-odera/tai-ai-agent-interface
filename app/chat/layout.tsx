@@ -46,7 +46,7 @@ export default async function RootLayout({
                     >
                       <AppSidebar/>
                       <SidebarInset className='flex-1 overflow-hidden flex flex-col mt-4 '>
-                      <Toaster position="top-center" />
+                      {/* <Toaster position="top-center" /> */}
                         {children}
                       </SidebarInset>
                   </SidebarProvider>

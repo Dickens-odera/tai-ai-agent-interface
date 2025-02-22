@@ -69,7 +69,7 @@ export default function RootLayout({
                
 
                 {/* <SmoothScrollWrapper> */}
-                <Toaster position="top-right" />
+                <Toaster position="top-center" />
                     {children}
                   {/* </SmoothScrollWrapper> */}
                 
