@@ -60,6 +60,21 @@ export const createAmbassador = async(
             return  { data: dataInfo}
         }
 
+        if(validatedFields.data.twitterId != null){
+            const existingAmbassadorByTwitterId = await getAmbassadorByTwitterId(
+                { twitterId: validatedFields.data.twitterId as string }
+            );
+
+            if(existingAmbassadorByTwitterId){
+                dataInfo = {
+                    error: 'An ambassador with this twitter ID exists.',
+                    success: '',
+                    data: ''
+                }
+                return  { data: dataInfo}
+            }
+        }
+
         await prisma.ambassador.create({
             data: values
         });
