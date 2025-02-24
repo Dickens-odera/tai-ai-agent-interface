@@ -113,6 +113,171 @@ model Ambassador {
   deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")  
 }
 
+model ApiKey {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  name      String?
+  userId    String
+  //user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  expiresAt DateTime?
+  isActive  Boolean  @default(true)
+}
+
+model Bot {
+  id          String       @id @default(uuid())
+  name        String
+  description String?
+  userId      String
+  //user        User         @relation(fields: [userId], references: [id])
+  strategyId  String
+  strategy    Strategy     @relation(fields: [strategyId], references: [id])
+  status      BotStatus    @default(INACTIVE)
+  trades      Trade[]
+  metrics     BotMetrics[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  exchange    Exchange     @relation(fields: [exchangeId], references: [id])
+  exchangeId  String
+}
+
+enum BotStatus {
+  ACTIVE
+  INACTIVE
+  ERROR
+  MAINTENANCE
+}
+
+// Trading Strategies
+model Strategy {
+  id           String         @id @default(uuid())
+  name         String
+  description  String?
+  userId       String
+  code         String        
+  type         StrategyType
+  parameters   Json?          // Flexible strategy parameters
+  indicators   Json?          // Technical indicators configuration
+  timeframe    TimeFrame     // Trading timeframe
+  bots         Bot[]
+  backtests    Backtest[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  riskSettings RiskSettings[]
+  performance  StrategyPerformance[]
+}
+
+enum StrategyType {
+ GRID
+  DCA
+  MOMENTUM
+  CUSTOM
+  MEAN_REVERSION
+  TREND_FOLLOWING
+  STATISTICAL_ARBITRAGE
+  MARKET_MAKING
+}
+
+enum TimeFrame {
+  M1    // 1 minute
+  M5    // 5 minutes
+  M15   // 15 minutes
+  M30   // 30 minutes
+  H1    // 1 hour
+  H4    // 4 hours
+  D1    // 1 day
+}
+
+model StrategyPerformance {
+  id              String   @id @default(uuid())
+  strategyId      String
+  strategy        Strategy @relation(fields: [strategyId], references: [id])
+  winRate         Float
+  profitFactor    Float
+  sharpeRatio     Float
+  sortingRatio    Float
+  maxDrawdown     Float
+  totalTrades     Int
+  period          String   // Daily, Weekly, Monthly, etc.
+  createdAt       DateTime @default(now())
+}
+
+// Risk Management
+model RiskSettings {
+  id              String   @id @default(uuid())
+  strategyId      String
+  strategy        Strategy @relation(fields: [strategyId], references: [id])
+  maxLoss         Float
+  stopLoss        Float?
+  takeProfit      Float?
+  maxExposure     Float
+  maxDrawdown     Float?   // Maximum allowed drawdown
+  positionSize    Float?   // Position size as percentage of portfolio
+  leverageLimit   Float?   // Maximum allowed leverage
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Exchange Integration
+model Exchange {
+  id        String   @id @default(uuid())
+  name      String
+  type      String   // e.g., "spot", "futures"
+  bots      Bot[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Trading Metrics
+model Trade {
+  id        String   @id @default(uuid())
+  botId     String
+  bot       Bot      @relation(fields: [botId], references: [id])
+  pair      String  
+  side      Side
+  amount    Float
+  price     Float
+  status    TradeStatus
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Side {
+  BUY
+  SELL
+}
+
+enum TradeStatus {
+  PENDING
+  EXECUTED
+  CANCELLED
+  FAILED
+}
+
+// Performance Metrics
+model BotMetrics {
+  id            String   @id @default(uuid())
+  botId         String
+  bot           Bot      @relation(fields: [botId], references: [id])
+  profit        Float
+  trades        Int
+  winRate       Float
+  sharpeRatio   Float?
+  drawdown      Float
+  timestamp     DateTime @default(now())
+}
+
+// Backtesting
+model Backtest {
+  id         String   @id @default(uuid())
+  strategyId String
+  strategy   Strategy @relation(fields: [strategyId], references: [id])
+  startDate  DateTime
+  endDate    DateTime
+  results    Json    
+  metrics    Json  
+  createdAt  DateTime @default(now())
+}
 //Credits
 
 //Portfolio
