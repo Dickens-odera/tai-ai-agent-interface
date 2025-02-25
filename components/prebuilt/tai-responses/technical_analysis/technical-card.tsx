@@ -69,7 +69,7 @@ export default function TechnicalAnalysisCard({
       }
       
       const formatMacd = (macd: number) => {
-        return macd.toFixed(3)
+        return macd?.toFixed(3)
       }
 
   return (

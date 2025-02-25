@@ -129,30 +129,30 @@ const PurePreviewMessage = ({
                         {
                          toolName === "technicalAnaLyzer" ? (
                           <TechnicalAnalysisCard 
-                            cci={result.cci}
-                            obv={result.obv}
-                            atr={result.atr}
-                            ichimokuA={result.ichimokuA}
-                            ichimokuB={result.ichimokuB}
-                            macdDiff={result.macdDiff}
-                            stochD={result.stochD}
-                            stochK={result.stochK}
-                            timestamp={result.timestamp}
-                            trend={result.trend}
-                            bbLower={result.bbLower} 
-                            bbUpper={result.bbUpper} 
-                            bbMiddle={result.bbMiddle} 
-                            symbol={result.symbol}
-                            close={result.close}
-                            ema20={result.ema20}
-                            high={result.high}
-                            low={result.low}
-                            macd={result.macd}
-                            macdSignal={result.macdSignal}
-                            open={result.open}
-                            rsi={result.rsi}
-                            sma20={result.sma20}
-                            ticker={result.ticker}
+                            cci={result?.cci}
+                            obv={result?.obv}
+                            atr={result?.atr}
+                            ichimokuA={result?.ichimokuA}
+                            ichimokuB={result?.ichimokuB}
+                            macdDiff={result?.macdDiff}
+                            stochD={result?.stochD}
+                            stochK={result?.stochK}
+                            timestamp={result?.timestamp}
+                            trend={result?.trend}
+                            bbLower={result?.bbLower} 
+                            bbUpper={result?.bbUpper} 
+                            bbMiddle={result?.bbMiddle} 
+                            symbol={result?.symbol}
+                            close={result?.close}
+                            ema20={result?.ema20}
+                            high={result?.high}
+                            low={result?.low}
+                            macd={result?.macd}
+                            macdSignal={result?.macdSignal}
+                            open={result?.open}
+                            rsi={result?.rsi}
+                            sma20={result?.sma20}
+                            ticker={result?.ticker}
                           />
                         )
                         :

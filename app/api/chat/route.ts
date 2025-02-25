@@ -150,7 +150,8 @@ export async function POST(req: Request) {
         3. Potential price movement implications based on the analysis (e.g., likely to rise, fall, or consolidate).
         4. Caveats or considerations (e.g., market volatility, data recency, external factors like news).
         - Use a conversational tone suitable for both novice and experienced traders, explaining technical terms simply when needed. 
-        - Minimize API calls by relying on the most relevant tool for the query.`,
+        - Minimize API calls by relying on the most relevant tool for the query.
+        - If a ticker is unsupported, respond with an error message and suggest alternatives (e.g., BTC, ETH)`,
         experimental_activeTools: allTools,
         maxSteps: 5,
         onChunk(event) {
@@ -278,6 +279,7 @@ export async function POST(req: Request) {
                   
                   if(data['success'] == true){
 
+                    
                     const analysisData = {
                       ticker: ticker,
                       symbol: symbol,
@@ -308,10 +310,10 @@ export async function POST(req: Request) {
                     return analysisData
                   }
 
-                  return null
+                  return `Error: No technical analysis data available for "${ticker}". Please Try any other asset like BTC, ETH, or SOL instead.`;
                 }catch(error){
                   console.log(error)
-                  return null;
+                  return `Error: Failed to retrieve technical analysis for "${ticker}". Please ensure the ticker is correct (e.g., BTC, ETH, SOL).`;
                 }
               }
           }),
@@ -368,7 +370,9 @@ export async function POST(req: Request) {
                 })
     
                 if(!response.ok){
-                  throw new Error(`Failed to fetch ${ticker} price`)
+                  return `Error: Failed to retrieve the price for "${ticker}". Please ensure the ticker is correct (e.g., BTC, ETH, SOL).`;
+
+                  //throw new Error(`Failed to fetch ${ticker} price`)
                 }
     
                 const data = await response.json()
@@ -381,7 +385,8 @@ export async function POST(req: Request) {
                 }
               }catch(error:any){
                 console.error(error.message);
-                throw new Error(`Something went wrong getting ${ticker} price`)
+                return `Error: Failed to retrieve the price for "${ticker}". Please ensure the ticker is correct (e.g., BTC, ETH, SOL).`;
+                //throw new Error(`Something went wrong getting ${ticker} price`)
               }
             }
           })
