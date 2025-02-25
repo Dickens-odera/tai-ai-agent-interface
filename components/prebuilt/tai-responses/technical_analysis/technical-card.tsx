@@ -17,6 +17,15 @@ interface TechnicalDataProps{
     bbUpper: number;
     bbLower: number;
     bbMiddle: number;
+    timestamp?: string;
+    obv: number;
+    cci: number;
+    ichimokuA?:number;
+    ichimokuB?:number;
+    stochK?:number;
+    stochD?:number;
+    atr?:number;
+    macdDiff?:number;
 }
 
 interface TechnialData{
@@ -41,17 +50,17 @@ export default function TechnicalAnalysisCard({ trend, ticker, symbol, open, clo
     <>
         <Card className="w-full max-w-sm bg-gradient-to-br from-purple-700 to-orange-500 text-white shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-2xl font-bold">{symbol}</CardTitle>
+                <CardTitle className="text-2xl font-bold">{ticker}</CardTitle>
                 {/* <Bitcoin className="h-6 w-6 text-yellow-300" /> */}
             </CardHeader>
             <CardContent>
                 <div className="text-3xl font-bold">{formatPrice(close)}</div>
                 <p className="text-xs text-gray-200">
-                {ticker} •
+                {symbol} •
                 <span className={macd >= 0 ? "text-green-300" : "text-red-300"}>
                     {" "}
                     {macd >= 0 ? "+" : ""}
-                    {formatMacd(macd)}%
+                    MACD: {formatMacd(macd)}%
                 </span>
                 </p>
             </CardContent>

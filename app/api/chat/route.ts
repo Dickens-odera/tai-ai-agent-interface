@@ -143,7 +143,9 @@ export async function POST(req: Request) {
         system: `You are Tai, a helpful crypto assistant designed and devepoled by Ajira Pay Finance. 
         The current date is ${new Date().toLocaleDateString()}. 
         Additionally, try to make the least number of API requests as possible, but make sure to get all the information needed to answer the query.
-        Many of our tools let you pass in parameters that can help you get more aggregate data in a single request.`,
+        Many of our tools let you pass in parameters that can help you get more aggregate data in a single request.
+        In your response, ensure to be as much detailed as possible and offer clarity on the results.
+        For example, on the technical indicators, please ensure that you explain in detail what each technical indicator values represent and what the value means.`,
         experimental_activeTools: allTools,
         maxSteps: 5,
         onChunk(event) {
@@ -279,14 +281,23 @@ export async function POST(req: Request) {
                       close: data['data']['close'],
                       high: data['data']['high'],
                       low: data['data']['low'],
-                      sma20: data['data']['sma_20'],
-                      ema20: data['data']['ema_20'],
-                      rsi: data['data']['rsi'],
-                      macd: data['data']['macd'],
-                      macdSignal: data['data']['macd_signal'],
-                      bbUpper: data['data']['bb_upper'],
-                      bbLower: data['data']['bb_lower'],
-                      bbMiddle: data['data']['bb_middle'],
+                      sma20: data['data']['SMA_20'],
+                      ema20: data['data']['EMA_20'],
+                      rsi: data['data']['RSI'],
+                      macd: data['data']['MACD'],
+                      macdSignal: data['data']['MACD_SIGNAL'],
+                      macdDiff: data['data']['MACD_DIFF'],
+                      bbUpper: data['data']['BB_UPPER'],
+                      bbLower: data['data']['BB_LOWER'],
+                      bbMiddle: data['data']['BB_MIDDLE'],
+                      atr: data['data']['ATR'],
+                      ichimokuA: data['data']['ICHIMOKU_A'],
+                      ichimokuB: data['data']['ICHIMOKU_B'],
+                      stochK: data['data']['STOCH_K'],
+                      stochD: data['data']['STOCH_D'],
+                      cci: data['data']['CCI'],
+                      obv: data['data']['OBV'],
+                      timestamp: data['data']['timestamp']
                     }
 
                     return analysisData
