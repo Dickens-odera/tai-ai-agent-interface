@@ -129,6 +129,15 @@ const PurePreviewMessage = ({
                         {
                          toolName === "technicalAnaLyzer" ? (
                           <TechnicalAnalysisCard 
+                            cci={result.cci}
+                            obv={result.obv}
+                            atr={result.atr}
+                            ichimokuA={result.ichimokuA}
+                            ichimokuB={result.ichimokuB}
+                            macdDiff={result.macdDiff}
+                            stochD={result.stochD}
+                            stochK={result.stochK}
+                            timestamp={result.timestamp}
                             trend={result.trend}
                             bbLower={result.bbLower} 
                             bbUpper={result.bbUpper} 

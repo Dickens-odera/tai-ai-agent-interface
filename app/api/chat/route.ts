@@ -24,6 +24,8 @@ const taiAiTools: AllowedTools[] =[
 
 const allTools: AllowedTools[] = [...taiAiTools];
 
+const pendingToolExecutions: Map<string, { toolName: string; params: any; resolve: (value: any) => void }> = new Map();
+
 export async function POST(req: Request) {
   const { id, messages } : {
     id: string,
