@@ -32,7 +32,33 @@ interface TechnialData{
     data: TechnicalDataProps
 }
 
-export default function TechnicalAnalysisCard({ trend, ticker, symbol, open, close, high, low, sma20, ema20, rsi, macd, macdSignal, bbUpper, bbLower, bbMiddle }: TechnicalDataProps) {
+export default function TechnicalAnalysisCard({ 
+    trend,
+     ticker, 
+     symbol, 
+     open, 
+     close, 
+     high, 
+     low, 
+     sma20, 
+     ema20, 
+     rsi, 
+     macd, 
+     macdSignal, 
+     bbUpper, 
+     bbLower, 
+     bbMiddle,
+     cci,
+     obv,
+     atr,
+     ichimokuA,
+     ichimokuB,
+     macdDiff,
+     stochD,
+     stochK,
+     timestamp 
+    }: TechnicalDataProps
+) {
     const formatPrice = (price: number) => {
         return new Intl.NumberFormat("en-US", {
           style: "currency",
