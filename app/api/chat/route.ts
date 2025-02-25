@@ -138,7 +138,7 @@ export async function POST(req: Request) {
       }
 
       const result = streamText({
-        model: openai('gpt-4o-mini') as LanguageModel,
+        model: openai('gpt-4o-mini') as LanguageModel, //gpt-4o-mini, o3-mini
         messages: coreMessagesWithTaskNames,//convertToCoreMessages(messages),
         system: `You are Tai, a helpful crypto assistant developed by Ajira Pay Finance. 
         The current date is ${new Date().toLocaleDateString()}. 
