@@ -20,6 +20,7 @@ import { TemperatureConversionCard } from './ui/dashboard/ui/tools/TemperatureCo
 import { IVote } from '@/lib/shared/interfaces';
 import { Avatar } from './common/message';
 import { ThreeDots } from 'react-loader-spinner';
+import TechnicalAnalysisCard from './prebuilt/tai-responses/technical_analysis/technical-card';
 
 const PurePreviewMessage = ({
   chatId,
@@ -125,7 +126,28 @@ const PurePreviewMessage = ({
                     const { result } = toolInvocation;
                     return (
                       <div key={toolCallId}>
-                        {toolName === 'tokenPriceTool' ? (
+                        {
+                         toolName === "technicalAnaLyzer" ? (
+                          <TechnicalAnalysisCard 
+                            trend={result.trend}
+                            bbLower={result.bbLower} 
+                            bbUpper={result.bbUpper} 
+                            bbMiddle={result.bbMiddle} 
+                            symbol={result.symbol}
+                            close={result.close}
+                            ema20={result.ema20}
+                            high={result.high}
+                            low={result.low}
+                            macd={result.macd}
+                            macdSignal={result.macdSignal}
+                            open={result.open}
+                            rsi={result.rsi}
+                            sma20={result.sma20}
+                            ticker={result.ticker}
+                          />
+                        )
+                        :
+                        toolName === 'tokenPriceTool' ? (
                           <CryptoCard 
                                 change24h={result.change24h} 
                                 price={result.price} 
@@ -143,7 +165,8 @@ const PurePreviewMessage = ({
                                 celsius={result.celsius}
                             />
                         ) 
-                        : 
+                        
+                        :
                         (
                           <pre>{JSON.stringify("Data fetched", null, 2)}</pre>
                         )}

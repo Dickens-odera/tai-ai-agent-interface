@@ -13,11 +13,13 @@ type AllowedTools =
 | 'tokenPriceTool'
 | 'weatherTool'
 | 'convertFahrenheitToCelsius'
+| 'technicalAnaLyzer'
 
 const taiAiTools: AllowedTools[] =[
   'tokenPriceTool',
   'weatherTool',
-  'convertFahrenheitToCelsius'
+  'convertFahrenheitToCelsius',
+  'technicalAnaLyzer'
 ]
 
 const allTools: AllowedTools[] = [...taiAiTools];
@@ -225,6 +227,77 @@ export async function POST(req: Request) {
                 celsius,
               };
             },
+          }),
+          technicalAnaLyzer: tool({
+              description: "Performs technical analysis on the given ticker.",
+              parameters: z.object({
+                ticker: z.string().describe("The asset symbol on which the technical analysis should be performed.")
+              }),
+              execute: async({ ticker }: { ticker : string}) =>{
+                if(!shouldExecuteToolCall("technicalAnaLyzer", { ticker })){
+                  return null;
+                }
+
+                ticker = ticker.toUpperCase()
+                const symbol = `${ticker}-USD`
+
+                const endpoint = `https://tai-backend-v1.ajirapay.finance/api/v1/${symbol}/analysis`
+                //get the historical price of the asset
+                //calculate the technical analysis parameters
+                //pass this result to an LLM
+                //return result to the user
+                //recommendation from AI - Buy|Sell|Hold
+                //RSI
+                //MACD
+                //MA_50
+                //MA_200
+
+                try{
+                  const headers = {
+                    "Access-Control-Allow-Origin": "*",
+                    "Accept": "application/json",
+                    "Content-Type": "application/json"
+                  }
+      
+                  const response = await fetch(endpoint,{
+                    headers: headers
+                  })
+      
+                  if(!response.ok){
+                    throw new Error(`Failed to fetch ${ticker} technical analysis data`)
+                  }
+      
+                  const data = await response.json()
+                  
+                  if(data['success'] == true){
+
+                    const analysisData = {
+                      ticker: ticker,
+                      symbol: symbol,
+                      trend: data['trend'],
+                      open: data['data']['open'],
+                      close: data['data']['close'],
+                      high: data['data']['high'],
+                      low: data['data']['low'],
+                      sma20: data['data']['sma_20'],
+                      ema20: data['data']['ema_20'],
+                      rsi: data['data']['rsi'],
+                      macd: data['data']['macd'],
+                      macdSignal: data['data']['macd_signal'],
+                      bbUpper: data['data']['bb_upper'],
+                      bbLower: data['data']['bb_lower'],
+                      bbMiddle: data['data']['bb_middle'],
+                    }
+
+                    return analysisData
+                  }
+
+                  return null
+                }catch(error){
+                  console.log(error)
+                  return null;
+                }
+              }
           }),
           tokenPriceTool: tool({
             description: "Fetches the real-time price of an asset",
