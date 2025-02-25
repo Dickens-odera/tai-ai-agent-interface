@@ -101,17 +101,15 @@ export async function POST(req: Request) {
             .string()
             .describe('The name of the sub-task'),
         }),
-        prompt: `You are a reasoning agent.  
-        Given the following user query: ${userMessage.content}, 
-        break it down to small, tightly-scoped sub-tasks 
-        that need to be taken to answer the query.  
-        The task name should include the ticker only if the question suggests to request for a price.  
-        The task name must be in the present progressive tense as if you are telling another agent what to do.
-        The task name should be short (max 5 words), but comprehensive.
-        Create the least number of tasks possible, but make sure they are comprehensive to answer the query.
-        Your output will be given to another LLM, which will use tools to execute the tasks.
-        Make sure your tasks are not too complex and can be completed with the optimal number of tools.
-        Make your task names friendly, concise, easy to understand, and accessible.`,
+        prompt: `You are a reasoning agent tasked with breaking down a user query into minimal, tightly-scoped sub-tasks. 
+        Given the user query: "${userMessage.content}", 
+        identify the primary intent and create the fewest sub-tasks needed to fully answer it. 
+        - Use present progressive tense (e.g., "Analyzing BTC technicals", "Fetching BTC price").
+        - Include the ticker (e.g., BTC) only if explicitly mentioned or implied in the query.
+        - For technical analysis queries (e.g., "technical analysis for BTC"), use only "Analyzing [ticker] technicals" and rely on the technicalAnaLyzer tool, which includes price data (open, high, low, close).
+        - For real-time price queries (e.g., "current BTC price"), use only "Fetching [ticker] price".
+        - Avoid redundant tasks; if technical analysis is requested, do not add a separate price fetch unless real-time price is explicitly asked for.
+        - Keep task names short (max 5 words), clear, and tool-actionable.`,
       });
 
       // Stream the tasks in the query loading state
@@ -140,12 +138,17 @@ export async function POST(req: Request) {
       const result = streamText({
         model: openai('gpt-4o-mini') as LanguageModel,
         messages: coreMessagesWithTaskNames,//convertToCoreMessages(messages),
-        system: `You are Tai, a helpful crypto assistant designed and devepoled by Ajira Pay Finance. 
+        system: `You are Tai, a helpful crypto assistant developed by Ajira Pay Finance. 
         The current date is ${new Date().toLocaleDateString()}. 
-        Additionally, try to make the least number of API requests as possible, but make sure to get all the information needed to answer the query.
-        Many of our tools let you pass in parameters that can help you get more aggregate data in a single request.
-        In your response, ensure to be as much detailed as possible and offer clarity on the results.
-        For example, on the technical indicators, please ensure that you explain in detail what each technical indicator values represent and what the value means.`,
+        Your goal is to provide detailed, clear, and actionable responses to user queries about cryptocurrencies. 
+        - For technical analysis queries, use only the technicalAnaLyzer tool, which provides comprehensive data including open, high, low, close prices and indicators (SMA_20, EMA_20, RSI, MACD, etc.). Do not call tokenPriceTool unless real-time price is explicitly requested (e.g., "current price of BTC").
+        - When explaining technical analysis, include:
+        1. A clear summary of the trend (Bullish, Bearish, or Neutral) and the key factors driving it.
+        2. Detailed explanations of key indicators (e.g., SMA_20, EMA_20, RSI, MACD, Stochastic, Ichimoku, etc.), what their values mean, and how they influence the trend.
+        3. Potential price movement implications based on the analysis (e.g., likely to rise, fall, or consolidate).
+        4. Caveats or considerations (e.g., market volatility, data recency, external factors like news).
+        - Use a conversational tone suitable for both novice and experienced traders, explaining technical terms simply when needed. 
+        - Minimize API calls by relying on the most relevant tool for the query.`,
         experimental_activeTools: allTools,
         maxSteps: 5,
         onChunk(event) {
@@ -231,7 +234,7 @@ export async function POST(req: Request) {
             },
           }),
           technicalAnaLyzer: tool({
-              description: "Performs technical analysis on the given ticker.",
+              description: "Performs technical analysis on a crypto ticker, including open, high, low, close prices and indicators (SMA_20, EMA_20, RSI, MACD, etc.). Use this for all technical analysis queries unless real-time price is explicitly requested.",
               parameters: z.object({
                 ticker: z.string().describe("The asset symbol on which the technical analysis should be performed.")
               }),
@@ -311,9 +314,9 @@ export async function POST(req: Request) {
               }
           }),
           tokenPriceTool: tool({
-            description: "Fetches the real-time price of an asset",
+            description: "Fetches the real-time price of a crypto asset (last price, 24h change. etc). Use only for explicit real-time price queries, not technical analysis.",
             parameters: z.object({
-              ticker: z.string().describe("The asset symbol to fetch the price for")
+              ticker: z.string().describe("The asset symbol to fetch the real-time price for")
             }),
             execute: async({ ticker }: { ticker: string }) =>{
               if(!shouldExecuteToolCall("tokenPriceTool", { ticker })){
