@@ -68,8 +68,8 @@ export default function TechnicalAnalysisCard({
         }).format(price)
       }
       
-      const formatMacd = (macd: number) => {
-        return macd?.toFixed(3)
+      const formatMacd = (macd: number | undefined| null) => {
+        return macd != undefined || macd != null ? macd?.toFixed(3) : 0
       }
 
   return (
