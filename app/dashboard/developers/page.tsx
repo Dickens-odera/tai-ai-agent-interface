@@ -34,16 +34,18 @@ import {
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
-import { DeveloperProjectSchema } from "@/schema"
+import { ApiKeyFormSchema, DeveloperProjectSchema } from "@/schema"
 import { createProject } from "@/actions/projects"
 import { toast } from 'sonner'
 import { useGlobalContext } from "@/hooks/useGlobalContext"
 import CardSkeletonShimmer from "@/components/ui/dashboard/CardSkeletonShimmer"
+import { createApiKey } from "@/actions/apiKeys"
 
 function Developers() {      
   const [selectedTab, setSelectedTab] = useState("projects")
   const [isPending, startTransition] = useTransition()
   const [open, setOpen] = useState<boolean>(false);
+  const [openKeyModal, setOpenKeyModal] = useState<boolean>(false);
 
   const {isDataLoaded, totalProjects, fetchProjects } = useGlobalContext();
 
@@ -54,6 +56,16 @@ function Developers() {
        description: ""
       }
   })
+
+  const keyForm = useForm<z.infer<typeof ApiKeyFormSchema>>({
+    resolver: zodResolver(ApiKeyFormSchema),
+    defaultValues: {
+     name: "",
+     description: "",
+     environment: "prod",
+     project_id: ""
+    }
+})
 
   const handleSubmit = async(
     values: z.infer<typeof DeveloperProjectSchema>
@@ -77,6 +89,43 @@ function Developers() {
             await fetchProjects();
 
             setOpen(false);
+          }
+        }).catch((error: any) =>{
+          toast.error("Something went wrong, please try again", {
+            className: "bg-red-500 text-white"
+          })
+        })
+      })
+    }catch(error){
+      console.log(error)
+      toast.error("Something went wrong, please try again", {
+        className: "bg-red-500 text-white"
+      })
+    }
+  }
+
+  const handleKeySubmission = async(
+    values: z.infer<typeof ApiKeyFormSchema>
+  ) =>{
+    try{
+      startTransition(async() =>{
+        createApiKey(values)
+        .then(async(data: any) =>{
+          if(data?.data.error){
+            toast.error(data?.data.error, {
+              className: "bg-red-500 text-white"
+            })
+          }
+
+          if(data?.data.success){
+            keyForm.reset()
+            toast.success(data?.data.success, {
+              className: "bg-green-600 text-white"
+            })
+
+            //await fetchProjects();
+
+            setOpenKeyModal(false);
           }
         }).catch((error: any) =>{
           toast.error("Something went wrong, please try again", {
@@ -264,9 +313,119 @@ function Developers() {
                 <div className="mt-6 space-y-4 ">
                 <div className="flex flex-row items-center justify-between">
                     <h3 className="text-lg font-medium">API Keys</h3>
-                    <Button className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600">
-                      Generate New Key
-                    </Button>
+                    <Dialog open={openKeyModal} onOpenChange={setOpenKeyModal}>
+                          <DialogTrigger asChild>
+                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Create New Project</Button>
+                          </DialogTrigger>
+                          <DialogContent 
+                            className="sm:max-w-[425px]"
+                            onInteractOutside={(e) => e.preventDefault()}
+                            >
+                            <DialogHeader className="items-start justify-start content-start">
+                              <DialogTitle>Generate New Key</DialogTitle>
+                              <DialogDescription className="items-start justify-start">
+                                Create a new API Key to interact with TaiAI SDKs and API
+                              </DialogDescription>
+                            </DialogHeader>
+                            <Form {...keyForm}>
+                                <form className="" onSubmit={keyForm.handleSubmit(handleKeySubmission)}>
+                                    <div className="grid gap-4 py-4">
+                                      <div className="grid grid-cols-1 items-start justify-start gap-4">
+                                       <FormField
+                                          control={keyForm.control}
+                                          name="name"
+                                          render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                    Name
+                                                    <span className='text-red-600'>*</span>
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="Enter key name" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                            )}
+                                      />
+
+                                        <FormField
+                                          control={keyForm.control}
+                                          name="project_id"
+                                          render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                    Project 
+                                                    <span className='text-red-600'>*</span>
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="Select Project" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                            )}
+                                      />
+
+                                      <FormField
+                                          control={keyForm.control}
+                                          name="environment"
+                                          render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                    Environment 
+                                                    <span className='text-red-600'>*</span>
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="Select Key environment" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                            )}
+                                      />
+
+                                        <FormField
+                                          control={keyForm.control}
+                                          name="description"
+                                          render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                    Description
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="Enter key description" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                            )}
+                                      />
+                                      </div>
+                                     
+                                      <div className="flex flex-row gap-2 justify-between items-center">
+                                        <div></div>
+                                        <div className="flex flex-row items-center justify-between gap-2">
+                                          <DialogClose asChild>
+                                            <Button 
+                                              type="button"
+                                              variant="secondary" 
+                                              className="rounded-md"
+                                              disabled={isPending}
+                                              >
+                                                Exit
+                                            </Button>
+                                          </DialogClose>
+                                          <Button 
+                                            type="submit"
+                                            disabled={isPending} 
+                                            className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
+                                          >
+                                            Create
+                                          </Button>
+                                        </div>
+                                      </div>
+                                </div>
+                                </form>
+                              </Form>
+                          </DialogContent>
+                        </Dialog>
                   </div>
                   <p>API Key metrics will be shown here.</p>
                 </div>

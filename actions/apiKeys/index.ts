@@ -53,7 +53,7 @@ export const getApiKeysByProjectId = async(
 }
 
 export const createApiKey = async(
-    { values }: {values: z.infer<typeof ApiKeyFormSchema>},
+    values: z.infer<typeof ApiKeyFormSchema>
 ) =>{
     let dataInfo: IResponse = {
         data: "",
@@ -86,7 +86,7 @@ export const createApiKey = async(
             "description": validatedData.data.description,
             "project_id": validatedData.data.project_id,
             "user_id": user.userId as string,
-            "environment": values.environment
+            "environment": validatedData.data.environment as string
         }
 
         const headers = {
