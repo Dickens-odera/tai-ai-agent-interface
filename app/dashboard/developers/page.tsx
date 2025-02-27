@@ -56,6 +56,7 @@ function Developers() {
   const [open, setOpen] = useState<boolean>(false);
   const [openKeyModal, setOpenKeyModal] = useState<boolean>(false);
   const [newKeyModalOpen, setNewKeyModalOpen] = useState<boolean>(false)
+  const [pubKey, setPubKey] = useState<string|null>(null)
 
   const {isDataLoaded, totalProjects, fetchProjects, developerProjects, fetchApiKeys, totalDeveloperKeys } = useGlobalContext();
 
@@ -99,6 +100,8 @@ function Developers() {
             await fetchProjects();
 
             setOpen(false);
+            setNewKeyModalOpen(true)
+            setPubKey(data?.data.pub_key)
           }
         }).catch((error: any) =>{
           toast.error("Something went wrong, please try again", {
@@ -180,7 +183,7 @@ function Developers() {
                               <div className="grid grid-cols-1 items-start justify-start gap-4">
                                 <FormControl>
                                   <div className="relative items-center justify-center">
-                                    <Input defaultValue=""/>
+                                    <Input defaultValue={pubKey}/>
                                     <Copy className="absolute right-10 w-10 h-10"/> 
                                   </div>
                                 </FormControl>
