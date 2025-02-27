@@ -489,7 +489,7 @@ function Developers() {
                                 </DialogHeader>
                                 <div className="mt-4">
                                   <div className="flex items-center space-x-2">
-                                    <Input value={pubKey || ""} readOnly className="font-mono" />
+                                    <Input defaultValue={pubKey || ""} readOnly className="font-mono" />
                                     <Button onClick={handleCopyKey} variant="outline">
                                       Copy
                                     </Button>
