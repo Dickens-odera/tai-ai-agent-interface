@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/toaster";
 import { EndpointsContext } from "@/app/ai/agent";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import { GlobaContextProvider } from "@/context/GlobalContext";
+import { GlobalContextProvider } from "@/context/GlobalContext";
 
 export const metadata: Metadata = {
     title: "TaiAI | Gain the edge in crypto trading with AI-powered crypto trading and market insights.",
@@ -28,7 +28,7 @@ export default function DashboardLayout({
 
     </ThemeProvider> */}
 
-    <GlobaContextProvider>
+    <GlobalContextProvider>
       <DashboardHeader />
               <div 
                 className="flex h-screen overflow-hidden"
@@ -43,7 +43,7 @@ export default function DashboardLayout({
                         <Toaster />
                 </main>
             </div>
-    </GlobaContextProvider>
+    </GlobalContextProvider>
 
 
 

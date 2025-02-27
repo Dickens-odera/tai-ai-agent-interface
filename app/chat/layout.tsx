@@ -4,7 +4,7 @@ import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { auth } from '@clerk/nextjs/server'
 import { cookies } from 'next/headers'
 import { AppSidebar } from '@/components/gen-ui-v2/Sidebar'
-import { GlobaContextProvider } from '@/context/GlobalContext'
+import { GlobalContextProvider } from '@/context/GlobalContext'
 import Script from 'next/script';
 import { ClerkProvider } from '@clerk/nextjs'
 import { Toaster } from 'sonner'
@@ -39,7 +39,7 @@ export default async function RootLayout({
             socialButtonsVariant: "iconButton"
           }
         }}>
-          <GlobaContextProvider>
+          <GlobalContextProvider>
                   <SidebarProvider 
                     defaultOpen={isCollapsed}
                     className='bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'
@@ -50,7 +50,7 @@ export default async function RootLayout({
                         {children}
                       </SidebarInset>
                   </SidebarProvider>
-                </GlobaContextProvider>
+                </GlobalContextProvider>
         </ClerkProvider>
           
     </>

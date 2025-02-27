@@ -1,71 +1,76 @@
 "use client"
 
+import { getActiveProjectsByUserId } from "@/actions/projects";
 import { getSubscriptionByUserId } from "@/actions/stripe";
 import { useAuth } from "@clerk/nextjs";
-import { auth, currentUser, User } from "@clerk/nextjs/server";
-import { StripeSubscription } from "@prisma/client";
+import { DeveloperProject, StripeSubscription } from "@prisma/client";
 import * as React from 'react';
 
-interface IGlobalContextProps{
-    //plan
-    //userId
-    //user
-    //subscription
-    //user: User | null | undefined
-    userId: string | null | undefined
-    userSubscriptionPlan: StripeSubscription | null
-    isProUser: boolean
-    isDataLoaded: boolean
+interface GlobalContextProps {
+  userId: string | null | undefined;
+  userSubscriptionPlan: StripeSubscription | null;
+  isProUser: boolean;
+  isDataLoaded: boolean;
+  totalProjects: number;
+  developerProjects: DeveloperProject[];
+  loadUserData: () => Promise<void>;
 }
 
-const initialGlobalContextValues: IGlobalContextProps = {
-    //user: null,
-    userId: null,
-    userSubscriptionPlan: null,
-    isProUser: false,
-    isDataLoaded: false
-}
+const initialGlobalContextValues: GlobalContextProps = {
+  userId: null,
+  userSubscriptionPlan: null,
+  isProUser: false,
+  isDataLoaded: false,
+  totalProjects: 0,
+  developerProjects: [],
+  loadUserData: async () => {}
+};
 
-export const GlobalContext = React.createContext<IGlobalContextProps>(initialGlobalContextValues);
+export const GlobalContext = React.createContext<GlobalContextProps>(initialGlobalContextValues);
 
-export const GlobaContextProvider = ({children}: { children:React.ReactNode}) =>{
-    const [user, setUser] = React.useState<User | null | undefined>(null)
-    const [userPlan, setUserPlan] = React.useState<StripeSubscription|null>(null)
-    const [isPro, setIsPro] = React.useState<boolean>(false)
-    const [isLoaded, setIsLoaded] = React.useState<boolean>(false)
-
-    const { userId } = useAuth();
-
-    const loadData = async() =>{
-        if(userId == null || userId == undefined){
-            return;
-        }
-        
-        // const _user = await currentUser();
-        // setUser(_user);
-
-        const plan = await getSubscriptionByUserId(userId as string);
-        setUserPlan(plan)
-
-        if(plan != null || plan != undefined){
-            setIsPro(true)
-        }
-
-        setIsLoaded(true)
+export const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const { userId } = useAuth();
+  const [userPlan, setUserPlan] = React.useState<StripeSubscription | null>(null);
+  const [isPro, setIsPro] = React.useState<boolean>(false);
+  const [isLoaded, setIsLoaded] = React.useState<boolean>(false);
+  const [developerProjects, setDeveloperProjects] = React.useState<DeveloperProject[]>([]);
+  
+  const loadUserData = React.useCallback(async () => {
+    if (!userId) {
+      return;
     }
 
-    React.useEffect(() =>{
-        loadData();
-    },[userId])
+    try {
+      const plan = await getSubscriptionByUserId(userId);
+      setUserPlan(plan);
+      setIsPro(!!plan);
+      
+      const projects = await getActiveProjectsByUserId({ userId });
+      setDeveloperProjects(projects);
+      
+      setIsLoaded(true);
+    } catch (error) {
+      console.error("Error loading user data:", error);
+    }
+  }, [userId]);
 
-    return (
-        <GlobalContext.Provider value={{
-            userId: userId,
-            userSubscriptionPlan: userPlan,
-            isProUser: isPro,
-            isDataLoaded: isLoaded
-        }}>
-                { children }
-        </GlobalContext.Provider>
-    )
-}
+  React.useEffect(() => {
+    loadUserData();
+  }, [loadUserData]);
+
+  return (
+    <GlobalContext.Provider 
+      value={{
+        userId,
+        userSubscriptionPlan: userPlan,
+        isProUser: isPro,
+        isDataLoaded: isLoaded,
+        totalProjects: developerProjects.length,
+        developerProjects,
+        loadUserData
+      }}
+    >
+      {children}
+    </GlobalContext.Provider>
+  );
+};

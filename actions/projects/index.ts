@@ -109,6 +109,9 @@ export const getActiveProjectsByUserId = async(
         where:{
             userId,
             isActive: true
+        },
+        orderBy: {
+            createdAt: 'desc'
         }
     })
 }
@@ -120,6 +123,9 @@ export const getArchivedProjectsByUserId = async(
         where: {
             userId,
             isActive: false
+        },
+        orderBy: {
+            createdAt: 'desc'
         }
     })
 }

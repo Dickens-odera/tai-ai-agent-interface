@@ -37,11 +37,15 @@ import * as z from "zod"
 import { DeveloperProjectSchema } from "@/schema"
 import { createProject } from "@/actions/projects"
 import { toast } from 'sonner'
+import { useGlobalContext } from "@/hooks/useGlobalContext"
+import CardSkeletonShimmer from "@/components/ui/dashboard/CardSkeletonShimmer"
 
 function Developers() {      
   const [selectedTab, setSelectedTab] = useState("projects")
   const [isPending, startTransition] = useTransition()
   
+  const {isDataLoaded, totalProjects, loadUserData } = useGlobalContext();
+
   const form = useForm<z.infer<typeof DeveloperProjectSchema>>({
       resolver: zodResolver(DeveloperProjectSchema),
       defaultValues: {
@@ -68,6 +72,8 @@ function Developers() {
             toast.success(data?.data.success, {
               className: "bg-green-600 text-white"
             })
+
+            loadUserData();
           }
         }).catch((error: any) =>{
           toast.error("Something went wrong, please try again", {
@@ -181,38 +187,73 @@ function Developers() {
                         </Dialog>
                   </div>
                   <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    <Card>
-                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Projects</CardTitle>
-                        <BarChart className="h-4 w-4 text-muted-foreground" />
-                      </CardHeader>
-                      <CardContent>
-                        <div className="text-2xl font-bold">5</div>
-                        <p className="text-xs text-muted-foreground">Number of all projects</p>
-                      </CardContent>
-                    </Card>
-                    <Card>
-                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Requests</CardTitle>
+                    
+                    {
+                      !isDataLoaded ? (
+                        <>
+                          <CardSkeletonShimmer/>
+                        </>
+                      ):
+
+                      (
+                        <>
+                        <Card>
+                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">Total Projects</CardTitle>
+                            <BarChart className="h-4 w-4 text-muted-foreground" />
+                          </CardHeader>
+                          <CardContent>
+                            <div className="text-2xl font-bold">{totalProjects}</div>
+                            <p className="text-xs text-muted-foreground">Number of active projects</p>
+                          </CardContent>
+                        </Card>
+                        </>
+                      )
+                    }
+                    {
+                      !isDataLoaded ? (
+                        <>
+                          <CardSkeletonShimmer />
+                        </>
+                      ):
+                      (
+                        <>
+                          <Card>
+                      <CardHeader className={`flex flex-row items-center justify-between space-y-0 pb-2`}>
+                        <CardTitle className={`text-sm font-medium ${!isDataLoaded ? "bg-muted animate-pulse" : ""}`}>Total Requests</CardTitle>
                         {/* <Users className="h-4 w-4 text-muted-foreground" /> */}
                         <BarChart className="h-4 w-4 text-muted-foreground" />
                       </CardHeader>
                       <CardContent>
-                        <div className="text-2xl font-bold">+2350</div>
+                        <div className="text-2xl font-bold">0</div>
                         <p className="text-xs text-muted-foreground">Cummulative number of requests</p>
                       </CardContent>
                     </Card>
-                    <Card>
-                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">API Keys</CardTitle>
-                        {/* <CreditCard className="h-4 w-4 text-muted-foreground" /> */}
-                        <BarChart className="h-4 w-4 text-muted-foreground" />
-                      </CardHeader>
-                      <CardContent>
-                        <div className="text-2xl font-bold">2</div>
-                        <p className="text-xs text-muted-foreground">Number of active API Keys</p>
-                      </CardContent>
-                    </Card>
+                        </>
+                      )
+                    }
+                   {
+                    !isDataLoaded ? (
+                      <>
+                        <CardSkeletonShimmer />
+                      </>
+                    ):
+                    (
+                      <>
+                        <Card>
+                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">API Keys</CardTitle>
+                            {/* <CreditCard className="h-4 w-4 text-muted-foreground" /> */}
+                            <BarChart className="h-4 w-4 text-muted-foreground" />
+                          </CardHeader>
+                          <CardContent>
+                            <div className="text-2xl font-bold">0</div>
+                            <p className="text-xs text-muted-foreground">Number of active API Keys</p>
+                          </CardContent>
+                      </Card>
+                      </>
+                    )
+                   }
                   </div>
                 </div>
               </TabsContent>
