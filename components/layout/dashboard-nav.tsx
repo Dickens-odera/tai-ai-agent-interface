@@ -114,7 +114,7 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
         {/* <Separator className="my-3" /> */}
 
         {
-          isDataLoaded && !isProUser && (
+          isDataLoaded.subscription && !isProUser && (
             <>
             <Card
                   //className="bg-muted/50 relative mt-8 flex flex-col justify-center items-center"

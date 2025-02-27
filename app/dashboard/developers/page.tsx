@@ -43,8 +43,9 @@ import CardSkeletonShimmer from "@/components/ui/dashboard/CardSkeletonShimmer"
 function Developers() {      
   const [selectedTab, setSelectedTab] = useState("projects")
   const [isPending, startTransition] = useTransition()
-  
-  const {isDataLoaded, totalProjects, loadUserData } = useGlobalContext();
+  const [open, setOpen] = useState<boolean>(false);
+
+  const {isDataLoaded, totalProjects, fetchProjects } = useGlobalContext();
 
   const form = useForm<z.infer<typeof DeveloperProjectSchema>>({
       resolver: zodResolver(DeveloperProjectSchema),
@@ -60,7 +61,7 @@ function Developers() {
     try{
       startTransition(async() =>{
         createProject(values)
-        .then((data: any) =>{
+        .then(async(data: any) =>{
           if(data?.data.error){
             toast.error(data?.data.error, {
               className: "bg-red-500 text-white"
@@ -73,7 +74,9 @@ function Developers() {
               className: "bg-green-600 text-white"
             })
 
-            loadUserData();
+            await fetchProjects();
+
+            setOpen(false);
           }
         }).catch((error: any) =>{
           toast.error("Something went wrong, please try again", {
@@ -106,7 +109,7 @@ function Developers() {
                 <div className="mt-6 space-y-4">
                   <div className="flex flex-row items-center justify-between">
                     <h3 className="text-lg font-medium">Projects</h3>
-                        <Dialog>
+                        <Dialog open={open} onOpenChange={setOpen}>
                           <DialogTrigger asChild>
                             <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Create New Project</Button>
                           </DialogTrigger>
@@ -189,7 +192,7 @@ function Developers() {
                   <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     
                     {
-                      !isDataLoaded ? (
+                      !isDataLoaded.projects ? (
                         <>
                           <CardSkeletonShimmer/>
                         </>
@@ -211,7 +214,7 @@ function Developers() {
                       )
                     }
                     {
-                      !isDataLoaded ? (
+                      !isDataLoaded.projects ? (
                         <>
                           <CardSkeletonShimmer />
                         </>
@@ -233,7 +236,7 @@ function Developers() {
                       )
                     }
                    {
-                    !isDataLoaded ? (
+                    !isDataLoaded.projects ? (
                       <>
                         <CardSkeletonShimmer />
                       </>

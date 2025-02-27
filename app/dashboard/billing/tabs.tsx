@@ -66,7 +66,7 @@ export default function TabSection() {
           <TabsContent value="plans">
             <div className="mt-6 space-y-4 ">
               {
-                !isDataLoaded && (
+                !isDataLoaded.subscription && (
                   <>
                     <div className="flex flex-row gap-1 items-center justify-start">
                       <p>Loading</p>
@@ -86,7 +86,7 @@ export default function TabSection() {
               }
                 
                 {
-                  isDataLoaded && (
+                  isDataLoaded.subscription && (
                     <>
                     <h3 className="text-lg font-medium">Plans</h3>
                     <div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8 mb-10">
@@ -210,7 +210,7 @@ export default function TabSection() {
           <TabsContent value="billing">
             <div className="mt-6 space-y-4">
               {
-                !isDataLoaded && (
+                !isDataLoaded.subscription && (
                   <>
                     <div className="flex flex-row gap-1 items-center justify-start">
                       <p>Loading</p>
@@ -229,7 +229,7 @@ export default function TabSection() {
                 )
               }
               {
-                isDataLoaded && (
+                isDataLoaded.subscription && (
                   <>
                     <h3 className="text-lg font-medium">Billing Info</h3>
                     {
