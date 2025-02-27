@@ -496,7 +496,7 @@ function Developers() {
                                   </p>
                                 </div>
                                 <DialogClose asChild>
-                                  <Button className="mt-4 w-full">Close</Button>
+                                  <Button className="mt-4 w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Close</Button>
                                 </DialogClose>
                               </DialogContent>
                             </Dialog>
