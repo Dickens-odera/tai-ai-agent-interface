@@ -146,6 +146,33 @@ model ApiKey {
   isActive  Boolean  @default(true)
 }
 
+enum ApiRequestStatus {
+  CREATED
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum ApiRequestMethod {
+  GET
+  POST
+  PUT
+  PATCH
+  DELETE
+}
+
+model ApiRequest{
+  id                        String                @id @default(uuid())
+  apiKeyId                  String?               @map(name:"api_key_id")
+  requestTimestamp          DateTime              @default(now()) @db.Timestamptz(6) @map(name:"request_timestamp")
+  statusCode                Int                   @map(name:"status_code")
+  method                    String?               @map(name:"method")
+  endpoint                  String?               @map(name:"endpoint")
+  clientIp                  String?               @map(name:"client_ip")
+  errorMessage              String?               @map(name:"error_message")
+  responseTimeMs            Int?                  @map(name:"response_time_ms")
+}
+
 model Bot {
   id          String       @id @default(uuid())
   name        String
