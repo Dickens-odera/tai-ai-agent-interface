@@ -475,9 +475,12 @@ function Developers() {
                         </Dialog>
                         <Dialog open={newKeyModalOpen} onOpenChange={(open) => {
                               setNewKeyModalOpen(open);
-                              if (!open) setPubKey(null); // Clear key when dialog closes
+                              if (!open) setPubKey(null);
                             }}>
-                              <DialogContent className="sm:max-w-[425px]">
+                              <DialogContent 
+                                className="sm:max-w-[425px]"
+                                onInteractOutside={(e) => e.preventDefault()}
+                                >
                                 <DialogHeader>
                                   <DialogTitle>Your New API Key</DialogTitle>
                                   <DialogDescription>
