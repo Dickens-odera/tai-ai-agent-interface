@@ -113,6 +113,17 @@ model Ambassador {
   deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")  
 }
 
+model DeveloperProject{
+  id                        String        @id @default(uuid())
+  userId                    String
+  name                      String
+  isActive                  Boolean       @default(true) 
+  description               String?
+  createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
+  updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
+  deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")  
+}
+
 model Project{
   id                        String        @id @default(uuid())
   name                      String 
@@ -128,6 +139,7 @@ model ApiKey {
   key       String   @unique
   name      String?
   userId    String
+  projectId String?
   //user      User     @relation(fields: [userId], references: [id])
   createdAt DateTime @default(now())
   expiresAt DateTime?
