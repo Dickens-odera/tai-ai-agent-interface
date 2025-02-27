@@ -100,8 +100,6 @@ function Developers() {
             await fetchProjects();
 
             setOpen(false);
-            setNewKeyModalOpen(true)
-            setPubKey(data?.data.pub_key)
           }
         }).catch((error: any) =>{
           toast.error("Something went wrong, please try again", {
@@ -131,14 +129,17 @@ function Developers() {
           }
 
           if(data?.data.success){
+            const { pub_key } = data?.data;
             keyForm.reset()
             toast.success(data?.data.success, {
               className: "bg-green-600 text-white"
             })
 
-            await fetchApiKeys();
-
+            setPubKey(pub_key)
+            setNewKeyModalOpen(true)
             setOpenKeyModal(false);
+            
+            await fetchApiKeys();
           }
         }).catch((error: any) =>{
           toast.error("Something went wrong, please try again", {
@@ -154,49 +155,14 @@ function Developers() {
     }
   }
 
-  const openNewKeyModal = () =>{
-    setNewKeyModalOpen(true);
-  }
-
-  const closeNewKeyModal = () =>{
-    setNewKeyModalOpen(false)
-  }
-
-  function ApiKeyModal(){
-    return (
-      <>
-        <Dialog open={newKeyModalOpen} onOpenChange={setNewKeyModalOpen}>
-                    <DialogTrigger asChild>
-                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Open New Key</Button>
-                          </DialogTrigger>
-                      <DialogContent
-                        className="sm:max-w-[425px]"
-                        onInteractOutside={(e) => e.preventDefault()}
-                      >
-                          <DialogHeader className="items-start justify-start content-start">
-                              <DialogTitle>Save API Key</DialogTitle>
-                              <DialogDescription className="items-start justify-start">
-                                Copy and securely save your API as you will only access it once.
-                              </DialogDescription>
-                            </DialogHeader>
-                            <div className="grid gap-4 py-4">
-                              <div className="grid grid-cols-1 items-start justify-start gap-4">
-                                <FormControl>
-                                  <div className="relative items-center justify-center">
-                                    <Input defaultValue={pubKey as string} className="overflow-ellipsis"/>
-                                    <Copy className="absolute right-10 w-10 h-10"/> 
-                                  </div>
-                                </FormControl>
-                              </div>
-                            </div>
-                      </DialogContent>
-                      <DialogFooter>
-                        <Button>Confirm</Button>
-                      </DialogFooter>
-                      </Dialog>
-      </>
-    );
-  }
+  const handleCopyKey = () => {
+    if (pubKey) {
+      navigator.clipboard.writeText(pubKey);
+      toast.success("API Key copied to clipboard!", {
+        className: "bg-green-600 text-white",
+      });
+    }
+  };
 
   return (
     <div className="mx-auto max-w-7xl overflow-scroll scrollbar-hide h-full">
@@ -507,6 +473,33 @@ function Developers() {
                               </Form>
                           </DialogContent>
                         </Dialog>
+                        <Dialog open={newKeyModalOpen} onOpenChange={(open) => {
+                              setNewKeyModalOpen(open);
+                              if (!open) setPubKey(null); // Clear key when dialog closes
+                            }}>
+                              <DialogContent className="sm:max-w-[425px]">
+                                <DialogHeader>
+                                  <DialogTitle>Your New API Key</DialogTitle>
+                                  <DialogDescription>
+                                    Copy this key and store it securely. It will only be shown once.
+                                  </DialogDescription>
+                                </DialogHeader>
+                                <div className="mt-4">
+                                  <div className="flex items-center space-x-2">
+                                    <Input value={pubKey || ""} readOnly className="font-mono" />
+                                    <Button onClick={handleCopyKey} variant="outline">
+                                      Copy
+                                    </Button>
+                                  </div>
+                                  <p className="mt-2 text-sm text-gray-500">
+                                    Make sure to save this key somewhere safe. You won’t see it again after closing this dialog.
+                                  </p>
+                                </div>
+                                <DialogClose asChild>
+                                  <Button className="mt-4 w-full">Close</Button>
+                                </DialogClose>
+                              </DialogContent>
+                            </Dialog>
                   </div>
                   <p>API Key metrics will be shown here.</p>
                 </div>
