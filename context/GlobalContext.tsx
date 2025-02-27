@@ -1,9 +1,10 @@
 "use client"
 
+import { getApiKeysByUserId } from "@/actions/apiKeys";
 import { getActiveProjectsByUserId } from "@/actions/projects";
 import { getSubscriptionByUserId } from "@/actions/stripe";
 import { useAuth } from "@clerk/nextjs";
-import { DeveloperProject, StripeSubscription } from "@prisma/client";
+import { ApiKey, DeveloperProject, StripeSubscription } from "@prisma/client";
 import * as React from 'react';
 import useSWR from 'swr';
 
@@ -14,11 +15,15 @@ interface GlobalContextProps {
   isDataLoaded: {
     projects: boolean;
     subscription: boolean;
+    developerKeys: boolean;
   };
   totalProjects: number;
+  totalDeveloperKeys: number;
   developerProjects: DeveloperProject[];
+  developerkeys: ApiKey[];
   fetchProjects: () => Promise<void>;
   fetchSubscription: () => Promise<void>;
+  fetchApiKeys: () => Promise<void>;
 }
 
 const initialGlobalContextValues: GlobalContextProps = {
@@ -28,11 +33,15 @@ const initialGlobalContextValues: GlobalContextProps = {
   isDataLoaded: {
     projects: false,
     subscription: false,
+    developerKeys: false,
   },
   totalProjects: 0,
+  totalDeveloperKeys: 0,
   developerProjects: [],
+  developerkeys: [],
   fetchProjects: async () => {},
   fetchSubscription: async () => {},
+  fetchApiKeys: async() => {}
 };
 
 export const GlobalContext = React.createContext<GlobalContextProps>(initialGlobalContextValues);
@@ -40,10 +49,13 @@ export const GlobalContext = React.createContext<GlobalContextProps>(initialGlob
 export const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { userId } = useAuth();
   const [userPlan, setUserPlan] = React.useState<StripeSubscription | null>(null);
+  const [ developerkeys, setDeveloperKeys ] = React.useState<ApiKey[]>([])
+
   const [isPro, setIsPro] = React.useState<boolean>(false);
   const [isLoaded, setIsLoaded] = React.useState({
     projects: false,
     subscription: false,
+    developerKeys: false
   });
   const [developerProjects, setDeveloperProjects] = React.useState<DeveloperProject[]>([]);
 
@@ -72,6 +84,17 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
     }
   }, [userId]);
 
+  const fetchApiKeys = React.useCallback(async() =>{
+    if (!userId) return;
+    try{
+      const keys = await getApiKeysByUserId({ userId });
+      setDeveloperKeys(keys);
+      setIsLoaded(prev => ({ ...prev, developerKeys: true }));
+    }catch(error){
+      console.error("Error loading developer keys:", error);
+    }
+  },[userId])
+
   React.useEffect(() => {
     if (userId && !isLoaded.projects) {
       fetchProjects();
@@ -84,6 +107,12 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
     }
   }, [userId, isLoaded.subscription, fetchSubscription]);
 
+  React.useEffect(() => {
+    if (userId && !isLoaded.developerKeys) {
+      fetchApiKeys();
+    }
+  }, [userId, isLoaded.developerKeys, fetchApiKeys]);
+
   return (
     <GlobalContext.Provider 
       value={{
@@ -93,8 +122,11 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
         isDataLoaded: isLoaded,
         totalProjects: isLoaded.projects ? developerProjects.length : 0,
         developerProjects,
+        developerkeys,
+        totalDeveloperKeys: isLoaded.developerKeys ? developerkeys.length : 0,
         fetchProjects,
         fetchSubscription,
+        fetchApiKeys,
       }}
     >
       {children}

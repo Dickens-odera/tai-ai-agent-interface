@@ -56,7 +56,7 @@ function Developers() {
   const [open, setOpen] = useState<boolean>(false);
   const [openKeyModal, setOpenKeyModal] = useState<boolean>(false);
 
-  const {isDataLoaded, totalProjects, fetchProjects, developerProjects } = useGlobalContext();
+  const {isDataLoaded, totalProjects, fetchProjects, developerProjects, fetchApiKeys, totalDeveloperKeys } = useGlobalContext();
 
   const form = useForm<z.infer<typeof DeveloperProjectSchema>>({
       resolver: zodResolver(DeveloperProjectSchema),
@@ -132,7 +132,7 @@ function Developers() {
               className: "bg-green-600 text-white"
             })
 
-            //await fetchProjects();
+            await fetchApiKeys();
 
             setOpenKeyModal(false);
           }
@@ -294,7 +294,7 @@ function Developers() {
                       )
                     }
                    {
-                    !isDataLoaded.projects ? (
+                    !isDataLoaded.developerKeys ? (
                       <>
                         <CardSkeletonShimmer />
                       </>
@@ -308,7 +308,7 @@ function Developers() {
                             <BarChart className="h-4 w-4 text-muted-foreground" />
                           </CardHeader>
                           <CardContent>
-                            <div className="text-2xl font-bold">0</div>
+                            <div className="text-2xl font-bold">{totalDeveloperKeys}</div>
                             <p className="text-xs text-muted-foreground">Number of active API Keys</p>
                           </CardContent>
                       </Card>
@@ -408,7 +408,7 @@ function Developers() {
                                                   <SelectItem value="prod">Production</SelectItem>
                                                   <SelectItem value="test">Test Environment</SelectItem>
                                                 </SelectContent>
-                                                <FormDescription>Specify wheather to use this key on production or just for testing.</FormDescription>
+                                                <FormDescription>Specify if this key is to be used on production or test environment.</FormDescription>
                                               </Select>
                                                 <FormMessage />
                                             </FormItem>
