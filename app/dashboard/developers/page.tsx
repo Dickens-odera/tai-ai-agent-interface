@@ -183,7 +183,7 @@ function Developers() {
                               <div className="grid grid-cols-1 items-start justify-start gap-4">
                                 <FormControl>
                                   <div className="relative items-center justify-center">
-                                    <Input defaultValue={pubKey}/>
+                                    <Input defaultValue={pubKey as string} className="overflow-ellipsis"/>
                                     <Copy className="absolute right-10 w-10 h-10"/> 
                                   </div>
                                 </FormControl>
