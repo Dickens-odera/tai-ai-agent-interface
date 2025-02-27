@@ -10,6 +10,19 @@ import { IStripeCheckoutTransactionParams, ISubscriptionPlan } from "@/lib/share
 import { cn } from "@/lib/utils"
 import { initiatePlanUpgrade } from "@/actions/stripe"
 import { useAuth } from "@clerk/nextjs"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { DialogClose } from "@radix-ui/react-dialog"
+
 
 function Developers() {      
   const { userId } = useAuth()
@@ -32,9 +45,61 @@ function Developers() {
                 <div className="mt-6 space-y-4">
                   <div className="flex flex-row items-center justify-between">
                     <h3 className="text-lg font-medium">Projects</h3>
-                    <Button className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600">
-                      Create New Project
-                    </Button>
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Create New Project</Button>
+                          </DialogTrigger>
+                          <DialogContent 
+                            className="sm:max-w-[425px]"
+                            onInteractOutside={(e) => e.preventDefault()}
+                            >
+                            <DialogHeader className="items-start justify-start content-start">
+                              <DialogTitle>Create New Project</DialogTitle>
+                              <DialogDescription className="items-start justify-start">
+                                Create a new project to better organize your API Keys and collaborate with team members.
+                              </DialogDescription>
+                            </DialogHeader>
+                            <div className="grid gap-4 py-4">
+                              <div className="grid grid-cols-1 items-start justify-start gap-4">
+                                <Label htmlFor="name" className="text-start">
+                                  Name
+                                </Label>
+                                <Input
+                                  id="name"
+                                  className="col-span-1"
+                                  placeholder="Project name"
+                                />
+                              </div>
+                              <div className="grid grid-cols-1 items-center gap-4">
+                                <Label htmlFor="description" className="text-start">
+                                  Description
+                                </Label>
+                                <Input
+                                  id="description"
+                                  placeholder="project description"
+                                  className="col-span-1"
+                                />
+                              </div>
+                            </div>
+                            <DialogFooter className="flex flex-row gap-2 items-center justify-stretch">
+                              <DialogClose asChild>
+                                <Button 
+                                  type="button"
+                                  variant="secondary" 
+                                  className="rounded-md "
+                                  >
+                                    Cancel
+                                </Button>
+                              </DialogClose>
+                              <Button 
+                                type="submit" 
+                                className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
+                                >
+                                  Create
+                              </Button>
+                            </DialogFooter>
+                          </DialogContent>
+                        </Dialog>
                   </div>
                   <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     <Card>

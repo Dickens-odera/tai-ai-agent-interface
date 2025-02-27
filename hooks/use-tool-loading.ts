@@ -3,7 +3,8 @@
 import { useMemo } from 'react';
 import useSWR from 'swr';
 
-type ToolName = 'searchStocksByFilters' | 'getCurrentStockPrice' | 'getStockPrices' | 'getIncomeStatements' | 'getBalanceSheets' | 'getCashFlowStatements' | 'getFinancialMetrics';
+//type ToolName = 'searchStocksByFilters' | 'getCurrentStockPrice' | 'getStockPrices' | 'getIncomeStatements' | 'getBalanceSheets' | 'getCashFlowStatements' | 'getFinancialMetrics';
+type ToolName = "tokenPriceTool" | "technicalAnaLyzer" | "weatherTool" | "convertFahrenheitToCelsius";
 
 interface ToolLoadingState {
   [key: string]: {
@@ -13,13 +14,13 @@ interface ToolLoadingState {
 }
 
 const initialState: ToolLoadingState = {
-  searchStocksByFilters: { loading: false },
-  getCurrentStockPrice: { loading: false },
-  getStockPrices: { loading: false },
-  getIncomeStatements: { loading: false },
-  getBalanceSheets: { loading: false },
-  getCashFlowStatements: { loading: false },
-  getFinancialMetrics: { loading: false },
+  tokenPriceTool: { loading: false },
+  technicalAnaLyzer: { loading: false },
+  weatherTool: { loading: false },
+  convertFahrenheitToCelsius: { loading: false },
+  //getBalanceSheets: { loading: false },
+  //getCashFlowStatements: { loading: false },
+  //getFinancialMetrics: { loading: false },
 };
 
 // Add type for selector function

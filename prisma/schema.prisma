@@ -113,6 +113,16 @@ model Ambassador {
   deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")  
 }
 
+model Project{
+  id                        String        @id @default(uuid())
+  name                      String 
+  userId                    String
+  description               String?
+  createdAt                 DateTime      @default(now()) @db.Timestamptz(6) @map(name:"created_at")
+  updatedAt                 DateTime?     @updatedAt @db.Timestamptz(6) @map(name:"updated_at")
+  deletedAt                 DateTime?     @db.Timestamptz(6) @map(name:"deleted_at")  
+}
+
 model ApiKey {
   id        String   @id @default(uuid())
   key       String   @unique
