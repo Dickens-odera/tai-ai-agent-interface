@@ -31,10 +31,12 @@ import {
     FormLabel,
     FormMessage,
   } from "@/components/ui/form"
-import {
+  import {
     Select,
     SelectContent,
+    SelectGroup,
     SelectItem,
+    SelectLabel,
     SelectTrigger,
     SelectValue,
   } from "@/components/ui/select"
@@ -54,7 +56,7 @@ function Developers() {
   const [open, setOpen] = useState<boolean>(false);
   const [openKeyModal, setOpenKeyModal] = useState<boolean>(false);
 
-  const {isDataLoaded, totalProjects, fetchProjects } = useGlobalContext();
+  const {isDataLoaded, totalProjects, fetchProjects, developerProjects } = useGlobalContext();
 
   const form = useForm<z.infer<typeof DeveloperProjectSchema>>({
       resolver: zodResolver(DeveloperProjectSchema),
@@ -364,9 +366,24 @@ function Developers() {
                                                     Project 
                                                     <span className='text-red-600'>*</span>
                                                 </FormLabel>
-                                                <FormControl>
-                                                    <Input placeholder="Select Project" {...field} />
-                                                </FormControl>
+                                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                                  <FormControl>
+                                                      <SelectTrigger>
+                                                        <SelectValue placeholder="Select Project wrapper"/>
+                                                      </SelectTrigger>
+                                                  </FormControl>
+                                                  <SelectContent>
+                                                    <SelectGroup>
+                                                      <SelectLabel>My Projects</SelectLabel>
+                                                        {
+                                                            developerProjects.map((project, index) => (
+                                                              <SelectItem key={project.id} value={project.id}>{ project.name }</SelectItem>
+                                                            ))
+                                                          }
+                                                    </SelectGroup>
+                                                  </SelectContent>
+                                                  <FormDescription>Select a project for managing this API key.</FormDescription>
+                                                      </Select>
                                                 <FormMessage />
                                             </FormItem>
                                             )}
@@ -391,6 +408,7 @@ function Developers() {
                                                   <SelectItem value="prod">Production</SelectItem>
                                                   <SelectItem value="test">Test Environment</SelectItem>
                                                 </SelectContent>
+                                                <FormDescription>Specify wheather to use this key on production or just for testing.</FormDescription>
                                               </Select>
                                                 <FormMessage />
                                             </FormItem>

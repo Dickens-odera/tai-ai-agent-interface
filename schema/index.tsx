@@ -54,8 +54,8 @@ export const ApiKeyFormSchema = z.object({
   }),
   description: z.preprocess(
     (val) => val === "" ? undefined : val,
-    z.string().max(20, {
-      message: "Api Key description exceeds 20 characters."
+    z.string().max(30, {
+      message: "Api Key description exceeds 30 characters."
     }).optional()
   ),
   environment: z.string().optional()
