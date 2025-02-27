@@ -27,3 +27,16 @@ export const AmbassadorFormSchema = z.object({
     z.string().optional()
   )
 })
+
+export const DeveloperProjectSchema = z.object({
+  name: z.string({
+    required_error: "Project name is required."
+  })
+  .max(10, { message: "Project name is too long."}),
+  description: z.preprocess(
+    (val) => val === "" ? undefined : val,
+    z.string().max(20, {
+      message: "Project description is tool long."
+    }).optional()
+  )
+})

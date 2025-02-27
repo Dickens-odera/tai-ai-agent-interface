@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { startTransition, useState, useTransition } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -22,11 +22,66 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { DialogClose } from "@radix-ui/react-dialog"
-
+import {
+    Form,
+    FormControl,
+    FormDescription,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+  } from "@/components/ui/form"
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod"
+import * as z from "zod"
+import { DeveloperProjectSchema } from "@/schema"
+import { createProject } from "@/actions/projects"
+import { toast } from 'sonner'
 
 function Developers() {      
-  const { userId } = useAuth()
   const [selectedTab, setSelectedTab] = useState("projects")
+  const [isPending, startTransition] = useTransition()
+  
+  const form = useForm<z.infer<typeof DeveloperProjectSchema>>({
+      resolver: zodResolver(DeveloperProjectSchema),
+      defaultValues: {
+       name: "",
+       description: ""
+      }
+  })
+
+  const handleSubmit = async(
+    values: z.infer<typeof DeveloperProjectSchema>
+  ) =>{
+    try{
+      startTransition(async() =>{
+        createProject(values)
+        .then((data: any) =>{
+          if(data?.data.error){
+            toast.error(data?.data.error, {
+              className: "bg-red-500 text-white"
+            })
+          }
+
+          if(data?.data.success){
+            form.reset()
+            toast.success(data?.data.success, {
+              className: "bg-green-600 text-white"
+            })
+          }
+        }).catch((error: any) =>{
+          toast.error("Something went wrong, please try again", {
+            className: "bg-red-500 text-white"
+          })
+        })
+      })
+    }catch(error){
+      console.log(error)
+      toast.error("Something went wrong, please try again", {
+        className: "bg-red-500 text-white"
+      })
+    }
+  }
 
   return (
     <div className="mx-auto max-w-7xl overflow-scroll scrollbar-hide h-full">
@@ -59,45 +114,69 @@ function Developers() {
                                 Create a new project to better organize your API Keys and collaborate with team members.
                               </DialogDescription>
                             </DialogHeader>
-                            <div className="grid gap-4 py-4">
-                              <div className="grid grid-cols-1 items-start justify-start gap-4">
-                                <Label htmlFor="name" className="text-start">
-                                  Name
-                                </Label>
-                                <Input
-                                  id="name"
-                                  className="col-span-1"
-                                  placeholder="Project name"
-                                />
-                              </div>
-                              <div className="grid grid-cols-1 items-center gap-4">
-                                <Label htmlFor="description" className="text-start">
-                                  Description
-                                </Label>
-                                <Input
-                                  id="description"
-                                  placeholder="project description"
-                                  className="col-span-1"
-                                />
-                              </div>
-                            </div>
-                            <DialogFooter className="flex flex-row gap-2 items-center justify-stretch">
-                              <DialogClose asChild>
-                                <Button 
-                                  type="button"
-                                  variant="secondary" 
-                                  className="rounded-md "
-                                  >
-                                    Cancel
-                                </Button>
-                              </DialogClose>
-                              <Button 
-                                type="submit" 
-                                className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
-                                >
-                                  Create
-                              </Button>
-                            </DialogFooter>
+                            <Form {...form}>
+                                <form className="" onSubmit={form.handleSubmit(handleSubmit)}>
+                                    <div className="grid gap-4 py-4">
+                                      <div className="grid grid-cols-1 items-start justify-start gap-4">
+                                       <FormField
+                                          control={form.control}
+                                          name="name"
+                                          render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                    Name
+                                                    <span className='text-red-600'>*</span>
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="Enter project name" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                            )}
+                                      />
+
+                                        <FormField
+                                          control={form.control}
+                                          name="description"
+                                          render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                    Description
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="Enter project description" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                            )}
+                                      />
+                                      </div>
+                                     
+                                      <div className="flex flex-row gap-2 justify-between items-center">
+                                        <div></div>
+                                        <div className="flex flex-row items-center justify-between gap-2">
+                                          <DialogClose asChild>
+                                            <Button 
+                                              type="button"
+                                              variant="secondary" 
+                                              className="rounded-md"
+                                              disabled={isPending}
+                                              >
+                                                Exit
+                                            </Button>
+                                          </DialogClose>
+                                          <Button 
+                                            type="submit"
+                                            disabled={isPending} 
+                                            className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
+                                          >
+                                            Create
+                                          </Button>
+                                        </div>
+                                      </div>
+                                </div>
+                                </form>
+                              </Form>
                           </DialogContent>
                         </Dialog>
                   </div>

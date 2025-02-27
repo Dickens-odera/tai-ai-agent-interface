@@ -1,51 +1,125 @@
 "use server"
 
 import { prisma } from "@/lib/prisma";
+import { DeveloperProjectSchema } from "@/schema";
 import { auth } from "@clerk/nextjs/server";
+import { DeveloperProject } from "@prisma/client";
+import { IResponse } from "@/lib/shared/interfaces"
+import * as z from 'zod';
 
-export const createProject = async(
-    { name, description }: { name: string, description: string|null}
-) =>{
+export const createProject = async(values:  z.infer<typeof DeveloperProjectSchema>) =>{
+    let dataInfo: IResponse = {
+        data: "",
+        error: "",
+        success: ""
+    }
+
     try{
         const user = await auth();
 
-        if(!user || user.userId){
+        if(!user || !user.userId){
             throw new Error("Unauthorized");
+        }
+
+        const validData = DeveloperProjectSchema.safeParse(values);
+
+        if(!validData.success){
+            dataInfo = {
+                error: 'Please check missing fields.',
+                success: '',
+                data: ''
+            }
+            return  { data: dataInfo}
+        }
+
+        if(validData.data.name == ""){
+            dataInfo = {
+                error: 'Project name is required.',
+                success: '',
+                data: ''
+            }
+            return  { data: dataInfo}
         }
 
         await prisma.developerProject.create({
             data:{
                 userId: user.userId as string,
-                name: name,
-                description: description,
-                deletedAt: null
+                name: validData.data.name,
+                description: validData.data.description
             }
-        })
+        });
+
+        dataInfo = {
+            error: "",
+            success: "Project created successfully.",
+            data: ""
+        }
+
+        return  { data: dataInfo}
     }catch(error){
         console.log(error);
+        dataInfo = {
+            error: 'Something went wrong creating project, please try again later!',
+            success: '',
+            data: ''
+        }
+        return  { data: dataInfo}
     }
 }
 
-export const archiveProject = async() =>{
+export const archiveProject = async({ projectId }: { projectId: string }) =>{
     try{
+        const project = await prisma.developerProject.findUnique({
+            where:{
+                id: projectId
+            }
+        });
 
+        if(!project){
+            throw new Error("Project not found");
+        }
+
+        await prisma.developerProject.update({
+            where: {
+                id: projectId,
+            },
+            data:{
+                isActive: false
+            }
+        });
     }catch(error){
         console.log(error)
     }
 }
 
-export const getProjectById = async() =>{
-    try{
-
-    }catch(error){
-        console.log(error);
-    }
+export const getProjectById = async(
+    { id }: { id: string}
+): Promise<DeveloperProject | null> =>{
+    return await prisma.developerProject.findUnique({
+        where:{
+            id
+        }
+    })
 }
 
-export const getProjectsByUserId = async() =>{
-    try{
+export const getActiveProjectsByUserId = async(
+    { userId }: { userId: string}
+): Promise<Array<DeveloperProject> | []> =>{
+    return await prisma.developerProject.findMany({
+        where:{
+            userId,
+            isActive: true
+        }
+    })
+}
 
-    }catch(error){
-        console.log(error);
-    }
+export const getArchivedProjectsByUserId = async(
+    { userId }:{ userId: string}
+): Promise<Array<DeveloperProject> | []> =>{
+    return await prisma.developerProject.findMany({
+        where: {
+            userId,
+            isActive: false
+        }
+    })
 }
