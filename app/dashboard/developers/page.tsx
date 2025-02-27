@@ -31,6 +31,13 @@ import {
     FormLabel,
     FormMessage,
   } from "@/components/ui/form"
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+  } from "@/components/ui/select"
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
@@ -374,9 +381,17 @@ function Developers() {
                                                     Environment 
                                                     <span className='text-red-600'>*</span>
                                                 </FormLabel>
+                                                <Select onValueChange={field.onChange} defaultValue={field.value}>
                                                 <FormControl>
-                                                    <Input placeholder="Select Key environment" {...field} />
+                                                  <SelectTrigger>
+                                                    <SelectValue placeholder="Select a verified email to display" />
+                                                  </SelectTrigger>
                                                 </FormControl>
+                                                <SelectContent>
+                                                  <SelectItem value="prod">Production</SelectItem>
+                                                  <SelectItem value="test">Test Environment</SelectItem>
+                                                </SelectContent>
+                                              </Select>
                                                 <FormMessage />
                                             </FormItem>
                                             )}
