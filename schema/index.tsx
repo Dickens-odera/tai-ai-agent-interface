@@ -42,3 +42,21 @@ export const DeveloperProjectSchema = z.object({
     }).optional()
   )
 })
+
+export const ApiKeyFormSchema = z.object({
+  name: z.string({
+    required_error: "Api Key name is required."
+  }).min(4, {
+    message: "Api Key name length too short."
+  }),
+  project_id: z.string({
+    required_error:"Please select a project for this key."
+  }),
+  description: z.preprocess(
+    (val) => val === "" ? undefined : val,
+    z.string().max(20, {
+      message: "Api Key description exceeds 20 characters."
+    }).optional()
+  ),
+  environment: z.string().optional()
+})

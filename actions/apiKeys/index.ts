@@ -1,7 +1,11 @@
 "use server"
 
 import { prisma } from "@/lib/prisma"
+import { IResponse } from "@/lib/shared/interfaces"
+import { ApiKeyFormSchema } from "@/schema"
+import { auth } from "@clerk/nextjs/server"
 import { ApiKey } from "@prisma/client"
+import * as z from 'zod'
 
 export const getApiKeysByUserId = async(
     { userId }: { userId: string }
@@ -46,4 +50,80 @@ export const getApiKeysByProjectId = async(
             projectId
         }
     })
+}
+
+export const createApiKey = async(
+    { values }: {values: z.infer<typeof ApiKeyFormSchema>},
+) =>{
+    let dataInfo: IResponse = {
+        data: "",
+        error: "",
+        success: ""
+    }
+    
+    try{
+        const user = await auth();
+
+        if(!user){
+            throw new Error("Unauthorized.")
+        }
+
+        const validatedData = ApiKeyFormSchema.safeParse(values);
+
+        if(!validatedData.success){
+            dataInfo = {
+                data: "",
+                error: "Please check that all fields are correct.",
+                success: ""
+            }
+            return { data: dataInfo }
+        }
+
+        const endpoint = `https://tai-backend-v1.ajirapay.finance/api/v1/keys`
+
+        const payload = {
+            "name": validatedData.data.name,
+            "description": validatedData.data.description,
+            "project_id": validatedData.data.project_id,
+            "user_id": user.userId as string,
+            "environment": values.environment
+        }
+
+        const headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Access-Control-Allow-Origin":"*"
+        }
+
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: headers, 
+            body: JSON.stringify(payload),
+        })
+
+        if(!response.ok){
+            dataInfo = {
+                data: "",
+                error: "Something went wrong, please try again.",
+                success: ""
+            }
+            return { data: dataInfo }
+        }
+
+        const result = await response.json()
+
+        dataInfo = {
+            data: {
+                "pub_key": result['plaintext_key'] ,
+                "id": result['id']
+            },
+            error: "",
+            success: "Success"
+        }
+
+        return { data: dataInfo }
+
+    }catch(error){
+        console.log(error);
+    }
 }
