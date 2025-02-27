@@ -4,7 +4,7 @@ import { startTransition, useState, useTransition } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { CreditCard, BarChart, Users, CheckIcon, ArrowRight } from "lucide-react"
+import { CreditCard, BarChart, Users, CheckIcon, ArrowRight, Copy } from "lucide-react"
 import { subscriptionPlans } from "@/lib/constants"
 import { IStripeCheckoutTransactionParams, ISubscriptionPlan } from "@/lib/shared/interfaces"
 import { cn } from "@/lib/utils"
@@ -55,6 +55,7 @@ function Developers() {
   const [isPending, startTransition] = useTransition()
   const [open, setOpen] = useState<boolean>(false);
   const [openKeyModal, setOpenKeyModal] = useState<boolean>(false);
+  const [newKeyModalOpen, setNewKeyModalOpen] = useState<boolean>(false)
 
   const {isDataLoaded, totalProjects, fetchProjects, developerProjects, fetchApiKeys, totalDeveloperKeys } = useGlobalContext();
 
@@ -148,6 +149,50 @@ function Developers() {
         className: "bg-red-500 text-white"
       })
     }
+  }
+
+  const openNewKeyModal = () =>{
+    setNewKeyModalOpen(true);
+  }
+
+  const closeNewKeyModal = () =>{
+    setNewKeyModalOpen(false)
+  }
+
+  function ApiKeyModal(){
+    return (
+      <>
+        <Dialog open={newKeyModalOpen} onOpenChange={setNewKeyModalOpen}>
+                    <DialogTrigger asChild>
+                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Open New Key</Button>
+                          </DialogTrigger>
+                      <DialogContent
+                        className="sm:max-w-[425px]"
+                        onInteractOutside={(e) => e.preventDefault()}
+                      >
+                          <DialogHeader className="items-start justify-start content-start">
+                              <DialogTitle>Save API Key</DialogTitle>
+                              <DialogDescription className="items-start justify-start">
+                                Copy and securely save your API as you will only access it once.
+                              </DialogDescription>
+                            </DialogHeader>
+                            <div className="grid gap-4 py-4">
+                              <div className="grid grid-cols-1 items-start justify-start gap-4">
+                                <FormControl>
+                                  <div className="relative items-center justify-center">
+                                    <Input defaultValue=""/>
+                                    <Copy className="absolute right-10 w-10 h-10"/> 
+                                  </div>
+                                </FormControl>
+                              </div>
+                            </div>
+                      </DialogContent>
+                      <DialogFooter>
+                        <Button>Confirm</Button>
+                      </DialogFooter>
+                      </Dialog>
+      </>
+    );
   }
 
   return (
@@ -324,7 +369,7 @@ function Developers() {
                     <h3 className="text-lg font-medium">API Keys</h3>
                     <Dialog open={openKeyModal} onOpenChange={setOpenKeyModal}>
                           <DialogTrigger asChild>
-                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Create New Project</Button>
+                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Generate New Key</Button>
                           </DialogTrigger>
                           <DialogContent 
                             className="sm:max-w-[425px]"
