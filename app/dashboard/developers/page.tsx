@@ -129,13 +129,13 @@ function Developers() {
           }
 
           if(data?.data.success){
-            //const { pub_key } = data?.data;
+            const { pub_key } = data?.data.data;
             keyForm.reset()
             toast.success(data?.data.success, {
               className: "bg-green-600 text-white"
             })
 
-            setPubKey(data?.data.pub_key)
+            setPubKey(pub_key as string)
             setNewKeyModalOpen(true)
             setOpenKeyModal(false);
             

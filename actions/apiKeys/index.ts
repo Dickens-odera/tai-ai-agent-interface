@@ -114,8 +114,8 @@ export const createApiKey = async(
 
         dataInfo = {
             data: {
-                pub_key: result['plaintext_key'] ,
-                id: result['id']
+                pub_key: result.plaintext_key,
+                id: result.plaintext_key
             },
             error: "",
             success: "Key created successfully."
