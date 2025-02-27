@@ -104,7 +104,7 @@ export const createApiKey = async(
         if(!response.ok){
             dataInfo = {
                 data: "",
-                error: "Something went wrong, please try again.",
+                error: "Failed to create key, please try again.",
                 success: ""
             }
             return { data: dataInfo }
@@ -124,6 +124,11 @@ export const createApiKey = async(
         return { data: dataInfo }
 
     }catch(error){
-        console.log(error);
+        dataInfo = {
+            data: "",
+            error: "Something went wrong, please try again.",
+            success: ""
+        }
+        return { data: dataInfo }
     }
 }
