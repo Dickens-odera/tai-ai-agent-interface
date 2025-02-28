@@ -130,7 +130,26 @@ export const getArchivedProjectsByUserId = async(
     })
 }
 
-export const deleteProjectById = async({ projectId }: { projectId: string}) =>{
+export const deleteProjectById = async(
+    { projectId }: { projectId: string}
+) =>{
+    const user = await auth();
+
+    if(!user || !user.userId){
+        throw new Error("Unauthorized");
+    }
+
+    const existingProject = await prisma.developerProject.findUnique({
+        where:{
+            id: projectId,
+            userId: user.userId as string
+        }
+    });
+
+    if(!existingProject){
+        throw new Error("Forbidden");
+    }
+
     return await prisma.developerProject.delete({
         where:{
             id: projectId
