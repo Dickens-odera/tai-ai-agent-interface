@@ -150,6 +150,13 @@ export const deleteProjectById = async(
         throw new Error("Forbidden");
     }
 
+    await prisma.apiKey.deleteMany({
+        where:{
+            projectId: projectId,
+            userId: user.userId as string
+        }
+    })
+
     return await prisma.developerProject.delete({
         where:{
             id: projectId

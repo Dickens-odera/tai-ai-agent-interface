@@ -234,7 +234,7 @@ export const columns: ColumnDef<ProjectProps>[] = [
                         <DialogHeader className='mb-2'>
                         <DialogTitle>Are you absolutely sure?</DialogTitle>
                         <DialogDescription>
-                            This action cannot be undone. This will permanently delete this project.
+                            This action cannot be undone. <span className='font-bold'>This will permanently delete</span> this project <span className='font-bold'>and all other API keys attached to it.</span>
                         </DialogDescription>
                     </DialogHeader>
                     
