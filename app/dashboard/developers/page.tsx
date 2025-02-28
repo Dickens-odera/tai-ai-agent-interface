@@ -665,9 +665,9 @@ function Developers() {
                                 onInteractOutside={(e) => e.preventDefault()}
                                 >
                                 <DialogHeader>
-                                  <DialogTitle>Your New API Key</DialogTitle>
+                                  <DialogTitle>Copy Your New API Key</DialogTitle>
                                   <DialogDescription>
-                                    Copy this key and store it securely. It will only be shown once.
+                                    Copy this key and store it securely. For security reasons, it will only be shown once. This key is your gateway to the TaiAI SDK and API.
                                   </DialogDescription>
                                 </DialogHeader>
                                 <div className="mt-4">
