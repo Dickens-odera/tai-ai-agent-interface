@@ -135,18 +135,18 @@ model Project{
 }
 
 model ApiKey {
-  id        String   @id @default(uuid())
-  key       String   @unique
-  name      String?
-  userId    String
-  projectId String?
-  description String?
-  signingSecret String?
-  envorinment String?
-  //user      User     @relation(fields: [userId], references: [id])
-  createdAt DateTime @default(now())
-  expiresAt DateTime?
-  isActive  Boolean  @default(true)
+  id                        String                        @id @default(uuid())
+  key                       String                        @unique
+  name                      String?
+  userId                    String
+  projectId                 String?                       @map(name:"project_id")  
+  description               String?
+  signingSecret             String?                       @map(name:"signing_secret")  
+  environment               String?                       @map(name:"environment") 
+  //user                    User     @relation(fields: [userId], references: [id])
+  createdAt                 DateTime                      @default(now())
+  expiresAt                 DateTime?
+  isActive                  Boolean                       @default(true) @map(name:"is_active")
 }
 
 enum ApiRequestStatus {
