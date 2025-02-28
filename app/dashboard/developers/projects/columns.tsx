@@ -29,6 +29,8 @@ import { SidebarMenuAction } from '@/components/ui/sidebar'
 import { ArrowUpDown } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Checkbox } from "@/components/ui/checkbox"
+import moment from 'moment';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 export type ProjectProps = {
     id: string;
@@ -82,51 +84,64 @@ export const columns: ColumnDef<ProjectProps>[] = [
     {
         accessorKey: "isActive",
         header: ({ column }) => {
+          return (
+            <Button
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            >
+              Status
+              <ArrowUpDown className="ml-2 h-4 w-4" />
+            </Button>
+          );
+        },
+        cell: ({ row }) => {
+          const project = row.original;
+      
+          if (project.isActive === true) {
             return (
-              <Button
-                variant="ghost"
-                onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+              <Badge 
+                className="bg-green-100 text-green-800 border border-green-200 rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide uppercase transition-colors hover:bg-green-50"
               >
-                    Status
-                <ArrowUpDown className="ml-2 h-4 w-4" />
-              </Button>
-            )
-          },
-          cell: ({ row }) =>{
-            const project = row.original;
-    
-            if(project.isActive === true){
-                return (
-                    <>
-                        <Badge className="bg-green-600 text-black bg-opacity-50 uppercase hover:text-black hover:bg-green-600 hover:bg-opacity-50">
-                            Active
-                        </Badge>
-                    </>
-                )
-            }
-            return (
-                <>
-                <Badge variant="outline" className="bg-yellow-600 uppercase bg-opacity-50">
-                  Inactive
-                </Badge>
-                </>
-            )
+                Active
+              </Badge>
+            );
           }
+          return (
+            <Badge 
+              className="bg-yellow-100 text-yellow-800 border border-yellow-200 rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide uppercase transition-colors hover:bg-yellow-50"
+            >
+              Inactive
+            </Badge>
+          );
+        }
       },
-    {
-      accessorKey: "createdAt",
-      header: ({ column }) => {
-        return (
-          <Button
-            variant="ghost"
-            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-          >
-                Date Created
-            <ArrowUpDown className="ml-2 h-4 w-4" />
-          </Button>
-        )
+      {
+        accessorKey: "createdAt",
+        header: ({ column }) => {
+          return (
+            <Button
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            >
+              Date Created
+              <ArrowUpDown className="ml-2 h-4 w-4" />
+            </Button>
+          );
+        },
+        cell: ({ row }) => {
+          const date = row.getValue("createdAt") as Date;
+          const relativeTime = moment(date).fromNow(); // e.g., "10 minutes ago"
+          const fullDate = moment(date).format("MMM DD, YYYY, hh:mm A"); // e.g., "Feb 28, 2025, 05:01 AM"
+          return (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger className="cursor-default">{fullDate}</TooltipTrigger>
+                <TooltipContent>{relativeTime}</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          );
+        },
       },
-    },
     {
         id: "actions",
         cell: ({ row }) => {

@@ -33,6 +33,7 @@ import {
   } from "@/components/ui/dropdown-menu"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useGlobalContext } from '@/hooks/useGlobalContext';
+import { Search } from 'lucide-react';
 
 interface DataTableProps<TData, TValue> {
     columns: ColumnDef<TData, TValue>[]
@@ -126,21 +127,24 @@ export function DataTable<TData, TValue>({
 
 
     return (
-        <Card className='p-4'>
+        <Card className=''>
             <CardHeader>
                 <CardTitle>My Projects</CardTitle>
-                <CardDescription>A list of all your projects.</CardDescription>
+                <CardDescription>A list of all your projects, both active and archived.</CardDescription>
             </CardHeader>
             <CardContent>
             <div className="flex items-center py-4 gap-2 sm:gap-0">
-        <Input
-          placeholder="Filter by name..."
-          value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
-          onChange={(event) =>
-            table.getColumn("name")?.setFilterValue(event.target.value)
-          }
-          className="max-w-sm"
-        />
+            <div className="relative max-w-sm">
+            <Search className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+            <Input
+                placeholder="Search by name..."
+                value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
+                onChange={(event) =>
+                table.getColumn("name")?.setFilterValue(event.target.value)
+                }
+                className="pl-8 max-w-sm" // Added padding-left to prevent text overlap with icon
+            />
+            </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="ml-auto">

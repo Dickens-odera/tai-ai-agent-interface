@@ -108,7 +108,7 @@ export const getActiveProjectsByUserId = async(
     return await prisma.developerProject.findMany({
         where:{
             userId,
-            isActive: true
+            //isActive: true
         },
         orderBy: {
             createdAt: 'desc'
