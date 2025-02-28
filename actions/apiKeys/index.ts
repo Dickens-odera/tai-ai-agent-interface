@@ -48,6 +48,9 @@ export const getApiKeysByProjectId = async(
         where:{
             userId,
             projectId
+        },
+        orderBy: {
+            createdAt: 'desc'
         }
     })
 }

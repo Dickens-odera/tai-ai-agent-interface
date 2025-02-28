@@ -1,10 +1,10 @@
 "use client"
 
 import { getApiKeysByUserId } from "@/actions/apiKeys";
-import { getActiveProjectsByUserId } from "@/actions/projects";
+import { fethApiRequests, getActiveProjectsByUserId } from "@/actions/projects";
 import { getSubscriptionByUserId } from "@/actions/stripe";
 import { useAuth } from "@clerk/nextjs";
-import { ApiKey, DeveloperProject, StripeSubscription } from "@prisma/client";
+import { ApiKey, ApiRequest, DeveloperProject, StripeSubscription } from "@prisma/client";
 import * as React from 'react';
 import useSWR from 'swr';
 
@@ -16,14 +16,18 @@ interface GlobalContextProps {
     projects: boolean;
     subscription: boolean;
     developerKeys: boolean;
+    apiRequests:boolean;
   };
   totalProjects: number;
   totalDeveloperKeys: number;
+  totalApiRequests: number;
   developerProjects: DeveloperProject[];
   developerkeys: ApiKey[];
+  apiRequests: ApiRequest[];
   fetchProjects: () => Promise<void>;
   fetchSubscription: () => Promise<void>;
   fetchApiKeys: () => Promise<void>;
+  fetchApiRequests: () => Promise<void>;
 }
 
 const initialGlobalContextValues: GlobalContextProps = {
@@ -34,14 +38,18 @@ const initialGlobalContextValues: GlobalContextProps = {
     projects: false,
     subscription: false,
     developerKeys: false,
+    apiRequests: false,
   },
   totalProjects: 0,
   totalDeveloperKeys: 0,
+  totalApiRequests: 0,
   developerProjects: [],
   developerkeys: [],
+  apiRequests:[],
   fetchProjects: async () => {},
   fetchSubscription: async () => {},
-  fetchApiKeys: async() => {}
+  fetchApiKeys: async() => {},
+  fetchApiRequests: async() =>{},
 };
 
 export const GlobalContext = React.createContext<GlobalContextProps>(initialGlobalContextValues);
@@ -49,15 +57,17 @@ export const GlobalContext = React.createContext<GlobalContextProps>(initialGlob
 export const GlobalContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { userId } = useAuth();
   const [userPlan, setUserPlan] = React.useState<StripeSubscription | null>(null);
-  const [ developerkeys, setDeveloperKeys ] = React.useState<ApiKey[]>([])
+  const [developerkeys, setDeveloperKeys ] = React.useState<ApiKey[]>([])
+  const [apiRequests, setApiRequests ] = React.useState<ApiRequest[]>([])
+  const [developerProjects, setDeveloperProjects] = React.useState<DeveloperProject[]>([]);
 
   const [isPro, setIsPro] = React.useState<boolean>(false);
   const [isLoaded, setIsLoaded] = React.useState({
     projects: false,
     subscription: false,
-    developerKeys: false
+    developerKeys: false,
+    apiRequests: false,
   });
-  const [developerProjects, setDeveloperProjects] = React.useState<DeveloperProject[]>([]);
 
   const fetchProjects = React.useCallback(async () => {
     if (!userId) return;
@@ -95,6 +105,17 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
     }
   },[userId])
 
+  const fetchApiRequests = React.useCallback(async() =>{
+    if(!userId) return;
+    try{
+      const requests = await fethApiRequests();
+      setApiRequests(requests);
+      setIsLoaded(prev => ({ ...prev, apiRequests: true }));
+    }catch(error){
+      console.error("Error loading api requests:", error);
+    }
+  },[userId])
+
   React.useEffect(() => {
     if (userId && !isLoaded.projects) {
       fetchProjects();
@@ -106,6 +127,12 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
       fetchSubscription();
     }
   }, [userId, isLoaded.subscription, fetchSubscription]);
+
+  React.useEffect(() => {
+    if (userId && !isLoaded.apiRequests) {
+      fetchApiRequests();
+    }
+  }, [userId, isLoaded.apiRequests, fetchApiRequests]);
 
   React.useEffect(() => {
     if (userId && !isLoaded.developerKeys) {
@@ -127,6 +154,9 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
         fetchProjects,
         fetchSubscription,
         fetchApiKeys,
+        fetchApiRequests,
+        totalApiRequests: isLoaded.apiRequests ? apiRequests.length : 0,
+        apiRequests
       }}
     >
       {children}

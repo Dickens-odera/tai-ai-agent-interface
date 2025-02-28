@@ -3,9 +3,10 @@
 import { prisma } from "@/lib/prisma";
 import { DeveloperProjectSchema } from "@/schema";
 import { auth } from "@clerk/nextjs/server";
-import { DeveloperProject } from "@prisma/client";
+import { ApiKey, ApiRequest, DeveloperProject } from "@prisma/client";
 import { IResponse } from "@/lib/shared/interfaces"
 import * as z from 'zod';
+import { getApiKeysByUserId } from "../apiKeys";
 
 export const createProject = async(values:  z.infer<typeof DeveloperProjectSchema>) =>{
     let dataInfo: IResponse = {
@@ -203,4 +204,54 @@ export const unarchiveProject = async(
             isActive: true
         }
     })
+}
+
+export const fethApiRequests = async(): Promise<Array<ApiRequest> | []> =>{
+    const user = await auth();
+
+    if(!user || !user.userId){
+        throw new Error("Unauthorized");
+    }
+    
+    const apiKeys = await getApiKeysByUserId({ userId: user.userId as string });
+
+    if(apiKeys.length > 0){
+        const apiKeyIds = apiKeys.map(apiKey => apiKey.id);
+
+        return await prisma.apiRequest.findMany({
+            where:{
+                apiKeyId: {
+                    in: apiKeyIds
+                },
+            },
+            orderBy:{
+                requestTimestamp: 'desc'
+            }
+        })
+    }
+
+    return [];
+}
+
+export const getTotalAPIRequests = async(): Promise<number> =>{
+    const user = await auth();
+
+    if(!user || !user.userId){
+        throw new Error("Unauthorized");
+    }
+
+    const apiKeys = await getApiKeysByUserId({ userId: user.userId as string });
+
+    if(apiKeys.length > 0){
+        const apiKeyIds = apiKeys.map(apiKey => apiKey.id);
+        return await prisma.apiRequest.count({
+            where:{
+                apiKeyId: {
+                    in: apiKeyIds
+                }
+            }
+        })
+    }
+
+    return 0;
 }

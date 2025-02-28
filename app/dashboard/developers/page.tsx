@@ -60,7 +60,16 @@ function Developers() {
   const [newKeyModalOpen, setNewKeyModalOpen] = useState<boolean>(false)
   const [pubKey, setPubKey] = useState<string|null>(null)
 
-  const {isDataLoaded, totalProjects, fetchProjects, developerProjects, fetchApiKeys, totalDeveloperKeys } = useGlobalContext();
+  const {
+    isDataLoaded, 
+    totalProjects, 
+    fetchProjects, 
+    developerProjects, 
+    fetchApiKeys, 
+    fetchApiRequests,
+    totalDeveloperKeys,
+    totalApiRequests 
+  } = useGlobalContext();
 
   const form = useForm<z.infer<typeof DeveloperProjectSchema>>({
       resolver: zodResolver(DeveloperProjectSchema),
@@ -106,6 +115,7 @@ function Developers() {
             })
 
             await fetchProjects();
+            //await fetchApiKeys();
 
             setOpen(false);
           }
@@ -152,7 +162,7 @@ function Developers() {
               spread: 70,
               origin: { y: 0.6 },
             })
-            
+
             await fetchApiKeys();
           }
         }).catch((error: any) =>{
@@ -418,33 +428,8 @@ function Developers() {
                         </>
                       )
                     }
+
                     {
-                      !isDataLoaded.projects ? (
-                        <>
-                          <CardSkeletonShimmer />
-                        </>
-                      ):
-                      (
-                        <>
-                          <Card>
-                      <CardHeader className={`flex flex-row items-center justify-between space-y-0 pb-2`}>
-                        <CardTitle className={`text-sm font-medium ${!isDataLoaded ? "bg-muted animate-pulse" : ""}`}>
-                          Total API Requests
-                        </CardTitle>
-                        {/* <Users className="h-4 w-4 text-muted-foreground" /> */}
-                        <BarChart className="h-4 w-4 text-muted-foreground" />
-                      </CardHeader>
-                      <CardContent>
-                        <div className="text-2xl font-bold">0</div>
-                        <p className="text-xs text-muted-foreground">
-                          Cummulative number of requests
-                        </p>
-                      </CardContent>
-                    </Card>
-                        </>
-                      )
-                    }
-                                        {
                       !isDataLoaded.projects ? (
                         <>
                           <CardSkeletonShimmer />
@@ -464,6 +449,32 @@ function Developers() {
                         <div className="text-2xl font-bold">98%</div>
                         <p className="text-xs text-muted-foreground">
                           Average API Uptime
+                        </p>
+                      </CardContent>
+                    </Card>
+                        </>
+                      )
+                    }
+                    {
+                      !isDataLoaded.apiRequests ? (
+                        <>
+                          <CardSkeletonShimmer />
+                        </>
+                      ):
+                      (
+                        <>
+                          <Card>
+                      <CardHeader className={`flex flex-row items-center justify-between space-y-0 pb-2`}>
+                        <CardTitle className={`text-sm font-medium ${!isDataLoaded ? "bg-muted animate-pulse" : ""}`}>
+                          Total API Requests
+                        </CardTitle>
+                        {/* <Users className="h-4 w-4 text-muted-foreground" /> */}
+                        <BarChart className="h-4 w-4 text-muted-foreground" />
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-2xl font-bold">{totalApiRequests}</div>
+                        <p className="text-xs text-muted-foreground">
+                          Cummulative number of requests
                         </p>
                       </CardContent>
                     </Card>

@@ -20,6 +20,7 @@ model User {
   updatedAt       DateTime?     @updatedAt @db.Timestamptz(6)
   deletedAt       DateTime?     @db.Timestamptz(6)
   //chats           Chat[]        @relation
+  //apiKeys         ApiKey[]
 }
 
 //Subscriptions
@@ -143,7 +144,7 @@ model ApiKey {
   description               String?
   signingSecret             String?                       @map(name:"signing_secret")  
   environment               String?                       @map(name:"environment") 
-  //user                    User     @relation(fields: [userId], references: [id])
+  //user                      User                          @relation(fields: [userId], references: [id])
   createdAt                 DateTime                      @default(now())
   expiresAt                 DateTime?
   isActive                  Boolean                       @default(true) @map(name:"is_active")
