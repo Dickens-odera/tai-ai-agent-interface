@@ -2,7 +2,7 @@ import React from 'react'
 
 import { ColumnDef } from "@tanstack/react-table"
 import { DeveloperProject } from '@prisma/client'
-import { ArrowUpRightIcon, Copy, MoreHorizontal, MoreHorizontalIcon, ShareIcon, TrashIcon } from "lucide-react"
+import { Archive, ArrowUpRightIcon, Copy, MoreHorizontal, MoreHorizontalIcon, Settings, ShareIcon, TrashIcon } from "lucide-react"
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -59,7 +59,7 @@ import {
     DialogTrigger,
   } from "@/components/ui/dialog"
 import { DialogClose } from '@radix-ui/react-dialog';
-import { deleteProjectById } from '../../../../actions/projects';
+import { deleteProjectById, archiveProject, unarchiveProject } from '@/actions/projects';
 import { useGlobalContext } from '@/hooks/useGlobalContext';
 import { IconArrowBarToUp } from '@tabler/icons-react';
 
@@ -170,6 +170,9 @@ export const columns: ColumnDef<ProjectProps>[] = [
         cell: ({ row }) => {
           const project = row.original
           const [showDeleteDialog, setShowDeleteDialog] = React.useState(false);
+          const [showProjectArchiveDialog, setShowProjectArchiveDialog] = React.useState(false);
+          const [showProjectActivateDialog, setShowProjectActivateDialog] = React.useState(false);
+
           const { fetchProjects } = useGlobalContext()
         
           const handleDelete = async() => {
@@ -188,6 +191,40 @@ export const columns: ColumnDef<ProjectProps>[] = [
           });
           setShowDeleteDialog(false); 
         };
+
+        const handleArchiveProject = async() =>{
+          const archivePromise =  archiveProject({ projectId: project.id});
+          toast.promise(archivePromise, {
+            loading: 'Archiving project...',
+            success: async () => {
+
+              await fetchProjects();
+        
+              setShowProjectArchiveDialog(false);
+
+              return 'Project archived successfully.';
+            },
+            error: 'Failed to archive project.',
+          });
+          setShowProjectArchiveDialog(false); 
+        }
+
+        const handleActivateProject = async()=>{
+          const activateProjectPromise = unarchiveProject({ projectId: project.id})
+          toast.promise(activateProjectPromise,{
+            loading: 'Activating project...',
+            success: async () => {
+
+              await fetchProjects();
+        
+              setShowProjectActivateDialog(false);
+
+              return 'Project activated successfully.';
+            },
+            error: 'Failed to activate project.',
+          });
+          setShowProjectActivateDialog(false)
+        }
 
           return (
             <>
@@ -215,14 +252,36 @@ export const columns: ColumnDef<ProjectProps>[] = [
               <DropdownMenuItem>
               <ArrowUpRightIcon />
               <span>View</span>
-                          </DropdownMenuItem>
-                        <DropdownMenuItem
-                            className="cursor-pointer text-destructive focus:bg-destructive/15 focus:text-destructive dark:text-red-500"
-                            onClick={() => setShowDeleteDialog(true)}
-                          >
-                            <TrashIcon />
-                            <span>Delete</span>
-                        </DropdownMenuItem>
+              </DropdownMenuItem>
+              {
+                project.isActive && (
+                  <DropdownMenuItem
+                  className="cursor-pointer"
+                      onClick={() => setShowProjectArchiveDialog(true)}
+                    >
+                  <Archive  />
+                  <span>Archive</span>
+              </DropdownMenuItem>
+                )
+              }
+              {
+                !project.isActive && (
+                  <DropdownMenuItem
+                  className="cursor-pointer"
+                      onClick={() => setShowProjectActivateDialog(true)}
+                    >
+                  <Settings  />
+                  <span>Activate</span>
+              </DropdownMenuItem>
+                )
+              }
+              <DropdownMenuItem
+                  className="cursor-pointer text-destructive focus:bg-destructive/15 focus:text-destructive dark:text-red-500"
+                  onClick={() => setShowDeleteDialog(true)}
+              >
+                <TrashIcon />
+                <span>Delete</span>
+            </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
             <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
@@ -258,6 +317,86 @@ export const columns: ColumnDef<ProjectProps>[] = [
                                             className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
                                           >
                                             DELETE
+                                          </Button>
+                                        </div>
+                                      </div>
+                    </div>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={showProjectArchiveDialog} onOpenChange={setShowProjectArchiveDialog}>
+                <DialogContent
+                    className="sm:max-w-[300px]"
+                    onInteractOutside={(e) => e.preventDefault()}
+                >
+                    <div>
+                        <DialogHeader className='mb-2'>
+                        <DialogTitle>Are you absolutely sure?</DialogTitle>
+                        <DialogDescription>
+                          This action will deactivate this project and make it impossible to use any API Keys attached to it until when it is activated again.
+                        </DialogDescription>
+                    </DialogHeader>
+                    
+                    <div className="flex flex-row gap-2 justify-between items-center">
+                        <div></div>
+                                <div className="flex flex-row items-center justify-between gap-2">
+                                          <DialogClose asChild>
+                                            <Button 
+                                              type="button"
+                                              variant="secondary" 
+                                              className="rounded-md"
+                                              //disabled={isPending}
+                                              >
+                                               Cancel
+                                            </Button>
+                                          </DialogClose>
+                                          <Button 
+                                            type="submit"
+                                            //disabled={isPending} 
+                                            onClick={handleArchiveProject}
+                                            className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
+                                          >
+                                            Archive
+                                          </Button>
+                                        </div>
+                                      </div>
+                    </div>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={showProjectActivateDialog} onOpenChange={setShowProjectActivateDialog}>
+                <DialogContent
+                    className="sm:max-w-[300px]"
+                    onInteractOutside={(e) => e.preventDefault()}
+                >
+                    <div>
+                        <DialogHeader className='mb-2'>
+                        <DialogTitle>Confirm Action</DialogTitle>
+                        <DialogDescription>
+                          This action will activate the project and make it's API Keys accessible for use.
+                        </DialogDescription>
+                    </DialogHeader>
+                    
+                    <div className="flex flex-row gap-2 justify-between items-center">
+                        <div></div>
+                                <div className="flex flex-row items-center justify-between gap-2">
+                                          <DialogClose asChild>
+                                            <Button 
+                                              type="button"
+                                              variant="secondary" 
+                                              className="rounded-md"
+                                              //disabled={isPending}
+                                              >
+                                               Cancel
+                                            </Button>
+                                          </DialogClose>
+                                          <Button 
+                                            type="submit"
+                                            //disabled={isPending} 
+                                            onClick={handleActivateProject}
+                                            className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
+                                          >
+                                            Activate
                                           </Button>
                                         </div>
                                       </div>

@@ -69,9 +69,16 @@ export const createProject = async(values:  z.infer<typeof DeveloperProjectSchem
 
 export const archiveProject = async({ projectId }: { projectId: string }) =>{
     try{
+        const user = await auth();
+
+        if(!user || !user.userId){
+            throw new Error("Unauthorzied");
+        }
+
         const project = await prisma.developerProject.findUnique({
             where:{
-                id: projectId
+                id: projectId,
+                userId: user.userId as string
             }
         });
 
@@ -95,9 +102,16 @@ export const archiveProject = async({ projectId }: { projectId: string }) =>{
 export const getProjectById = async(
     { id }: { id: string}
 ): Promise<DeveloperProject | null> =>{
+    const user = await auth();
+
+    if(!user || !user.userId){
+        throw new Error("Unauthorzied");
+    }
+
     return await prisma.developerProject.findUnique({
         where:{
-            id
+            id,
+            userId: user.userId as string
         }
     })
 }
@@ -105,9 +119,15 @@ export const getProjectById = async(
 export const getActiveProjectsByUserId = async(
     { userId }: { userId: string}
 ): Promise<Array<DeveloperProject> | []> =>{
+    const user = await auth();
+
+    if(!user || !user.userId){
+        throw new Error("Unauthorzied");
+    }
+
     return await prisma.developerProject.findMany({
         where:{
-            userId,
+            userId: user.userId as string
             //isActive: true
         },
         orderBy: {
@@ -160,6 +180,27 @@ export const deleteProjectById = async(
     return await prisma.developerProject.delete({
         where:{
             id: projectId
+        }
+    })
+}
+
+export const unarchiveProject = async(
+    { projectId }: { projectId: string}
+): Promise<DeveloperProject | null> =>
+    {
+    const user = await auth();
+
+    if(!user || !user.userId){
+        throw new Error("Unauthorized");
+    }
+
+    return await prisma.developerProject.update({
+        where:{
+            id: projectId,
+            userId: user.userId as string
+        },
+        data:{
+            isActive: true
         }
     })
 }
