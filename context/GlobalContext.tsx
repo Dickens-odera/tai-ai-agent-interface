@@ -129,16 +129,16 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
   }, [userId, isLoaded.subscription, fetchSubscription]);
 
   React.useEffect(() => {
-    if (userId && !isLoaded.apiRequests) {
-      fetchApiRequests();
-    }
-  }, [userId, isLoaded.apiRequests, fetchApiRequests]);
-
-  React.useEffect(() => {
     if (userId && !isLoaded.developerKeys) {
       fetchApiKeys();
     }
   }, [userId, isLoaded.developerKeys, fetchApiKeys]);
+
+  React.useEffect(() => {
+    if (userId && !isLoaded.apiRequests) {
+      fetchApiRequests();
+    }
+  }, [userId, isLoaded.apiRequests, fetchApiRequests]);
 
   return (
     <GlobalContext.Provider 

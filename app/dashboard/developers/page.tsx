@@ -51,6 +51,7 @@ import CardSkeletonShimmer from "@/components/ui/dashboard/CardSkeletonShimmer"
 import { createApiKey } from "@/actions/apiKeys"
 import ProjectsList from "@/app/dashboard/developers/projects/project-list"
 import confetti from "canvas-confetti"
+import ApiKeyList from "./keys/page"
 
 function Developers() {      
   const [selectedTab, setSelectedTab] = useState("projects")
@@ -455,6 +456,33 @@ function Developers() {
                         </>
                       )
                     }
+                  {
+                    !isDataLoaded.developerKeys ? (
+                      <>
+                        <CardSkeletonShimmer />
+                      </>
+                    ):
+                    (
+                      <>
+                        <Card>
+                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">
+                              Total API Keys
+                            </CardTitle>
+                            {/* <CreditCard className="h-4 w-4 text-muted-foreground" /> */}
+                            <BarChart className="h-4 w-4 text-muted-foreground" />
+                          </CardHeader>
+                          <CardContent>
+                            <div className="text-2xl font-bold">{totalDeveloperKeys}</div>
+                            <p className="text-xs text-muted-foreground">
+                              Number of active API Keys
+                            </p>
+                          </CardContent>
+                      </Card>
+                      </>
+                    )
+                   }
+
                     {
                       !isDataLoaded.apiRequests ? (
                         <>
@@ -481,32 +509,7 @@ function Developers() {
                         </>
                       )
                     }
-                   {
-                    !isDataLoaded.developerKeys ? (
-                      <>
-                        <CardSkeletonShimmer />
-                      </>
-                    ):
-                    (
-                      <>
-                        <Card>
-                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">
-                              Total API Keys
-                            </CardTitle>
-                            {/* <CreditCard className="h-4 w-4 text-muted-foreground" /> */}
-                            <BarChart className="h-4 w-4 text-muted-foreground" />
-                          </CardHeader>
-                          <CardContent>
-                            <div className="text-2xl font-bold">{totalDeveloperKeys}</div>
-                            <p className="text-xs text-muted-foreground">
-                              Number of active API Keys
-                            </p>
-                          </CardContent>
-                      </Card>
-                      </>
-                    )
-                   }
+
                   </div>
                   <ProjectsList />
                 </div>
@@ -516,12 +519,23 @@ function Developers() {
 
               </TabsContent>
               <TabsContent value="keys">
-                <div className="mt-6 space-y-4 ">
-                <div className="flex flex-row items-center justify-between">
-                    <h3 className="text-lg font-medium">API Keys</h3>
-                    <Dialog open={openKeyModal} onOpenChange={setOpenKeyModal}>
+                {
+                   isDataLoaded.developerKeys && totalDeveloperKeys == 0 ? (
+                      <>
+                        <div className="mt-6 space-y-4 items-center justify-center content-center">
+                          <div className="flex flex-col items-center justify-between">
+                              <Search className="h-20 w-20 text-muted-foreground mb-2 animate-gradient-medium" />
+                                <h3 className="text-lg font-medium mb-2">
+                                  No API Keys
+                                </h3>
+                                <p className="text-center text-muted-foreground sm:max-w-2xl mb-4">
+                                    You have not created any API keys yet. In order to interact with the TaiAI API and SDK, get started by creating a new API key.
+                                </p>
+                                <Dialog open={openKeyModal} onOpenChange={setOpenKeyModal}>
                           <DialogTrigger asChild>
-                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Generate New Key</Button>
+                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">
+                              Generate New Key
+                            </Button>
                           </DialogTrigger>
                           <DialogContent 
                             className="sm:max-w-[425px] w-[90%] mx-auto rounded-md"
@@ -656,43 +670,200 @@ function Developers() {
                               </Form>
                           </DialogContent>
                         </Dialog>
-                        <Dialog open={newKeyModalOpen} onOpenChange={(open) => {
-                              setNewKeyModalOpen(open);
-                              if (!open) setPubKey(null);
-                            }}>
-                              <DialogContent 
-                                className="sm:max-w-[425px] w-[90%] mx-auto rounded-md"
-                                onInteractOutside={(e) => e.preventDefault()}
-                                >
-                                <DialogHeader>
-                                  <DialogTitle>Copy Your New API Key</DialogTitle>
-                                  <DialogDescription>
-                                    Copy this key and store it securely. For security reasons, it will only be shown once. This key is your gateway to the TaiAI SDK and API.
-                                  </DialogDescription>
-                                </DialogHeader>
-                                <div className="mt-4">
-                                  <div className="flex items-center space-x-2">
-                                    <Input defaultValue={pubKey || ""} readOnly className="font-mono" />
-                                    <Button onClick={handleCopyKey} variant="outline">
-                                      Copy
-                                    </Button>
-                                  </div>
-                                  <p className="mt-2 text-sm text-gray-500">
-                                    Make sure to save this key somewhere safe. You won’t see it again after closing this dialog.
-                                  </p>
-                                </div>
-                                <DialogClose asChild>
-                                  <Button className="mt-4 w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Close</Button>
-                                </DialogClose>
-                              </DialogContent>
-                            </Dialog>
-                  </div>
-                  <p>API Key metrics will be shown here.</p>
-                </div>
-              
+                          </div>
+                        </div>
+                      
+                      </>
+                   )
+                    :
+                    (
+                      <>
+                        <div className="mt-6 space-y-4 ">
+                          <div className="flex flex-row items-center justify-between">
+                          {
+                                isDataLoaded.developerKeys && (
+                                  <h3 className="text-lg font-medium">
+                                    Overview
+                                  </h3>
+                                )
+                              }
+                              <Dialog open={openKeyModal} onOpenChange={setOpenKeyModal}>
+                                    <DialogTrigger asChild>
+                                      <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">
+                                        Generate New Key
+                                      </Button>
+                                    </DialogTrigger>
+                                    <DialogContent 
+                                      className="sm:max-w-[425px] w-[90%] mx-auto rounded-md"
+                                      onInteractOutside={(e) => e.preventDefault()}
+                                      >
+                                      <DialogHeader className="items-start justify-start content-start">
+                                        <DialogTitle>Generate New Key</DialogTitle>
+                                        <DialogDescription className="items-start justify-start">
+                                          Create a new API Key to interact with TaiAI SDKs and API
+                                        </DialogDescription>
+                                      </DialogHeader>
+                                      <Form {...keyForm}>
+                                          <form className="" onSubmit={keyForm.handleSubmit(handleKeySubmission)}>
+                                              <div className="grid gap-4 py-4">
+                                                <div className="grid grid-cols-1 items-start justify-start gap-4">
+                                                <FormField
+                                                    control={keyForm.control}
+                                                    name="name"
+                                                    render={({ field }) => (
+                                                      <FormItem>
+                                                          <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                              Name
+                                                              <span className='text-red-600'>*</span>
+                                                          </FormLabel>
+                                                          <FormControl>
+                                                              <Input placeholder="Enter key name" {...field} />
+                                                          </FormControl>
+                                                          <FormMessage />
+                                                      </FormItem>
+                                                      )}
+                                                />
+
+                                                  <FormField
+                                                    control={keyForm.control}
+                                                    name="project_id"
+                                                    render={({ field }) => (
+                                                      <FormItem>
+                                                          <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                              Project 
+                                                              <span className='text-red-600'>*</span>
+                                                          </FormLabel>
+                                                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                                            <FormControl>
+                                                                <SelectTrigger>
+                                                                  <SelectValue placeholder="Select Project wrapper"/>
+                                                                </SelectTrigger>
+                                                            </FormControl>
+                                                            <SelectContent>
+                                                              <SelectGroup>
+                                                                <SelectLabel>My Projects</SelectLabel>
+                                                                  {
+                                                                      developerProjects.map((project, index) => (
+                                                                        <SelectItem key={project.id} value={project.id}>{ project.name }</SelectItem>
+                                                                      ))
+                                                                    }
+                                                              </SelectGroup>
+                                                            </SelectContent>
+                                                            <FormDescription>Select a project for managing this API key.</FormDescription>
+                                                                </Select>
+                                                          <FormMessage />
+                                                      </FormItem>
+                                                      )}
+                                                />
+
+                                                <FormField
+                                                    control={keyForm.control}
+                                                    name="environment"
+                                                    render={({ field }) => (
+                                                      <FormItem>
+                                                          <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                              Environment 
+                                                              <span className='text-red-600'>*</span>
+                                                          </FormLabel>
+                                                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                                          <FormControl>
+                                                            <SelectTrigger>
+                                                              <SelectValue placeholder="Select a verified email to display" />
+                                                            </SelectTrigger>
+                                                          </FormControl>
+                                                          <SelectContent>
+                                                            <SelectItem value="prod">Production</SelectItem>
+                                                            <SelectItem value="test">Test Environment</SelectItem>
+                                                          </SelectContent>
+                                                          <FormDescription>Specify if this key is to be used on production or test environment.</FormDescription>
+                                                        </Select>
+                                                          <FormMessage />
+                                                      </FormItem>
+                                                      )}
+                                                />
+
+                                                  <FormField
+                                                    control={keyForm.control}
+                                                    name="description"
+                                                    render={({ field }) => (
+                                                      <FormItem>
+                                                          <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                              Description
+                                                          </FormLabel>
+                                                          <FormControl>
+                                                              <Input placeholder="Enter key description" {...field} />
+                                                          </FormControl>
+                                                          <FormMessage />
+                                                      </FormItem>
+                                                      )}
+                                                />
+                                                </div>
+                                              
+                                                <div className="flex flex-row gap-2 justify-between items-center">
+                                                  <div></div>
+                                                  <div className="flex flex-row items-center justify-between gap-2">
+                                                    <DialogClose asChild>
+                                                      <Button 
+                                                        type="button"
+                                                        variant="secondary" 
+                                                        className="rounded-md"
+                                                        disabled={isPending}
+                                                        >
+                                                          Exit
+                                                      </Button>
+                                                    </DialogClose>
+                                                    <Button 
+                                                      type="submit"
+                                                      disabled={isPending} 
+                                                      className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
+                                                    >
+                                                      Create
+                                                    </Button>
+                                                  </div>
+                                                </div>
+                                          </div>
+                                          </form>
+                                        </Form>
+                                    </DialogContent>
+                                  </Dialog>
+                                  <Dialog open={newKeyModalOpen} onOpenChange={(open) => {
+                                        setNewKeyModalOpen(open);
+                                        if (!open) setPubKey(null);
+                                      }}>
+                                        <DialogContent 
+                                          className="sm:max-w-[425px] w-[90%] mx-auto rounded-md"
+                                          onInteractOutside={(e) => e.preventDefault()}
+                                          >
+                                          <DialogHeader>
+                                            <DialogTitle>Copy Your New API Key</DialogTitle>
+                                            <DialogDescription>
+                                              Copy this key and store it securely. For security reasons, it will only be shown once. This key is your gateway to the TaiAI SDK and API.
+                                            </DialogDescription>
+                                          </DialogHeader>
+                                          <div className="mt-4">
+                                            <div className="flex items-center space-x-2">
+                                              <Input defaultValue={pubKey || ""} readOnly className="font-mono" />
+                                              <Button onClick={handleCopyKey} variant="outline">
+                                                Copy
+                                              </Button>
+                                            </div>
+                                            <p className="mt-2 text-sm text-gray-500">
+                                              Make sure to save this key somewhere safe. You won’t see it again after closing this dialog.
+                                            </p>
+                                          </div>
+                                          <DialogClose asChild>
+                                            <Button className="mt-4 w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Close</Button>
+                                          </DialogClose>
+                                        </DialogContent>
+                                      </Dialog>
+                            </div>
+                            <ApiKeyList />
+                          </div>
+                      </>
+                    )
+                }
               </TabsContent>
             </Tabs>
-           
           </CardContent>
         </div>
         </div>

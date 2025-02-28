@@ -126,8 +126,6 @@ export function DataTable<TData, TValue>({
      },
     })
     
-
-
     return (
         <Card className=''>
             <CardHeader>
@@ -144,7 +142,7 @@ export function DataTable<TData, TValue>({
                 onChange={(event) =>
                 table.getColumn("name")?.setFilterValue(event.target.value)
                 }
-                className="pl-8 max-w-sm" // Added padding-left to prevent text overlap with icon
+                className="pl-8 max-w-sm"
             />
             </div>
         <DropdownMenu>

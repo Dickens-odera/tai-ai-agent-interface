@@ -1,0 +1,19 @@
+import { useGlobalContext } from '@/hooks/useGlobalContext';
+import React from 'react'
+import { ApiKeyShimmerLoader } from './key-datarable';
+import { columns } from './key-columns';
+import ApiKeysComponent from './api-keys';
+
+function ApiKeyList() {
+    const { developerkeys, isDataLoaded } = useGlobalContext();
+    
+    if(!isDataLoaded.developerKeys){
+        return <ApiKeyShimmerLoader />
+    }
+
+  return (
+    <ApiKeysComponent keys={developerkeys} columns={columns} />
+  )
+}
+
+export default ApiKeyList
