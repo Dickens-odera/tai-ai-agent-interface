@@ -4,12 +4,13 @@ import React from 'react'
 import { columns } from "./columns"
 import Projects from './projects'
 import { useGlobalContext } from '@/hooks/useGlobalContext'
+import { ProjectShimmerLoader } from './data-table'
 
 export default function ProjectList() {
     const { developerProjects, isDataLoaded } = useGlobalContext();
 
     if(!isDataLoaded.projects){
-        return <div>Loading...</div>
+        return <ProjectShimmerLoader />
     }
 
   return (

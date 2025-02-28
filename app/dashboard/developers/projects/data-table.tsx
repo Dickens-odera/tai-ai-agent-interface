@@ -32,12 +32,67 @@ import {
     DropdownMenuTrigger,
   } from "@/components/ui/dropdown-menu"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useGlobalContext } from '@/hooks/useGlobalContext';
 
 interface DataTableProps<TData, TValue> {
     columns: ColumnDef<TData, TValue>[]
     data: TData[]
   }
 
+export function ProjectShimmerLoader(){
+    return (
+        <>
+        <Card className='p-4'>
+        <CardHeader>
+            <div className="space-y-2">
+            {/* Title shimmer */}
+            <div className="h-6 w-1/4 rounded-md bg-gray-200 shimmer" />
+            {/* Description shimmer */}
+            <div className="h-4 w-1/3 rounded-md bg-gray-200 shimmer" />
+            </div>
+        </CardHeader>
+        <CardContent>
+            {/* Filter row shimmer */}
+            <div className="flex items-center py-4 gap-2">
+            <div className="h-6 w-1/4 rounded-md bg-gray-200 shimmer" />
+            <div className="h-6 w-24 rounded-md bg-gray-200 shimmer ml-auto" />
+            </div>
+
+            {/* Table shimmer */}
+            <div className="rounded-md border">
+            <div className="space-y-2 p-4">
+                {/* Table header shimmer */}
+                <div className="flex gap-2 justify-between items-center">
+                <div className="h-5 w-24 rounded-md bg-gray-200 shimmer" />
+                <div className="h-5 w-24 rounded-md bg-gray-200 shimmer" />
+                <div className="h-5 w-24 rounded-md bg-gray-200 shimmer" />
+                <div className="h-5 w-24 rounded-md bg-gray-200 shimmer" />
+                <div className="h-5 w-24 rounded-md bg-gray-200 shimmer" />
+                </div>
+                
+                {/* Table rows shimmer */}
+                {[...Array(5)].map((_, index) => (
+                <div key={index} className="flex gap-2 justify-between">
+                    <div className="h-10 w-1/4 rounded-md bg-gray-200 shimmer" />
+                    <div className="h-10 w-1/4 rounded-md bg-gray-200 shimmer" />
+                    <div className="h-10 w-1/4 rounded-md bg-gray-200 shimmer" />
+                    <div className="h-10 w-1/4 rounded-md bg-gray-200 shimmer" />
+                    <div className="h-4 w-6 rounded-md bg-gray-200 shimmer" />
+                </div>
+                ))}
+            </div>
+            </div>
+
+            {/* Pagination shimmer */}
+            <div className="flex items-center justify-end space-x-2 py-4">
+            <div className="h-8 w-20 rounded-md bg-gray-200 shimmer" />
+            <div className="h-8 w-20 rounded-md bg-gray-200 shimmer" />
+            </div>
+        </CardContent>
+        </Card>
+        </>
+    )
+}
 
 export function DataTable<TData, TValue>({
     columns,
@@ -47,6 +102,7 @@ export function DataTable<TData, TValue>({
     const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
     const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({})
     const [rowSelection, setRowSelection] = React.useState({})
+    const { isDataLoaded } = useGlobalContext()
 
     const table = useReactTable({
       data,
@@ -66,7 +122,9 @@ export function DataTable<TData, TValue>({
         rowSelection,
      },
     })
-   
+    
+
+
     return (
         <Card className='p-4'>
             <CardHeader>
