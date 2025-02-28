@@ -49,6 +49,7 @@ import { toast } from 'sonner'
 import { useGlobalContext } from "@/hooks/useGlobalContext"
 import CardSkeletonShimmer from "@/components/ui/dashboard/CardSkeletonShimmer"
 import { createApiKey } from "@/actions/apiKeys"
+import ProjectsList from "@/app/dashboard/developers/projects/project-list"
 
 function Developers() {      
   const [selectedTab, setSelectedTab] = useState("projects")
@@ -180,10 +181,12 @@ function Developers() {
               <TabsContent value="projects">
                 <div className="mt-6 space-y-4">
                   <div className="flex flex-row items-center justify-between">
-                    <h3 className="text-lg font-medium">Projects</h3>
+                    <h3 className="text-lg font-medium">Overview</h3>
                         <Dialog open={open} onOpenChange={setOpen}>
                           <DialogTrigger asChild>
-                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Create New Project</Button>
+                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">
+                              Create Project
+                            </Button>
                           </DialogTrigger>
                           <DialogContent 
                             className="sm:max-w-[425px]"
@@ -260,8 +263,9 @@ function Developers() {
                               </Form>
                           </DialogContent>
                         </Dialog>
+                      
                   </div>
-                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-10">
                     
                     {
                       !isDataLoaded.projects ? (
@@ -330,6 +334,7 @@ function Developers() {
                     )
                    }
                   </div>
+                  <ProjectsList />
                 </div>
               </TabsContent>
               <TabsContent value="keys">
@@ -509,6 +514,7 @@ function Developers() {
               
               </TabsContent>
             </Tabs>
+           
           </CardContent>
         </div>
         </div>
