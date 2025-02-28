@@ -50,6 +50,7 @@ import { useGlobalContext } from "@/hooks/useGlobalContext"
 import CardSkeletonShimmer from "@/components/ui/dashboard/CardSkeletonShimmer"
 import { createApiKey } from "@/actions/apiKeys"
 import ProjectsList from "@/app/dashboard/developers/projects/project-list"
+import confetti from "canvas-confetti"
 
 function Developers() {      
   const [selectedTab, setSelectedTab] = useState("projects")
@@ -97,6 +98,12 @@ function Developers() {
             toast.success(data?.data.success, {
               className: "bg-green-600 text-white"
             })
+            
+            confetti({
+              particleCount: 100,
+              spread: 70,
+              origin: { y: 0.6 },
+            })
 
             await fetchProjects();
 
@@ -139,6 +146,12 @@ function Developers() {
             setPubKey(pub_key as string)
             setNewKeyModalOpen(true)
             setOpenKeyModal(false);
+            
+            confetti({
+              particleCount: 100,
+              spread: 70,
+              origin: { y: 0.6 },
+            })
             
             await fetchApiKeys();
           }
