@@ -185,9 +185,11 @@ function Developers() {
                           <div className="mt-6 space-y-4 items-center justify-center content-center">
                             <div className="flex flex-col items-center justify-between">
                               <Search className="h-20 w-20 text-muted-foreground mb-2 animate-gradient-medium" />
-                              <h3 className="text-lg font-medium mb-2">No Projects</h3>
+                              <h3 className="text-lg font-medium mb-2">
+                                No Projects
+                              </h3>
                               <p className="text-center text-muted-foreground sm:max-w-2xl">
-                                You do not have any projects yet. In order to generate API Keys for the TaiAI API and SDK, you need to first create a project.
+                                You do not have any projects yet. In order to generate API Keys for the TaiAI API and SDK, get started by first creating a project wrapper for your keys.
                               </p>
                               <Dialog open={open} onOpenChange={setOpen}>
                               <DialogTrigger asChild>
