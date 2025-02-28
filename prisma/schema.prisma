@@ -141,6 +141,8 @@ model ApiKey {
   userId    String
   projectId String?
   description String?
+  signingSecret String?
+  envorinment String?
   //user      User     @relation(fields: [userId], references: [id])
   createdAt DateTime @default(now())
   expiresAt DateTime?
