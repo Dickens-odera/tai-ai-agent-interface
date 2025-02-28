@@ -170,7 +170,7 @@ function Developers() {
             <div className="w-full">
           <CardHeader>
             <CardTitle>Developers</CardTitle>
-            <CardDescription>Manage projects and API Keys</CardDescription>
+            <CardDescription>Manage projects and API Keys for AI inferencing with TaiAI.</CardDescription>
           </CardHeader>
           <CardContent>
             <Tabs defaultValue={selectedTab} onValueChange={setSelectedTab} className="w-full">

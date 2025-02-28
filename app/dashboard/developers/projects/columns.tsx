@@ -31,7 +31,17 @@ import { Badge } from "@/components/ui/badge"
 import { Checkbox } from "@/components/ui/checkbox"
 import moment from 'moment';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-
+import { toast } from 'sonner';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+  } from '@/components/ui/alert-dialog';
 export type ProjectProps = {
     id: string;
     name: string;
@@ -39,6 +49,18 @@ export type ProjectProps = {
     isActive: boolean;
     createdAt: Date
 }
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+  } from "@/components/ui/dialog"
+import { DialogClose } from '@radix-ui/react-dialog';
+import { deleteProjectById } from '../../../../actions/projects';
+import { useGlobalContext } from '@/hooks/useGlobalContext';
 
 export const columns: ColumnDef<ProjectProps>[] = [
     // {
@@ -146,9 +168,29 @@ export const columns: ColumnDef<ProjectProps>[] = [
         id: "actions",
         cell: ({ row }) => {
           const project = row.original
-     
+          const [showDeleteDialog, setShowDeleteDialog] = React.useState(false);
+          const { fetchProjects } = useGlobalContext()
+        
+          const handleDelete = async() => {
+             const deletePromise = deleteProjectById({projectId: project.id});
+                    
+          toast.promise(deletePromise, {
+            loading: 'Deleting project...',
+            success: async () => {
+              await fetchProjects();
+        
+              setShowDeleteDialog(false);
+
+              return 'Project deleted successfully.';
+            },
+            error: 'Failed to delete project.',
+          });
+          setShowDeleteDialog(false); 
+        };
+
           return (
-            <DropdownMenu>
+            <>
+          <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="h-8 w-8 p-0">
                 <span className="sr-only">Open menu</span>
@@ -158,7 +200,12 @@ export const columns: ColumnDef<ProjectProps>[] = [
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
               <DropdownMenuItem
-                onClick={() => navigator.clipboard.writeText(project.id)}
+                onClick={() => {
+                    navigator.clipboard.writeText(project.id)
+                    toast.success("Project ID copied successfully!", {
+                        className:"text-white bg-green-500"
+                    })
+                }}
               >
                 Copy Project ID
               </DropdownMenuItem>
@@ -169,15 +216,55 @@ export const columns: ColumnDef<ProjectProps>[] = [
                               <span>View</span>
                             </DropdownMenuSubTrigger>
                           </DropdownMenuSub>
-              <DropdownMenuItem
+                        <DropdownMenuItem
                             className="cursor-pointer text-destructive focus:bg-destructive/15 focus:text-destructive dark:text-red-500"
-                            //onSelect={() => onDelete(chat.id)}
+                            onClick={() => setShowDeleteDialog(true)}
                           >
                             <TrashIcon />
                             <span>Delete</span>
-                          </DropdownMenuItem>
+                        </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+            <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+                <DialogContent
+                    className="sm:max-w-[300px]"
+                    onInteractOutside={(e) => e.preventDefault()}
+                >
+                    <div>
+                        <DialogHeader className='mb-2'>
+                        <DialogTitle>Are you absolutely sure?</DialogTitle>
+                        <DialogDescription>
+                            This action cannot be undone. This will permanently delete this project.
+                        </DialogDescription>
+                    </DialogHeader>
+                    
+                    <div className="flex flex-row gap-2 justify-between items-center">
+                        <div></div>
+                                <div className="flex flex-row items-center justify-between gap-2">
+                                          <DialogClose asChild>
+                                            <Button 
+                                              type="button"
+                                              variant="secondary" 
+                                              className="rounded-md"
+                                              //disabled={isPending}
+                                              >
+                                               Cancel
+                                            </Button>
+                                          </DialogClose>
+                                          <Button 
+                                            type="submit"
+                                            //disabled={isPending} 
+                                            onClick={handleDelete}
+                                            className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
+                                          >
+                                            DELETE
+                                          </Button>
+                                        </div>
+                                      </div>
+                    </div>
+                </DialogContent>
+            </Dialog>
+    </>
           )
         },
       },

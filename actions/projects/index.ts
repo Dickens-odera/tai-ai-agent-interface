@@ -129,3 +129,11 @@ export const getArchivedProjectsByUserId = async(
         }
     })
 }
+
+export const deleteProjectById = async({ projectId }: { projectId: string}) =>{
+    return await prisma.developerProject.delete({
+        where:{
+            id: projectId
+        }
+    })
+}
