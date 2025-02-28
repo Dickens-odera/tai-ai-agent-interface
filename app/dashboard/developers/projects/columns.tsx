@@ -2,7 +2,7 @@ import React from 'react'
 
 import { ColumnDef } from "@tanstack/react-table"
 import { DeveloperProject } from '@prisma/client'
-import { MoreHorizontal, MoreHorizontalIcon, ShareIcon, TrashIcon } from "lucide-react"
+import { ArrowUpRightIcon, Copy, MoreHorizontal, MoreHorizontalIcon, ShareIcon, TrashIcon } from "lucide-react"
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -61,6 +61,7 @@ import {
 import { DialogClose } from '@radix-ui/react-dialog';
 import { deleteProjectById } from '../../../../actions/projects';
 import { useGlobalContext } from '@/hooks/useGlobalContext';
+import { IconArrowBarToUp } from '@tabler/icons-react';
 
 export const columns: ColumnDef<ProjectProps>[] = [
     // {
@@ -207,15 +208,14 @@ export const columns: ColumnDef<ProjectProps>[] = [
                     })
                 }}
               >
-                Copy Project ID
+                <Copy />
+                <span>Copy ID</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuSub>
-                            <DropdownMenuSubTrigger className="cursor-pointer">
-                              <ShareIcon />
-                              <span>View</span>
-                            </DropdownMenuSubTrigger>
-                          </DropdownMenuSub>
+              <DropdownMenuItem>
+              <ArrowUpRightIcon />
+              <span>View</span>
+                          </DropdownMenuItem>
                         <DropdownMenuItem
                             className="cursor-pointer text-destructive focus:bg-destructive/15 focus:text-destructive dark:text-red-500"
                             onClick={() => setShowDeleteDialog(true)}
