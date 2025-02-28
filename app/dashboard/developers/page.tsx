@@ -51,7 +51,7 @@ import CardSkeletonShimmer from "@/components/ui/dashboard/CardSkeletonShimmer"
 import { createApiKey } from "@/actions/apiKeys"
 import ProjectsList from "@/app/dashboard/developers/projects/project-list"
 import confetti from "canvas-confetti"
-import ApiKeyList from "./keys/page"
+import ApiKeyList from "./keys/key-list"
 
 function Developers() {      
   const [selectedTab, setSelectedTab] = useState("projects")
