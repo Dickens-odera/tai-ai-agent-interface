@@ -371,7 +371,7 @@ export const columns: ColumnDef<ProjectProps>[] = [
                 >
                     <div>
                         <DialogHeader className='mb-2'>
-                        <DialogTitle>Confirm Action</DialogTitle>
+                        <DialogTitle>Confirm Project Activation</DialogTitle>
                         <DialogDescription>
                           This action will activate the project and make it's API Keys accessible for use.
                         </DialogDescription>

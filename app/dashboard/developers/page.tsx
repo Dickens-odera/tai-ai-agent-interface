@@ -4,7 +4,7 @@ import { startTransition, useState, useTransition } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { CreditCard, BarChart, Users, CheckIcon, ArrowRight, Copy } from "lucide-react"
+import { CreditCard, BarChart, Users, CheckIcon, ArrowRight, Copy, Search } from "lucide-react"
 import { subscriptionPlans } from "@/lib/constants"
 import { IStripeCheckoutTransactionParams, ISubscriptionPlan } from "@/lib/shared/interfaces"
 import { cn } from "@/lib/utils"
@@ -179,15 +179,129 @@ function Developers() {
                 <TabsTrigger className="tabs-trigger-btn" value="keys">API Keys</TabsTrigger>
               </TabsList>
               <TabsContent value="projects">
+              {
+                  isDataLoaded.projects && totalProjects == 0 ? (
+                        <>
+                          <div className="mt-6 space-y-4 items-center justify-center content-center">
+                            <div className="flex flex-col items-center justify-between">
+                              <Search className="h-20 w-20 text-muted-foreground mb-2 animate-gradient-medium" />
+                              <h3 className="text-lg font-medium mb-2">No Projects</h3>
+                              <p className="text-center text-muted-foreground sm:max-w-2xl">
+                                You do not have any projects yet. In order to generate API Keys for the TaiAI API and SDK, you need to first create a project.
+                              </p>
+                              <Dialog open={open} onOpenChange={setOpen}>
+                              <DialogTrigger asChild>
+                                <Button 
+                                  variant="outline" 
+                                  className="mt-3 rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
+                                  >
+                                    Create Project
+                                </Button>
+                              </DialogTrigger>
+                              <DialogContent 
+                                className="sm:max-w-[425px] w-[90%] mx-auto rounded-md"
+                                onInteractOutside={(e) => e.preventDefault()}
+                                >
+                                <DialogHeader className="items-start justify-start content-start">
+                                  <DialogTitle>Create New Project</DialogTitle>
+                                  <DialogDescription className="items-start justify-start">
+                                    Create a new project to better organize your API Keys and collaborate with team members.
+                                  </DialogDescription>
+                                </DialogHeader>
+                                <Form {...form}>
+                                    <form className="" onSubmit={form.handleSubmit(handleSubmit)}>
+                                        <div className="grid gap-4 py-4">
+                                          <div className="grid grid-cols-1 items-start justify-start gap-4">
+                                          <FormField
+                                              control={form.control}
+                                              name="name"
+                                              render={({ field }) => (
+                                                <FormItem>
+                                                    <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                        Name
+                                                        <span className='text-red-600'>*</span>
+                                                    </FormLabel>
+                                                    <FormControl>
+                                                        <Input placeholder="Enter project name" {...field} />
+                                                    </FormControl>
+                                                    <FormMessage />
+                                                </FormItem>
+                                                )}
+                                          />
+
+                                            <FormField
+                                              control={form.control}
+                                              name="description"
+                                              render={({ field }) => (
+                                                <FormItem>
+                                                    <FormLabel className='flex flex-row items-start gap-1 justify-start'>
+                                                        Description
+                                                    </FormLabel>
+                                                    <FormControl>
+                                                        <Input placeholder="Enter project description" {...field} />
+                                                    </FormControl>
+                                                    <FormMessage />
+                                                </FormItem>
+                                                )}
+                                          />
+                                          </div>
+                                        
+                                          <div className="flex flex-row gap-2 justify-between items-center">
+                                            <div></div>
+                                            <div className="flex flex-row items-center justify-between gap-2">
+                                              <DialogClose asChild>
+                                                <Button 
+                                                  type="button"
+                                                  variant="secondary" 
+                                                  className="rounded-md"
+                                                  disabled={isPending}
+                                                  >
+                                                    Exit
+                                                </Button>
+                                              </DialogClose>
+                                              <Button 
+                                                type="submit"
+                                                disabled={isPending} 
+                                                className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
+                                              >
+                                                Create
+                                              </Button>
+                                            </div>
+                                          </div>
+                                    </div>
+                                    </form>
+                                  </Form>
+                              </DialogContent>
+                        </Dialog>
+                            </div>
+                          </div>
+                        </>
+                      )
+                      :
+                      (
+                        <>
                 <div className="mt-6 space-y-4">
                   <div className="flex flex-row items-center justify-between">
-                    <h3 className="text-lg font-medium">Overview</h3>
+                    {
+                      isDataLoaded.projects && (
+                        <h3 className="text-lg font-medium">
+                          Overview
+                        </h3>
+                      )
+                    }
                         <Dialog open={open} onOpenChange={setOpen}>
-                          <DialogTrigger asChild>
-                            <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">
-                              Create Project
-                            </Button>
-                          </DialogTrigger>
+                          {
+                            isDataLoaded.projects && (
+                              <DialogTrigger asChild>
+                                <Button 
+                                  variant="outline" 
+                                  className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
+                                  >
+                                    Create Project
+                                </Button>
+                              </DialogTrigger>
+                            )
+                          }
                           <DialogContent 
                             className="sm:max-w-[425px]"
                             onInteractOutside={(e) => e.preventDefault()}
@@ -265,7 +379,7 @@ function Developers() {
                         </Dialog>
                       
                   </div>
-                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-10">
+                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-10">
                     
                     {
                       !isDataLoaded.projects ? (
@@ -299,13 +413,43 @@ function Developers() {
                         <>
                           <Card>
                       <CardHeader className={`flex flex-row items-center justify-between space-y-0 pb-2`}>
-                        <CardTitle className={`text-sm font-medium ${!isDataLoaded ? "bg-muted animate-pulse" : ""}`}>Total API Requests</CardTitle>
+                        <CardTitle className={`text-sm font-medium ${!isDataLoaded ? "bg-muted animate-pulse" : ""}`}>
+                          Total API Requests
+                        </CardTitle>
                         {/* <Users className="h-4 w-4 text-muted-foreground" /> */}
                         <BarChart className="h-4 w-4 text-muted-foreground" />
                       </CardHeader>
                       <CardContent>
                         <div className="text-2xl font-bold">0</div>
-                        <p className="text-xs text-muted-foreground">Cummulative number of requests</p>
+                        <p className="text-xs text-muted-foreground">
+                          Cummulative number of requests
+                        </p>
+                      </CardContent>
+                    </Card>
+                        </>
+                      )
+                    }
+                                        {
+                      !isDataLoaded.projects ? (
+                        <>
+                          <CardSkeletonShimmer />
+                        </>
+                      ):
+                      (
+                        <>
+                          <Card>
+                      <CardHeader className={`flex flex-row items-center justify-between space-y-0 pb-2`}>
+                        <CardTitle className={`text-sm font-medium ${!isDataLoaded ? "bg-muted animate-pulse" : ""}`}>
+                          API Uptime
+                        </CardTitle>
+                        {/* <Users className="h-4 w-4 text-muted-foreground" /> */}
+                        <BarChart className="h-4 w-4 text-muted-foreground" />
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-2xl font-bold">98%</div>
+                        <p className="text-xs text-muted-foreground">
+                          Average API Uptime
+                        </p>
                       </CardContent>
                     </Card>
                         </>
@@ -321,13 +465,17 @@ function Developers() {
                       <>
                         <Card>
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Total API Keys</CardTitle>
+                            <CardTitle className="text-sm font-medium">
+                              Total API Keys
+                            </CardTitle>
                             {/* <CreditCard className="h-4 w-4 text-muted-foreground" /> */}
                             <BarChart className="h-4 w-4 text-muted-foreground" />
                           </CardHeader>
                           <CardContent>
                             <div className="text-2xl font-bold">{totalDeveloperKeys}</div>
-                            <p className="text-xs text-muted-foreground">Number of active API Keys</p>
+                            <p className="text-xs text-muted-foreground">
+                              Number of active API Keys
+                            </p>
                           </CardContent>
                       </Card>
                       </>
@@ -336,6 +484,10 @@ function Developers() {
                   </div>
                   <ProjectsList />
                 </div>
+                        </>
+                      )
+                    }
+
               </TabsContent>
               <TabsContent value="keys">
                 <div className="mt-6 space-y-4 ">
@@ -346,7 +498,7 @@ function Developers() {
                             <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">Generate New Key</Button>
                           </DialogTrigger>
                           <DialogContent 
-                            className="sm:max-w-[425px]"
+                            className="sm:max-w-[425px] w-[90%] mx-auto rounded-md"
                             onInteractOutside={(e) => e.preventDefault()}
                             >
                             <DialogHeader className="items-start justify-start content-start">
@@ -483,7 +635,7 @@ function Developers() {
                               if (!open) setPubKey(null);
                             }}>
                               <DialogContent 
-                                className="sm:max-w-[425px]"
+                                className="sm:max-w-[425px] w-[90%] mx-auto rounded-md"
                                 onInteractOutside={(e) => e.preventDefault()}
                                 >
                                 <DialogHeader>
