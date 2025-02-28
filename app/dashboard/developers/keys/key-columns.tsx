@@ -373,7 +373,7 @@ export const columns: ColumnDef<KeyProps>[] = [
                         <DialogHeader className='mb-2'>
                         <DialogTitle>Are you absolutely sure?</DialogTitle>
                         <DialogDescription>
-                          This action will deactivate this project and make it impossible to use any API Keys attached to it until when it is activated again.
+                          This action will deactivate this API Key and make it impossible to use on SDK and API calls.
                         </DialogDescription>
                     </DialogHeader>
                     
