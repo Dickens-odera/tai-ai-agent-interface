@@ -135,3 +135,33 @@ export const createApiKey = async(
         return { data: dataInfo }
     }
 }
+
+export const deleteApiKey = async({ id }: { id: string }) =>{
+    return await prisma.apiKey.delete({
+        where:{
+            id
+        }
+    })
+}
+
+export const archiveApiKey = async({id}: { id: string}) =>{
+    return await prisma.apiKey.update({
+        where:{
+            id
+        },
+        data:{
+            isActive: false
+        }
+    })
+}
+
+export const unarchiveApiKey = async({id}: { id: string}) =>{
+    return await prisma.apiKey.update({
+        where:{
+            id
+        },
+        data:{
+            isActive: true
+        }
+    })
+}

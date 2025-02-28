@@ -64,6 +64,7 @@ import { DialogClose } from '@radix-ui/react-dialog';
 import { deleteProjectById, archiveProject, unarchiveProject } from '@/actions/projects';
 import { useGlobalContext } from '@/hooks/useGlobalContext';
 import { IconArrowBarToUp } from '@tabler/icons-react';
+import { archiveApiKey, deleteApiKey, unarchiveApiKey } from '@/actions/apiKeys';
 
 export const columns: ColumnDef<KeyProps>[] = [
     // {
@@ -205,37 +206,37 @@ export const columns: ColumnDef<KeyProps>[] = [
     {
         id: "actions",
         cell: ({ row }) => {
-          const project = row.original
+          const key = row.original
           const [showDeleteDialog, setShowDeleteDialog] = React.useState(false);
           const [showProjectArchiveDialog, setShowProjectArchiveDialog] = React.useState(false);
           const [showKeyActivateDialog, setShowKeyActivateDialog] = React.useState(false);
 
-          const { fetchProjects } = useGlobalContext()
+          const { fetchApiKeys } = useGlobalContext()
         
           const handleDelete = async() => {
-             const deletePromise = deleteProjectById({projectId: project.id});
+             const deletePromise = deleteApiKey({id: key.id});
                     
           toast.promise(deletePromise, {
             loading: 'Deleting API Key...',
             success: async () => {
-              await fetchProjects();
+              await fetchApiKeys();
         
               setShowDeleteDialog(false);
 
-              return 'Project deleted successfully.';
+              return 'API Key deleted successfully.';
             },
-            error: 'Failed to delete project.',
+            error: 'Failed to delete API Key.',
           });
           setShowDeleteDialog(false); 
         };
 
         const handleArchiveKey = async() =>{
-          const archivePromise =  archiveProject({ projectId: project.id});
-          toast.promise(archivePromise, {
+          const archiveKeyPromise =  archiveApiKey({ id: key.id});
+          toast.promise(archiveKeyPromise, {
             loading: 'Archiving API Key...',
             success: async () => {
 
-              await fetchProjects();
+              await fetchApiKeys();
         
               setShowProjectArchiveDialog(false);
 
@@ -247,12 +248,12 @@ export const columns: ColumnDef<KeyProps>[] = [
         }
 
         const handleActivateApiKey = async()=>{
-          const activateProjectPromise = unarchiveProject({ projectId: project.id})
-          toast.promise(activateProjectPromise,{
+          const activateKeyPromise = unarchiveApiKey({ id: key.id})
+          toast.promise(activateKeyPromise,{
             loading: 'Activating API Key...',
             success: async () => {
 
-              await fetchProjects();
+              await fetchApiKeys();
         
               setShowKeyActivateDialog(false);
 
@@ -276,8 +277,8 @@ export const columns: ColumnDef<KeyProps>[] = [
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={() => {
-                    navigator.clipboard.writeText(project.id)
-                    toast.success("Project ID copied successfully!", {
+                    navigator.clipboard.writeText(key.id)
+                    toast.success("Api Key ID copied successfully!", {
                         className:"text-white bg-green-500"
                     })
                 }}
@@ -291,7 +292,7 @@ export const columns: ColumnDef<KeyProps>[] = [
               <span>View</span>
               </DropdownMenuItem>
               {
-                project.isActive && (
+                key.isActive && (
                   <DropdownMenuItem
                   className="cursor-pointer"
                       onClick={() => setShowProjectArchiveDialog(true)}
@@ -302,7 +303,7 @@ export const columns: ColumnDef<KeyProps>[] = [
                 )
               }
               {
-                !project.isActive && (
+                !key.isActive && (
                   <DropdownMenuItem
                   className="cursor-pointer"
                       onClick={() => setShowKeyActivateDialog(true)}
@@ -328,7 +329,9 @@ export const columns: ColumnDef<KeyProps>[] = [
                 >
                     <div>
                         <DialogHeader className='mb-2'>
-                        <DialogTitle>Confirm Api Key Deletion</DialogTitle>
+                        <DialogTitle>
+                            Confirm API Key Deletion
+                        </DialogTitle>
                         <DialogDescription>
                             This action cannot be undone. <span className='font-bold'>This will permanently delete this API Key </span> and affect any existing SDK setup.
                         </DialogDescription>
