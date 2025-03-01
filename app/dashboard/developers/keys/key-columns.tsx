@@ -150,7 +150,7 @@ export const columns: ColumnDef<KeyProps>[] = [
               variant="ghost"
               onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             >
-              Ennvironment
+              Environment
               <ArrowUpDown className="ml-2 h-4 w-4" />
             </Button>
           );
