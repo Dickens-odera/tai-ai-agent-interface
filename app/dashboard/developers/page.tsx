@@ -688,11 +688,17 @@ function Developers() {
                                 )
                               }
                               <Dialog open={openKeyModal} onOpenChange={setOpenKeyModal}>
-                                    <DialogTrigger asChild>
-                                      <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">
-                                        Generate New Key
-                                      </Button>
-                                    </DialogTrigger>
+                                    {
+                                      isDataLoaded.developerKeys && (
+                                        <>
+                                          <DialogTrigger asChild>
+                                              <Button variant="outline" className="rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white">
+                                                  Generate New Key
+                                              </Button>
+                                          </DialogTrigger>
+                                        </>
+                                      )
+                                    }
                                     <DialogContent 
                                       className="sm:max-w-[425px] w-[90%] mx-auto rounded-md"
                                       onInteractOutside={(e) => e.preventDefault()}
