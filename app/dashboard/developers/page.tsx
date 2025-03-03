@@ -329,7 +329,7 @@ function Developers() {
                             )
                           }
                           <DialogContent 
-                            className="sm:max-w-[425px]"
+                            className="sm:max-w-[425px] w-[90%] mx-auto rounded-md"
                             onInteractOutside={(e) => e.preventDefault()}
                             >
                             <DialogHeader className="items-start justify-start content-start">
