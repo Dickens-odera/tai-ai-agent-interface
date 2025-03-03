@@ -261,12 +261,20 @@ export async function POST(req: Request) {
                 //MA_200
 
                 try{
+
+                  const apiKey = process.env.TAI_AI_API_KEY;
+
+                  if(!apiKey){
+                    throw new Error("Missing configuration");
+                  }
+
                   const headers = {
                     "Access-Control-Allow-Origin": "*",
                     "Accept": "application/json",
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${apiKey}`
                   }
-      
+                  
                   const response = await fetch(endpoint,{
                     headers: headers
                   })
@@ -358,11 +366,17 @@ export async function POST(req: Request) {
               //   "count": 76         // Trade count
               // }
               try{
-    
+                const apiKey = process.env.TAI_AI_API_KEY;
+
+                  if(!apiKey){
+                    throw new Error("Missing configuration");
+                  }
+
                 const headers = {
                   "Access-Control-Allow-Origin": "*",
                   "Accept": "application/json",
-                  "Content-Type": "application/json"
+                  "Content-Type": "application/json",
+                  "Authorization": `Bearer ${apiKey}`
                 }
     
                 const response = await fetch(taiBackendURL,{
