@@ -165,3 +165,19 @@ export const unarchiveApiKey = async({id}: { id: string}) =>{
         }
     })
 }
+
+export const deleteApiKeysByUserId = async({ userId }: { userId: string}) =>{
+    const keys = await prisma.apiKey.findMany({
+        where:{
+            userId
+        }
+    });
+
+    if(keys.length > 0){
+        await prisma.apiKey.deleteMany({
+            where:{
+                userId
+            }
+        })
+    }
+}

@@ -148,6 +148,7 @@ model ApiKey {
   createdAt                 DateTime                      @default(now())
   expiresAt                 DateTime?
   isActive                  Boolean                       @default(true) @map(name:"is_active")
+  identifier                String?                       @map("identifier")
 }
 
 enum ApiRequestStatus {

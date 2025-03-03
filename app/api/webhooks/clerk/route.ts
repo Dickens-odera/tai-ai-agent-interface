@@ -5,6 +5,7 @@ import { WebhookEvent } from "@clerk/nextjs/server";
 import { IUser } from "@/lib/shared/interfaces";
 import { createUser, getUserByClerkId, softDeleteUser, updateUser } from "@/actions/auth";
 import { clerkClient } from '@clerk/nextjs/server'
+import { deleteApiKeysByUserId } from "@/actions/apiKeys";
 
 export async function POST(request: NextRequest){
     const CLERK_WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET;
@@ -128,10 +129,11 @@ export async function POST(request: NextRequest){
 
     if(eventType === 'user.deleted'){
         const {id } = event.data;
-        const user = await getUserByClerkId(id!);
+        const user = await getUserByClerkId(id as string);
         
         if(user != null){
-            await softDeleteUser(id!);
+            await deleteApiKeysByUserId({ userId: id as string});
+            await softDeleteUser(id as string);
 
             return NextResponse.json({
                 message: "Ok",
