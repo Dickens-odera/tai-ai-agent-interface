@@ -585,7 +585,7 @@ function Developers() {
                                                   </FormControl>
                                                   <SelectContent>
                                                     <SelectGroup>
-                                                      <SelectLabel>My Projects</SelectLabel>
+                                                      <SelectLabel>My Active Projects</SelectLabel>
                                                         {
                                                             developerProjects.filter((project) => project.isActive == true).map((project, index) => (
                                                               <SelectItem key={project.id} value={project.id}>{ project.name }</SelectItem>
