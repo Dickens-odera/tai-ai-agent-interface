@@ -587,13 +587,13 @@ function Developers() {
                                                     <SelectGroup>
                                                       <SelectLabel>My Projects</SelectLabel>
                                                         {
-                                                            developerProjects.map((project, index) => (
+                                                            developerProjects.filter((project) => project.isActive == true).map((project, index) => (
                                                               <SelectItem key={project.id} value={project.id}>{ project.name }</SelectItem>
                                                             ))
                                                           }
                                                     </SelectGroup>
                                                   </SelectContent>
-                                                  <FormDescription>Select a project for managing this API key.</FormDescription>
+                                                  <FormDescription>Select an active project to assign this API key to.</FormDescription>
                                                       </Select>
                                                 <FormMessage />
                                             </FormItem>
