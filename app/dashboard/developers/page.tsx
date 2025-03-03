@@ -755,7 +755,7 @@ function Developers() {
                                                               }
                                                               </SelectGroup>
                                                             </SelectContent>
-                                                            <FormDescription>Select aan active project to assign this API key to.</FormDescription>
+                                                            <FormDescription>Select an active project to assign this API key to.</FormDescription>
                                                                 </Select>
                                                           <FormMessage />
                                                       </FormItem>
