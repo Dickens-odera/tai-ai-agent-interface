@@ -229,8 +229,8 @@ function Developers() {
                                 onInteractOutside={(e) => e.preventDefault()}
                                 >
                                 <DialogHeader className="items-start justify-start content-start">
-                                  <DialogTitle>Create New Project</DialogTitle>
-                                  <DialogDescription className="items-start justify-start">
+                                  <DialogTitle className="text-start">Create New Project</DialogTitle>
+                                  <DialogDescription className="text-start">
                                     Create a new project to better organize your API Keys and collaborate with team members.
                                   </DialogDescription>
                                 </DialogHeader>
@@ -333,8 +333,8 @@ function Developers() {
                             onInteractOutside={(e) => e.preventDefault()}
                             >
                             <DialogHeader className="items-start justify-start content-start">
-                              <DialogTitle>Create New Project</DialogTitle>
-                              <DialogDescription className="items-start justify-start">
+                              <DialogTitle className="text-start">Create New Project</DialogTitle>
+                              <DialogDescription className="text-start">
                                 Create a new project to better organize your API Keys and collaborate with team members.
                               </DialogDescription>
                             </DialogHeader>
@@ -585,7 +585,7 @@ function Developers() {
                                                   </FormControl>
                                                   <SelectContent>
                                                     <SelectGroup>
-                                                      <SelectLabel>My Active Projects</SelectLabel>
+                                                      <SelectLabel>My Projects</SelectLabel>
                                                         {
                                                             developerProjects.filter((project) => project.isActive == true).map((project, index) => (
                                                               <SelectItem key={project.id} value={project.id}>{ project.name }</SelectItem>
@@ -747,7 +747,7 @@ function Developers() {
                                                             </FormControl>
                                                             <SelectContent>
                                                               <SelectGroup>
-                                                                <SelectLabel>My Active Projects</SelectLabel>
+                                                                <SelectLabel>My Projects</SelectLabel>
                                                                 {
                                                                   developerProjects.filter((project) => project.isActive == true).map((project, index) => (
                                                                     <SelectItem key={project.id} value={project.id}>{ project.name }</SelectItem>
