@@ -343,7 +343,7 @@ function PureMultimodalInput({
 
       <Textarea
         ref={textareaRef}
-        placeholder="Ask Tai about crypto...type @ to include asset tickers"
+        placeholder="Ask Tai about crypto... type @ to include asset tickers"
         value={input}
         onChange={handleInput}
         onKeyDown={handleKeyDown}

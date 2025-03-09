@@ -216,12 +216,12 @@ export const fethApiRequests = async(): Promise<Array<ApiRequest> | []> =>{
     const apiKeys = await getApiKeysByUserId({ userId: user.userId as string });
 
     if(apiKeys.length > 0){
-        const apiKeyIds = apiKeys.map(apiKey => apiKey.id);
+        const apiKeyIds = apiKeys.map(apiKey => apiKey.identifier);
 
         return await prisma.apiRequest.findMany({
             where:{
                 apiKeyId: {
-                    in: apiKeyIds
+                    in: apiKeyIds as string[]
                 },
             },
             orderBy:{
@@ -243,11 +243,11 @@ export const getTotalAPIRequests = async(): Promise<number> =>{
     const apiKeys = await getApiKeysByUserId({ userId: user.userId as string });
 
     if(apiKeys.length > 0){
-        const apiKeyIds = apiKeys.map(apiKey => apiKey.id);
+        const apiKeyIds = apiKeys.map(apiKey => apiKey.identifier);
         return await prisma.apiRequest.count({
             where:{
                 apiKeyId: {
-                    in: apiKeyIds
+                    in: apiKeyIds as string[]
                 }
             }
         })
