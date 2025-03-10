@@ -255,3 +255,77 @@ export const getTotalAPIRequests = async(): Promise<number> =>{
 
     return 0;
 }
+
+export const getApiUptimeByUserId = async({ userId }: { userId : string }, timeRangeHours = 24) =>{
+    try{
+        const endTime = new Date();
+        const startTime = new Date(endTime.getTime() - timeRangeHours * 60 * 60 * 1000);
+
+        const logs = await prisma.apiRequest.findMany({
+            where:{
+                userId: userId,
+                requestTimestamp:{
+                    gte: startTime,
+                    lte: endTime
+                }
+            },
+            select:{
+                requestTimestamp: true,
+                statusCode: true,
+                responseTimeMs: true,
+                endpoint: true,
+                userId: true
+            },
+            orderBy:{
+                requestTimestamp: "asc"
+            }
+        });
+
+        if(!logs || logs.length === 0){
+            return 0;
+        }
+
+        const totalTimeSeconds = (endTime.getTime() - startTime.getTime()) / 1000;
+
+        const downtimeThresholdSeconds = 5 * 60; // 300 seconds
+
+        let downtimeSeconds = 0;
+        let previousTime = startTime;
+    
+        for (const log of logs) {
+          const currentTime = log.requestTimestamp; 
+          const statusCode = log.statusCode;
+    
+          // Check gap since last request
+          const gap = (currentTime.getTime() - previousTime.getTime()) / 1000;
+          if (gap > downtimeThresholdSeconds) {
+            downtimeSeconds += gap;
+          }
+    
+          // Count server errors as downtime
+          if (statusCode >= 500) {
+            downtimeSeconds += (log.responseTimeMs || 0) / 1000;
+          }
+    
+          previousTime = currentTime;
+        }
+
+        // Check final gap to endTime
+        const finalGap = (endTime.getTime() - previousTime.getTime()) / 1000;
+        if (finalGap > downtimeThresholdSeconds) {
+        downtimeSeconds += finalGap;
+        }
+
+        // Calculate uptime
+        const uptimeSeconds = totalTimeSeconds - downtimeSeconds;
+        const uptimePercentage = (uptimeSeconds / totalTimeSeconds) * 100;
+
+        return Number(uptimePercentage.toFixed(2));
+
+    }catch(error){
+        console.log(error);
+        return null;
+    }finally{
+        await prisma.$disconnect();
+    }
+}

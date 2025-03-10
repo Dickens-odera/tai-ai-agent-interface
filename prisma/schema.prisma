@@ -176,6 +176,7 @@ model ApiRequest{
   clientIp                  String?               @map(name:"client_ip")
   errorMessage              String?               @map(name:"error_message")
   responseTimeMs            Int?                  @map(name:"response_time_ms")
+  userId                    String?               @map(name: "user_id")
 }
 
 model Bot {
