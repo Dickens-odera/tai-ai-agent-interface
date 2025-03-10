@@ -143,33 +143,33 @@ export const columns: ColumnDef<KeyProps>[] = [
           );
         }
       },
-      {
-        accessorKey: "identifier",
-        header: ({ column }) => {
-          return (
-            <Button
-              variant="ghost"
-              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-            >
-                Requests
-              <ArrowUpDown className="ml-2 h-4 w-4" />
-            </Button>
-          );
-        },
-        cell: async({ row }) =>{
-          const project = row.original;
+      // {
+      //   accessorKey: "identifier",
+      //   header: ({ column }) => {
+      //     return (
+      //       <Button
+      //         variant="ghost"
+      //         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+      //       >
+      //           Requests
+      //         <ArrowUpDown className="ml-2 h-4 w-4" />
+      //       </Button>
+      //     );
+      //   },
+      //   cell: async({ row }) =>{
+      //     const project = row.original;
 
-          const identifier = project.identifier;
+      //     const identifier = project.identifier;
           
-          const totalAPiRequests = await getTotalApiRequestsByKeyIdentifier({ identifier: identifier});
+      //     const totalAPiRequests = await getTotalApiRequestsByKeyIdentifier({ identifier: identifier});
 
-          return (
-            <>
-              <span>{totalAPiRequests}</span>
-            </>
-          )
-        }
-      },
+      //     return (
+      //       <>
+      //         <span>{totalAPiRequests}</span>
+      //       </>
+      //     )
+      //   }
+      // },
       {
         accessorKey: "environment",
         header: ({ column }) => {
