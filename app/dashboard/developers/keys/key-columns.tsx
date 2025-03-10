@@ -143,34 +143,34 @@ export const columns: ColumnDef<KeyProps>[] = [
           );
         }
       },
-      {
-        accessorKey: "identifier",
-        header: ({ column }) => {
-          return (
-            <Button
-              variant="ghost"
-              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-            >
-                Uptime
-              <ArrowUpDown className="ml-2 h-4 w-4" />
-            </Button>
-          );
-        },
-        cell: async({ row }) =>{
-          const project = row.original;
+      // {
+      //   accessorKey: "identifier",
+      //   header: ({ column }) => {
+      //     return (
+      //       <Button
+      //         variant="ghost"
+      //         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+      //       >
+      //           Uptime
+      //         <ArrowUpDown className="ml-2 h-4 w-4" />
+      //       </Button>
+      //     );
+      //   },
+      //   cell: async({ row }) =>{
+      //     const project = row.original;
 
-          const identifier = project.identifier;
+      //     const identifier = project.identifier;
           
-          const {userId} = useAuth();
+      //     const {userId} = useAuth();
 
-          const apiKeyUptime = await getApiUptimeByUserIdAndIdentifier({ userId: userId as string, identifier: identifier});
-          return (
-            <>
-              <span>{apiKeyUptime.toString()}</span>
-            </>
-          )
-        }
-      },
+      //     const apiKeyUptime = await getApiUptimeByUserIdAndIdentifier({ userId: userId as string, identifier: identifier});
+      //     return (
+      //       <>
+      //         <span>{apiKeyUptime.toString()}</span>
+      //       </>
+      //     )
+      //   }
+      // },
 
       {
         accessorKey: "environment",
