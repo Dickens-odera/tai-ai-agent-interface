@@ -432,7 +432,7 @@ function Developers() {
                     }
 
                     {
-                      !isDataLoaded.projects ? (
+                      !isDataLoaded.apiUptime ? (
                         <>
                           <CardSkeletonShimmer />
                         </>

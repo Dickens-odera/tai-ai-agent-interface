@@ -17,6 +17,7 @@ interface GlobalContextProps {
     subscription: boolean;
     developerKeys: boolean;
     apiRequests:boolean;
+    apiUptime: boolean;
   };
   totalProjects: number;
   totalDeveloperKeys: number;
@@ -40,6 +41,7 @@ const initialGlobalContextValues: GlobalContextProps = {
     subscription: false,
     developerKeys: false,
     apiRequests: false,
+    apiUptime: false
   },
   totalProjects: 0,
   totalDeveloperKeys: 0,
@@ -70,6 +72,7 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
     subscription: false,
     developerKeys: false,
     apiRequests: false,
+    apiUptime: false,
   });
 
   const fetchProjects = React.useCallback(async () => {
@@ -124,7 +127,7 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
 
     const apiUptime = await getApiUptimeByUserId({ userId: userId as string});
     setApiUptime(apiUptime);
-    
+    setIsLoaded(prev => ({ ...prev, apiUptime: true }));
   },[userId])
 
   React.useEffect(() => {
