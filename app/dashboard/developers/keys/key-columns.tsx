@@ -62,7 +62,7 @@ import {
     DialogTrigger,
   } from "@/components/ui/dialog"
 import { DialogClose } from '@radix-ui/react-dialog';
-import { deleteProjectById, archiveProject, unarchiveProject, getApiUptimeByUserIdAndIdentifier } from '@/actions/projects';
+import { deleteProjectById, archiveProject, unarchiveProject, getApiUptimeByUserIdAndIdentifier, getTotalApiRequestsByKeyIdentifier } from '@/actions/projects';
 import { useGlobalContext } from '@/hooks/useGlobalContext';
 import { IconArrowBarToUp } from '@tabler/icons-react';
 import { archiveApiKey, deleteApiKey, unarchiveApiKey } from '@/actions/apiKeys';
@@ -143,35 +143,33 @@ export const columns: ColumnDef<KeyProps>[] = [
           );
         }
       },
-      // {
-      //   accessorKey: "identifier",
-      //   header: ({ column }) => {
-      //     return (
-      //       <Button
-      //         variant="ghost"
-      //         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-      //       >
-      //           Uptime
-      //         <ArrowUpDown className="ml-2 h-4 w-4" />
-      //       </Button>
-      //     );
-      //   },
-      //   cell: async({ row }) =>{
-      //     const project = row.original;
+      {
+        accessorKey: "identifier",
+        header: ({ column }) => {
+          return (
+            <Button
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            >
+                Requests
+              <ArrowUpDown className="ml-2 h-4 w-4" />
+            </Button>
+          );
+        },
+        cell: async({ row }) =>{
+          const project = row.original;
 
-      //     const identifier = project.identifier;
+          const identifier = project.identifier;
           
-      //     const {userId} = useAuth();
+          const totalAPiRequests = await getTotalApiRequestsByKeyIdentifier({ identifier: identifier});
 
-      //     const apiKeyUptime = await getApiUptimeByUserIdAndIdentifier({ userId: userId as string, identifier: identifier});
-      //     return (
-      //       <>
-      //         <span>{apiKeyUptime.toString()}</span>
-      //       </>
-      //     )
-      //   }
-      // },
-
+          return (
+            <>
+              <span>{totalAPiRequests}</span>
+            </>
+          )
+        }
+      },
       {
         accessorKey: "environment",
         header: ({ column }) => {

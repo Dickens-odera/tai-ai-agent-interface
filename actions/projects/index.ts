@@ -233,6 +233,22 @@ export const fethApiRequests = async(): Promise<Array<ApiRequest> | []> =>{
     return [];
 }
 
+export const getTotalApiRequestsByKeyIdentifier = async(
+    { identifier }: { identifier: string }
+): Promise<number> =>{
+    const user = await auth();
+
+    if(!user || !user.userId){
+        throw new Error("Unauthorized");
+    }
+
+    return await prisma.apiRequest.count({
+        where:{
+            apiKeyId: identifier
+        }
+    })
+}
+
 export const getTotalAPIRequests = async(): Promise<number> =>{
     const user = await auth();
 
