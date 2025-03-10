@@ -50,6 +50,7 @@ export type KeyProps = {
     isActive: boolean;
     createdAt: Date;
     environment: string;
+    identifier: string;
 }
 import {
     Dialog,
@@ -61,10 +62,11 @@ import {
     DialogTrigger,
   } from "@/components/ui/dialog"
 import { DialogClose } from '@radix-ui/react-dialog';
-import { deleteProjectById, archiveProject, unarchiveProject } from '@/actions/projects';
+import { deleteProjectById, archiveProject, unarchiveProject, getApiUptimeByUserIdAndIdentifier } from '@/actions/projects';
 import { useGlobalContext } from '@/hooks/useGlobalContext';
 import { IconArrowBarToUp } from '@tabler/icons-react';
 import { archiveApiKey, deleteApiKey, unarchiveApiKey } from '@/actions/apiKeys';
+import { useAuth } from '@clerk/nextjs';
 
 export const columns: ColumnDef<KeyProps>[] = [
     // {
@@ -139,6 +141,34 @@ export const columns: ColumnDef<KeyProps>[] = [
               Inactive
             </Badge>
           );
+        }
+      },
+      {
+        accessorKey: "identifier",
+        header: ({ column }) => {
+          return (
+            <Button
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            >
+                Uptime
+              <ArrowUpDown className="ml-2 h-4 w-4" />
+            </Button>
+          );
+        },
+        cell: async({ row }) =>{
+          const project = row.original;
+
+          const identifier = project.identifier;
+          
+          const {userId} = useAuth();
+
+          const apiKeyUptime = await getApiUptimeByUserIdAndIdentifier({ userId: userId as string, identifier: identifier});
+          return (
+            <>
+              <span>{apiKeyUptime.toString()}</span>
+            </>
+          )
         }
       },
 

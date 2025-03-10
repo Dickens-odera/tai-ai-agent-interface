@@ -332,3 +332,81 @@ export const getApiUptimeByUserId = async (
     await prisma.$disconnect();
   }
 };
+
+export const getApiUptimeByUserIdAndIdentifier = async (
+    { userId, identifier }: { userId: string, identifier: string },
+    timeRangeHours = 2
+  ): Promise<number> => {
+    try {
+      const endTime = new Date();
+      const startTime = new Date(endTime.getTime() - timeRangeHours * 60 * 60 * 1000);
+  
+      const logs = await prisma.apiRequest.findMany({
+        where: {
+          userId: userId,
+          apiKeyId: identifier,
+          requestTimestamp: {
+            gte: startTime,
+            lte: endTime,
+          },
+        },
+        select: {
+          requestTimestamp: true,
+          statusCode: true,
+          responseTimeMs: true,
+          endpoint: true,
+          userId: true,
+        },
+        orderBy: {
+          requestTimestamp: "asc",
+        },
+      });
+  
+      if (!logs || logs.length === 0) {
+        console.log(`No logs found for user ${userId} in the last ${timeRangeHours} hours`);
+        return 100;
+      }
+  
+      const totalTimeSeconds = (endTime.getTime() - startTime.getTime()) / 1000;
+      const downtimeThresholdSeconds = 5 * 60; // 300 seconds
+  
+      let downtimeSeconds = 0;
+      let previousTime: Date | null = null; // Start with null for first request
+  
+      for (const log of logs) {
+        const currentTime = log.requestTimestamp;
+        const statusCode = log.statusCode;
+  
+        if (previousTime) {
+          const gap = (currentTime.getTime() - previousTime.getTime()) / 1000;
+          // Only count gap as downtime if the current request failed
+          if (gap > downtimeThresholdSeconds && statusCode >= 500) {
+            downtimeSeconds += gap;
+          }
+        }
+  
+        // Only count downtime for failed requests
+        if (statusCode >= 500) {
+          downtimeSeconds += (log.responseTimeMs || 0) / 1000;
+        }
+  
+        previousTime = currentTime;
+      }
+  
+      // Final gap should not count as downtime unless proven by failures
+      // Since all requests are successful, we assume uptime
+  
+      // Ensure downtime doesn’t exceed total time
+      downtimeSeconds = Math.min(downtimeSeconds, totalTimeSeconds);
+  
+      const uptimeSeconds = totalTimeSeconds - downtimeSeconds;
+      const uptimePercentage = (uptimeSeconds / totalTimeSeconds) * 100;
+  
+      return Number(uptimePercentage.toFixed(2));
+    } catch (error) {
+      console.log("Error calculating uptime:", error);
+      return 0;
+    } finally {
+      await prisma.$disconnect();
+    }
+  };
