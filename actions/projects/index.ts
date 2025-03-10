@@ -256,7 +256,7 @@ export const getTotalAPIRequests = async(): Promise<number> =>{
     return 0;
 }
 
-export const getApiUptimeByUserId = async({ userId }: { userId : string }, timeRangeHours = 24) =>{
+export const getApiUptimeByUserId = async({ userId }: { userId : string }, timeRangeHours = 24): Promise<number> =>{
     try{
         const endTime = new Date();
         const startTime = new Date(endTime.getTime() - timeRangeHours * 60 * 60 * 1000);
@@ -324,7 +324,7 @@ export const getApiUptimeByUserId = async({ userId }: { userId : string }, timeR
 
     }catch(error){
         console.log(error);
-        return null;
+        return 0;
     }finally{
         await prisma.$disconnect();
     }

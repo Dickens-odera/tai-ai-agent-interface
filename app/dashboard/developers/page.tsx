@@ -69,7 +69,8 @@ function Developers() {
     fetchApiKeys, 
     fetchApiRequests,
     totalDeveloperKeys,
-    totalApiRequests 
+    totalApiRequests,
+    apiUptimePercentage 
   } = useGlobalContext();
 
   const form = useForm<z.infer<typeof DeveloperProjectSchema>>({
@@ -447,7 +448,7 @@ function Developers() {
                         <BarChart className="h-4 w-4 text-muted-foreground" />
                       </CardHeader>
                       <CardContent>
-                        <div className="text-2xl font-bold">98%</div>
+                        <div className="text-2xl font-bold">{`${apiUptimePercentage.toString()}%`}</div>
                         <p className="text-xs text-muted-foreground">
                           Average API Uptime
                         </p>

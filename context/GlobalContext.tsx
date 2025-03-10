@@ -1,7 +1,7 @@
 "use client"
 
 import { getApiKeysByUserId } from "@/actions/apiKeys";
-import { fethApiRequests, getActiveProjectsByUserId } from "@/actions/projects";
+import { fethApiRequests, getActiveProjectsByUserId, getApiUptimeByUserId } from "@/actions/projects";
 import { getSubscriptionByUserId } from "@/actions/stripe";
 import { useAuth } from "@clerk/nextjs";
 import { ApiKey, ApiRequest, DeveloperProject, StripeSubscription } from "@prisma/client";
@@ -21,6 +21,7 @@ interface GlobalContextProps {
   totalProjects: number;
   totalDeveloperKeys: number;
   totalApiRequests: number;
+  apiUptimePercentage: number;
   developerProjects: DeveloperProject[];
   developerkeys: ApiKey[];
   apiRequests: ApiRequest[];
@@ -43,6 +44,7 @@ const initialGlobalContextValues: GlobalContextProps = {
   totalProjects: 0,
   totalDeveloperKeys: 0,
   totalApiRequests: 0,
+  apiUptimePercentage: 0,
   developerProjects: [],
   developerkeys: [],
   apiRequests:[],
@@ -60,6 +62,7 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
   const [developerkeys, setDeveloperKeys ] = React.useState<ApiKey[]>([])
   const [apiRequests, setApiRequests ] = React.useState<ApiRequest[]>([])
   const [developerProjects, setDeveloperProjects] = React.useState<DeveloperProject[]>([]);
+  const [upTime, setApiUptime] = React.useState<number>(0)
 
   const [isPro, setIsPro] = React.useState<boolean>(false);
   const [isLoaded, setIsLoaded] = React.useState({
@@ -116,11 +119,25 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
     }
   },[userId])
 
+  const fetchApiUptime = React.useCallback( async() =>{
+    if(!userId) return;
+
+    const apiUptime = await getApiUptimeByUserId({ userId: userId as string});
+    setApiUptime(apiUptime);
+    
+  },[userId])
+
   React.useEffect(() => {
     if (userId && !isLoaded.projects) {
       fetchProjects();
     }
   }, [userId, isLoaded.projects, fetchProjects]);
+
+  React.useEffect(() =>{
+    if(userId){
+      fetchApiUptime()
+    }
+  }, [userId, fetchApiUptime])
 
   React.useEffect(() => {
     if (userId && !isLoaded.subscription) {
@@ -151,6 +168,7 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
         developerProjects,
         developerkeys,
         totalDeveloperKeys: isLoaded.developerKeys ? developerkeys.length : 0,
+        apiUptimePercentage: upTime,
         fetchProjects,
         fetchSubscription,
         fetchApiKeys,
