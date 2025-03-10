@@ -256,7 +256,7 @@ export const getTotalAPIRequests = async(): Promise<number> =>{
     return 0;
 }
 
-export const getApiUptimeByUserId = async({ userId }: { userId : string }, timeRangeHours = 24): Promise<number> =>{
+export const getApiUptimeByUserId = async({ userId }: { userId : string }, timeRangeHours = 2): Promise<number> =>{
     try{
         const endTime = new Date();
         const startTime = new Date(endTime.getTime() - timeRangeHours * 60 * 60 * 1000);
