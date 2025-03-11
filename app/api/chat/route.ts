@@ -11,14 +11,14 @@ export const maxDuration = 30;
 
 type AllowedTools = 
 | 'tokenPriceTool'
-| 'weatherTool'
-| 'convertFahrenheitToCelsius'
+//| 'weatherTool'
+//| 'convertFahrenheitToCelsius'
 | 'technicalAnaLyzer'
 
 const taiAiTools: AllowedTools[] =[
   'tokenPriceTool',
-  'weatherTool',
-  'convertFahrenheitToCelsius',
+  //'weatherTool',
+  //'convertFahrenheitToCelsius',
   'technicalAnaLyzer'
 ]
 
@@ -203,39 +203,6 @@ export async function POST(req: Request) {
           }
         },
         tools: {
-          weatherTool: tool({
-            description: 'Get the weather in a location (fahrenheit)',
-            parameters: z.object({
-              location: z.string().describe('The location to get the weather for'),
-            }),
-            execute: async ({ location }) => {
-              if(!shouldExecuteToolCall("weatherTool", { location })){
-                return null;
-              }
-              const temperature = Math.round(Math.random() * (90 - 32) + 32);
-              return {
-                location,
-                temperature,
-              };
-            },
-          }),
-          convertFahrenheitToCelsius: tool({
-            description: 'Convert a temperature in fahrenheit to celsius',
-            parameters: z.object({
-              temperature: z
-                .number()
-                .describe('The temperature in fahrenheit to convert'),
-            }),
-            execute: async ({ temperature }) => {
-              if(!shouldExecuteToolCall("convertFahrenheitToCelsius", { temperature })){
-                return null;
-              }
-              const celsius = Math.round((temperature - 32) * (5 / 9));
-              return {
-                celsius,
-              };
-            },
-          }),
           technicalAnaLyzer: tool({
               description: "Performs technical analysis on a crypto ticker, including open, high, low, close prices and indicators (SMA_20, EMA_20, RSI, MACD, etc.). Use this for all technical analysis queries unless real-time price is explicitly requested.",
               parameters: z.object({
