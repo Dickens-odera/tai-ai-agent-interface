@@ -189,7 +189,7 @@ export const columns: ColumnDef<KeyProps>[] = [
           if (project.environment === "prod") {
             return (
               <Badge 
-                className="bg-green-100 text-green-800 border border-green-200 rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide uppercase transition-colors hover:bg-green-50"
+                className="bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide uppercase transition-colors hover:bg-indigo-50"
               >
                 PRODUCTION
               </Badge>
@@ -197,7 +197,7 @@ export const columns: ColumnDef<KeyProps>[] = [
           }
           return (
             <Badge 
-              className="bg-yellow-100 text-yellow-800 border border-yellow-200 rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide uppercase transition-colors hover:bg-yellow-50"
+              className="bg-orange-100 text-orange-800 border border-orange-200 rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide uppercase transition-colors hover:bg-orange-50"
             >
               SANDBOX
             </Badge>
