@@ -31,7 +31,7 @@ export default function DashboardLayout({
     <GlobalContextProvider>
       <DashboardHeader />
               <div 
-                className="flex h-screen overflow-hidden"
+                className="flex h-full overflow-hidden scrollbar-hide"
                 >
                 <Sidebar />
                 <main 
