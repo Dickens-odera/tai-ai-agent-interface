@@ -131,34 +131,38 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
   },[userId])
 
   React.useEffect(() => {
-    if (userId && !isLoaded.projects) {
-      fetchProjects();
-    }
-  }, [userId, isLoaded.projects, fetchProjects]);
+    if (!userId) return;
 
-  React.useEffect(() =>{
-    if(userId){
-      fetchApiUptime()
-    }
-  }, [userId, fetchApiUptime])
+    const loadAllData = async () => {
+      try {
+        const [
+          projectsPromise,
+          subscriptionPromise,
+          apiKeysPromise,
+          apiRequestsPromise,
+          apiUptimePromise
+        ] = [
+          fetchProjects(),
+          fetchSubscription(),
+          fetchApiKeys(),
+          fetchApiRequests(),
+          fetchApiUptime()
+        ];
 
-  React.useEffect(() => {
-    if (userId && !isLoaded.subscription) {
-      fetchSubscription();
-    }
-  }, [userId, isLoaded.subscription, fetchSubscription]);
+        await Promise.all([
+          projectsPromise,
+          subscriptionPromise,
+          apiKeysPromise,
+          apiRequestsPromise,
+          apiUptimePromise
+        ]);
+      } catch (error) {
+        console.error("Error loading data:", error);
+      }
+    };
 
-  React.useEffect(() => {
-    if (userId && !isLoaded.developerKeys) {
-      fetchApiKeys();
-    }
-  }, [userId, isLoaded.developerKeys, fetchApiKeys]);
-
-  React.useEffect(() => {
-    if (userId && !isLoaded.apiRequests) {
-      fetchApiRequests();
-    }
-  }, [userId, isLoaded.apiRequests, fetchApiRequests]);
+    loadAllData();
+  }, [userId, fetchProjects, fetchSubscription, fetchApiKeys, fetchApiRequests, fetchApiUptime]);
 
   return (
     <GlobalContext.Provider 
