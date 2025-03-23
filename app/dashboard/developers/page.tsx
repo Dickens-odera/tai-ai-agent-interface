@@ -55,6 +55,23 @@ import ApiKeyList from "./keys/key-list"
 import { Loader2 } from 'lucide-react';
 import { useSWRConfig } from 'swr';
 
+function ApiUptimeShimmer(){
+  return (
+    <>
+      <Card className="overflow-hidden bg-white shadow-lg rounded-xl border border-gray-100">
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4 px-6 pt-6">
+          <div className="h-5 w-1/3 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
+          <div className="h-4 w-4 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-full animate-shimmer" />
+        </CardHeader>
+        <CardContent className="px-6 pb-6">
+          <div className="w-full h-2.5 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-full animate-shimmer mb-2" />
+          <div className="h-4 w-2/3 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
+        </CardContent>
+      </Card>
+    </>
+  );
+}
+
 function Developers() {      
   const [selectedTab, setSelectedTab] = useState("projects")
   const [isPending, startTransition] = useTransition()
@@ -442,7 +459,9 @@ function Developers() {
                         <Card>
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">Total Projects</CardTitle>
-                            <BarChart className="h-4 w-4 text-muted-foreground" />
+                            <div className="p-2 rounded-full bg-gray-100">
+                              <BarChart className="h-4 w-4 text-purple-600" />
+                            </div>
                           </CardHeader>
                           <CardContent>
                             <div className="text-2xl font-bold">{totalProjects}</div>
@@ -456,26 +475,32 @@ function Developers() {
                     {
                       !isDataLoaded.apiUptime ? (
                         <>
-                          <CardSkeletonShimmer />
+                          <ApiUptimeShimmer />
                         </>
                       ):
                       (
                         <>
                           <Card>
-                      <CardHeader className={`flex flex-row items-center justify-between space-y-0 pb-2`}>
-                        <CardTitle className={`text-sm font-medium ${!isDataLoaded ? "bg-muted animate-pulse" : ""}`}>
-                          API Uptime
-                        </CardTitle>
-                        {/* <Users className="h-4 w-4 text-muted-foreground" /> */}
-                        <BarChart className="h-4 w-4 text-muted-foreground" />
-                      </CardHeader>
-                      <CardContent>
-                        <div className="text-2xl font-bold">{`${apiUptimePercentage.toString()}%`}</div>
-                        <p className="text-xs text-muted-foreground">
-                          Average API Uptime
-                        </p>
-                      </CardContent>
-                    </Card>
+                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">
+                              API Uptime
+                            </CardTitle>
+                            <div className="p-2 rounded-full bg-gray-100">
+                              <BarChart className="h-4 w-4 text-purple-600" />
+                            </div>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="w-full bg-gray-200 rounded-full h-2.5 mb-2">
+                              <div
+                                className={`${apiUptimePercentage < 50 ? 'bg-red-600': 'bg-green-600'} h-2.5 rounded-full transition-all duration-300`}
+                                style={{ width: `${apiUptimePercentage}%` }}
+                              ></div>
+                            </div>
+                            <p className="text-xs text-muted-foreground">
+                              Average API Uptime: {apiUptimePercentage.toString()}%
+                            </p>
+                          </CardContent>
+                        </Card>
                         </>
                       )
                     }
@@ -493,7 +518,9 @@ function Developers() {
                               Total API Keys
                             </CardTitle>
                             {/* <CreditCard className="h-4 w-4 text-muted-foreground" /> */}
-                            <BarChart className="h-4 w-4 text-muted-foreground" />
+                            <div className="p-2 rounded-full bg-gray-100">
+                              <BarChart className="h-4 w-4 text-purple-600" />
+                            </div>
                           </CardHeader>
                           <CardContent>
                             <div className="text-2xl font-bold">{totalDeveloperKeys}</div>
@@ -520,7 +547,9 @@ function Developers() {
                           Total API Requests
                         </CardTitle>
                         {/* <Users className="h-4 w-4 text-muted-foreground" /> */}
-                        <BarChart className="h-4 w-4 text-muted-foreground" />
+                        <div className="p-2 rounded-full bg-gray-100">
+                              <BarChart className="h-4 w-4 text-purple-600" />
+                            </div>
                       </CardHeader>
                       <CardContent>
                         <div className="text-2xl font-bold">{totalApiRequests}</div>
