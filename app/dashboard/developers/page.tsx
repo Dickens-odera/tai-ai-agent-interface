@@ -54,6 +54,7 @@ import confetti from "canvas-confetti"
 import ApiKeyList from "./keys/key-list"
 import { Loader2 } from 'lucide-react';
 import { useSWRConfig } from 'swr';
+import { Progress } from "@/components/ui/progress";
 
 function ApiUptimeShimmer(){
   return (
@@ -490,12 +491,10 @@ function Developers() {
                             </div>
                           </CardHeader>
                           <CardContent>
-                            <div className="w-full bg-gray-200 rounded-full h-2.5 mb-2">
-                              <div
-                                className={`${apiUptimePercentage < 50 ? 'bg-red-600': 'bg-green-600'} h-2.5 rounded-full transition-all duration-300`}
-                                style={{ width: `${apiUptimePercentage}%` }}
-                              ></div>
-                            </div>
+                          <Progress
+                            value={apiUptimePercentage}
+                            className={`w-full h-2.5 mb-2 `}
+                          />
                             <p className="text-xs text-muted-foreground">
                               Average API Uptime: {apiUptimePercentage.toString()}%
                             </p>
