@@ -4,7 +4,7 @@ import { startTransition, useState, useTransition } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { CreditCard, BarChart, Users, CheckIcon, ArrowRight, Copy, Search } from "lucide-react"
+import { CreditCard, BarChart, Users, CheckIcon, ArrowRight, Copy, Search, Loader } from "lucide-react"
 import { subscriptionPlans } from "@/lib/constants"
 import { IStripeCheckoutTransactionParams, ISubscriptionPlan } from "@/lib/shared/interfaces"
 import { cn } from "@/lib/utils"
@@ -52,6 +52,7 @@ import { createApiKey } from "@/actions/apiKeys"
 import ProjectsList from "@/app/dashboard/developers/projects/project-list"
 import confetti from "canvas-confetti"
 import ApiKeyList from "./keys/key-list"
+import { Loader2 } from 'lucide-react';
 
 function Developers() {      
   const [selectedTab, setSelectedTab] = useState("projects")
@@ -291,7 +292,16 @@ function Developers() {
                                                 disabled={isPending} 
                                                 className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
                                               >
-                                                Create
+                                                 {isPending ? (
+                                                  <>
+                                                    <div className="flex flex-row gap-2 items-center justify-center">
+                                                      <Loader2 className="h-8 w-8 animate-spin" />
+                                                      Creating...
+                                                    </div>
+                                                  </>
+                                            ) : (
+                                              'Create'
+                                            )}
                                               </Button>
                                             </div>
                                           </div>
@@ -395,7 +405,16 @@ function Developers() {
                                             disabled={isPending} 
                                             className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
                                           >
-                                            Create
+                                             {isPending ? (
+                                              <>
+                                                <div className="flex flex-row gap-2 items-center justify-center">
+                                                  <Loader2 className="h-8 w-8 animate-spin" />
+                                                  Creating...
+                                                </div>
+                                              </>
+                                            ) : (
+                                              'Create'
+                                            )}
                                           </Button>
                                         </div>
                                       </div>
@@ -662,7 +681,16 @@ function Developers() {
                                             disabled={isPending} 
                                             className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
                                           >
-                                            Create
+                                            {isPending ? (
+                                              <>
+                                                <div className="flex flex-row gap-2 items-center justify-center">
+                                                  <Loader2 className="h-8 w-8 animate-spin" />
+                                                  Creating...
+                                                </div>
+                                              </>
+                                            ) : (
+                                              'Create'
+                                            )}
                                           </Button>
                                         </div>
                                       </div>
@@ -824,7 +852,16 @@ function Developers() {
                                                       disabled={isPending} 
                                                       className="rounded-md bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white"
                                                     >
-                                                      Create
+                                                      {isPending ? (
+                                                      <>
+                                                        <div className="flex flex-row gap-2 items-center justify-center">
+                                                          <Loader2 className="h-8 w-8 animate-spin" />
+                                                          Creating...
+                                                        </div>
+                                                      </>
+                                                      ) : (
+                                                        'Create'
+                                                      )}
                                                     </Button>
                                                   </div>
                                                 </div>
