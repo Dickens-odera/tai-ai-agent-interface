@@ -26,10 +26,10 @@ export const getApiKeysByUserId = async(
         },
         where: {
           apiKeyId: {
-            in: apiKeys.map((key) => key.identifier).filter((id): id is string => id !== null),
+            in: apiKeys.map((key) => key.identifier) as string[]
           },
         },
-      });
+    });
 
     const countMap = new Map(
         requestCounts.map((item) => [item.apiKeyId, item._count._all])
@@ -38,7 +38,7 @@ export const getApiKeysByUserId = async(
     return apiKeys.map((key) => ({
         ...key,
         totalApiRequests: countMap.get(key.id) || 0,
-      }));
+    }));
 }
 
 export const getApiKeyById = async(
