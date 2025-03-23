@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { CreditCard, BarChart, Users, CheckIcon, ArrowRight, Copy, Search, Loader } from "lucide-react"
 import { subscriptionPlans } from "@/lib/constants"
 import { IStripeCheckoutTransactionParams, ISubscriptionPlan } from "@/lib/shared/interfaces"
-import { cn } from "@/lib/utils"
+import { cn, formatNumber } from "@/lib/utils"
 import { initiatePlanUpgrade } from "@/actions/stripe"
 import { useAuth } from "@clerk/nextjs"
 import {
@@ -465,7 +465,7 @@ function Developers() {
                             </div>
                           </CardHeader>
                           <CardContent>
-                            <div className="text-2xl font-bold">{totalProjects}</div>
+                            <div className="text-2xl font-bold">{formatNumber(totalProjects)}</div>
                             <p className="text-xs text-muted-foreground">Number of projects</p>
                           </CardContent>
                         </Card>
@@ -522,7 +522,7 @@ function Developers() {
                             </div>
                           </CardHeader>
                           <CardContent>
-                            <div className="text-2xl font-bold">{totalDeveloperKeys}</div>
+                            <div className="text-2xl font-bold">{formatNumber(totalDeveloperKeys)}</div>
                             <p className="text-xs text-muted-foreground">
                               Number of active API Keys
                             </p>
@@ -541,22 +541,21 @@ function Developers() {
                       (
                         <>
                           <Card>
-                      <CardHeader className={`flex flex-row items-center justify-between space-y-0 pb-2`}>
-                        <CardTitle className={`text-sm font-medium ${!isDataLoaded ? "bg-muted animate-pulse" : ""}`}>
-                          Total API Requests
-                        </CardTitle>
-                        {/* <Users className="h-4 w-4 text-muted-foreground" /> */}
-                        <div className="p-2 rounded-full bg-gray-100">
-                              <BarChart className="h-4 w-4 text-purple-600" />
-                            </div>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="text-2xl font-bold">{totalApiRequests}</div>
-                        <p className="text-xs text-muted-foreground">
-                          Cummulative number of requests
-                        </p>
-                      </CardContent>
-                    </Card>
+                            <CardHeader className={`flex flex-row items-center justify-between space-y-0 pb-2`}>
+                              <CardTitle className={`text-sm font-medium ${!isDataLoaded ? "bg-muted animate-pulse" : ""}`}>
+                                Total API Requests
+                              </CardTitle>
+                              <div className="p-2 rounded-full bg-gray-100">
+                                    <BarChart className="h-4 w-4 text-purple-600" />
+                                  </div>
+                            </CardHeader>
+                            <CardContent>
+                              <div className="text-2xl font-bold">{formatNumber(totalApiRequests)}</div>
+                              <p className="text-xs text-muted-foreground">
+                                Cumulative number of requests
+                              </p>
+                            </CardContent>
+                          </Card>
                         </>
                       )
                     }

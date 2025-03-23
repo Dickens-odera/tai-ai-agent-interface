@@ -227,3 +227,17 @@ export function sanitizeUIMessages(messages: Array<Message>): Array<Message> {
       (message.toolInvocations && message.toolInvocations.length > 0),
   );
 }
+
+export const formatNumber = (num: number | null) => {
+  if (!num || isNaN(num)) return "0";
+  num = Number(num);
+
+  if (num < 1000) return num.toString();
+
+  const units = ["K", "M", "B", "T"]; // Thousands, Millions, Billions, Trillions
+  const order = Math.floor(Math.log10(num) / 3); // Determine the unit index
+  const value = num / Math.pow(1000, order); // Scale the number
+
+  // Format with one decimal if it’s not a whole number, otherwise no decimal
+  return value % 1 === 0 ? `${value}${units[order - 1]}` : `${value.toFixed(1)}${units[order - 1]}`;
+};
