@@ -53,6 +53,7 @@ import ProjectsList from "@/app/dashboard/developers/projects/project-list"
 import confetti from "canvas-confetti"
 import ApiKeyList from "./keys/key-list"
 import { Loader2 } from 'lucide-react';
+import { useSWRConfig } from 'swr';
 
 function Developers() {      
   const [selectedTab, setSelectedTab] = useState("projects")
@@ -61,6 +62,8 @@ function Developers() {
   const [openKeyModal, setOpenKeyModal] = useState<boolean>(false);
   const [newKeyModalOpen, setNewKeyModalOpen] = useState<boolean>(false)
   const [pubKey, setPubKey] = useState<string|null>(null)
+
+  const { mutate } = useSWRConfig();
 
   const {
     isDataLoaded, 
@@ -117,7 +120,7 @@ function Developers() {
               origin: { y: 0.6 },
             })
 
-            await fetchProjects();
+            await mutate(fetchProjects())
             //await fetchApiKeys();
 
             setOpen(false);
@@ -166,7 +169,7 @@ function Developers() {
               origin: { y: 0.6 },
             })
 
-            await fetchApiKeys();
+            await mutate(fetchApiKeys())
           }
         }).catch((error: any) =>{
           toast.error("Something went wrong, please try again", {
