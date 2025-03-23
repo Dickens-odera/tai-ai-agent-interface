@@ -304,7 +304,7 @@ function Developers() {
                                                   className="rounded-md"
                                                   disabled={isPending}
                                                   >
-                                                    Exit
+                                                    Cancel
                                                 </Button>
                                               </DialogClose>
                                               <Button 
@@ -417,7 +417,7 @@ function Developers() {
                                               className="rounded-md"
                                               disabled={isPending}
                                               >
-                                                Exit
+                                                Cancel
                                             </Button>
                                           </DialogClose>
                                           <Button 
@@ -705,7 +705,7 @@ function Developers() {
                                               className="rounded-md"
                                               disabled={isPending}
                                               >
-                                                Exit
+                                                Cancel
                                             </Button>
                                           </DialogClose>
                                           <Button 
@@ -717,11 +717,11 @@ function Developers() {
                                               <>
                                                 <div className="flex flex-row gap-2 items-center justify-center">
                                                   <Loader2 className="h-8 w-8 animate-spin" />
-                                                  Creating...
+                                                  Generating...
                                                 </div>
                                               </>
                                             ) : (
-                                              'Create'
+                                              'Generate'
                                             )}
                                           </Button>
                                         </div>
@@ -876,7 +876,7 @@ function Developers() {
                                                         className="rounded-md"
                                                         disabled={isPending}
                                                         >
-                                                          Exit
+                                                          Cancel
                                                       </Button>
                                                     </DialogClose>
                                                     <Button 
@@ -888,11 +888,11 @@ function Developers() {
                                                       <>
                                                         <div className="flex flex-row gap-2 items-center justify-center">
                                                           <Loader2 className="h-8 w-8 animate-spin" />
-                                                          Creating...
+                                                          Generating...
                                                         </div>
                                                       </>
                                                       ) : (
-                                                        'Create'
+                                                        'Generate'
                                                       )}
                                                     </Button>
                                                   </div>
