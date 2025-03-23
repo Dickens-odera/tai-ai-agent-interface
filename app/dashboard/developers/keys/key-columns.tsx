@@ -42,18 +42,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
   } from '@/components/ui/alert-dialog';
-
-export type KeyProps = {
-    id: string;
-    name: string;
-    description?: string;
-    isActive: boolean;
-    createdAt: Date;
-    environment: string;
-    identifier: string;
-    totalApiRequests?: number;
-}
-import {
+  import {
     Dialog,
     DialogContent,
     DialogDescription,
@@ -69,6 +58,17 @@ import { IconArrowBarToUp } from '@tabler/icons-react';
 import { archiveApiKey, deleteApiKey, unarchiveApiKey } from '@/actions/apiKeys';
 import { useAuth } from '@clerk/nextjs';
 import { formatNumber } from '@/lib/utils';
+
+export type KeyProps = {
+    id: string;
+    name: string;
+    description?: string;
+    isActive: boolean;
+    createdAt: Date;
+    environment: string;
+    identifier: string;
+    totalApiRequests?: number;
+}
 
 export const columns: ColumnDef<KeyProps>[] = [
     // {
@@ -161,7 +161,7 @@ export const columns: ColumnDef<KeyProps>[] = [
         cell: async({ row }) =>{
           const project = row.original;
 
-          const totalApiRequests = project.totalApiRequests;
+          const totalApiRequests = project.totalApiRequests ?? 0;
         
           return (
             <>
