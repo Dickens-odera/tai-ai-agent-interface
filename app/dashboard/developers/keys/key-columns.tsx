@@ -51,6 +51,7 @@ export type KeyProps = {
     createdAt: Date;
     environment: string;
     identifier: string;
+    totalApiRequests?: number;
 }
 import {
     Dialog,
@@ -67,6 +68,7 @@ import { useGlobalContext } from '@/hooks/useGlobalContext';
 import { IconArrowBarToUp } from '@tabler/icons-react';
 import { archiveApiKey, deleteApiKey, unarchiveApiKey } from '@/actions/apiKeys';
 import { useAuth } from '@clerk/nextjs';
+import { formatNumber } from '@/lib/utils';
 
 export const columns: ColumnDef<KeyProps>[] = [
     // {
@@ -143,33 +145,31 @@ export const columns: ColumnDef<KeyProps>[] = [
           );
         }
       },
-      // {
-      //   accessorKey: "identifier",
-      //   header: ({ column }) => {
-      //     return (
-      //       <Button
-      //         variant="ghost"
-      //         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-      //       >
-      //           Requests
-      //         <ArrowUpDown className="ml-2 h-4 w-4" />
-      //       </Button>
-      //     );
-      //   },
-      //   cell: async({ row }) =>{
-      //     const project = row.original;
+      {
+        accessorKey: "totalApiRequests",
+        header: ({ column }) => {
+          return (
+            <Button
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            >
+                API Requests
+              <ArrowUpDown className="ml-2 h-4 w-4" />
+            </Button>
+          );
+        },
+        cell: async({ row }) =>{
+          const project = row.original;
 
-      //     const identifier = project.identifier;
-          
-      //     const totalAPiRequests = await getTotalApiRequestsByKeyIdentifier({ identifier: identifier});
-
-      //     return (
-      //       <>
-      //         <span>{totalAPiRequests}</span>
-      //       </>
-      //     )
-      //   }
-      // },
+          const totalApiRequests = project.totalApiRequests;
+        
+          return (
+            <>
+              <span>{formatNumber(totalApiRequests as number)}</span>
+            </>
+          )
+        }
+      },
       {
         accessorKey: "environment",
         header: ({ column }) => {

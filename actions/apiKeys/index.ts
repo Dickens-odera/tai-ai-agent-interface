@@ -10,7 +10,7 @@ import * as z from 'zod'
 export const getApiKeysByUserId = async(
     { userId }: { userId: string }
 ): Promise<Array<ApiKey> | []> =>{
-    return await prisma.apiKey.findMany({
+    const apiKeys = await prisma.apiKey.findMany({
         where: {
             userId
         },
@@ -18,6 +18,27 @@ export const getApiKeysByUserId = async(
             createdAt: 'desc'
         }
     })
+
+    const requestCounts = await prisma.apiRequest.groupBy({
+        by: ["apiKeyId"],
+        _count: {
+          _all: true,
+        },
+        where: {
+          apiKeyId: {
+            in: apiKeys.map((key) => key.identifier).filter((id): id is string => id !== null),
+          },
+        },
+      });
+
+    const countMap = new Map(
+        requestCounts.map((item) => [item.apiKeyId, item._count._all])
+    );
+
+    return apiKeys.map((key) => ({
+        ...key,
+        totalApiRequests: countMap.get(key.id) || 0,
+      }));
 }
 
 export const getApiKeyById = async(
