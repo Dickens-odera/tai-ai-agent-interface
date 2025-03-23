@@ -37,7 +37,7 @@ export const getApiKeysByUserId = async(
 
     return apiKeys.map((key) => ({
         ...key,
-        totalApiRequests: countMap.get(key.id) || 0,
+        totalApiRequests: countMap.get(key.identifier) || 0,
     }));
 }
 
