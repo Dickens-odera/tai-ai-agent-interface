@@ -31,14 +31,16 @@ export default function DashboardLayout({
     <GlobalContextProvider>
       <DashboardHeader />
               <div 
-                className="flex h-full overflow-hidden scrollbar-hide"
+                className="flex h-screen overflow-hidden scrollbar-hide"
                 >
                 <Sidebar />
                 <main 
                 //dark:#191C24
                     className="w-full pt-2 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#000000_1px,transparent_1px)] [background-size:16px_16px]"
                     >
-                        <EndpointsContext>{children}</EndpointsContext>
+                        <EndpointsContext>
+                          {children}
+                        </EndpointsContext>
                         {/* <ToastContainer /> */}
                         <Toaster />
                 </main>

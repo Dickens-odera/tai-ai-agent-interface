@@ -60,6 +60,7 @@ export function setLocalStorage(key: string, value: any) {
     }
   }
 }
+
 function addToolMessageToChat({
   toolMessage,
   messages,
