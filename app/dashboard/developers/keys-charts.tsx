@@ -136,6 +136,27 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
+export function ChartCardShimmer() {
+  return (
+    <Card className="overflow-hidden bg-white shadow-lg rounded-xl border border-gray-100">
+      <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
+        <div className="grid flex-1 gap-1 text-center sm:text-left">
+        
+          <div className="h-6 w-1/2 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
+         
+          <div className="h-4 w-3/4 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer mt-2" />
+        </div>
+       
+        <div className="h-10 w-[160px] bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-lg animate-shimmer sm:ml-auto" />
+      </CardHeader>
+      <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
+      
+        <div className="aspect-auto h-[250px] w-full bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
+      </CardContent>
+    </Card>
+  );
+}
+
 export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
   const [timeRange, setTimeRange] = React.useState<"5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "all">("7d");
 
@@ -253,20 +274,6 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} />
-            {/* <XAxis
-              dataKey="date"
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              minTickGap={32}
-              tickFormatter={(value) => {
-                const date = new Date(value)
-                return date.toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                })
-              }}
-            /> */}
             <XAxis
               dataKey="date"
               tickLine={false}
@@ -275,20 +282,6 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               minTickGap={32}
               tickFormatter={(value) => format(new Date(value), "MMM d")}
             />
-            {/* <ChartTooltip
-              cursor={false}
-              content={
-                <ChartTooltipContent
-                  labelFormatter={(value) => {
-                    return new Date(value).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                    })
-                  }}
-                  indicator="dot"
-                />
-              }
-            /> */}
             <ChartTooltip
               cursor={false}
               content={

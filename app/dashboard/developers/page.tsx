@@ -55,7 +55,7 @@ import ApiKeyList from "./keys/key-list"
 import { Loader2 } from 'lucide-react';
 import { useSWRConfig } from 'swr';
 import { Progress } from "@/components/ui/progress";
-import { DeveloperKeyChart } from "./keys-charts"
+import { ChartCardShimmer, DeveloperKeyChart } from "./keys-charts"
 
 function ApiUptimeShimmer(){
   return (
@@ -564,6 +564,13 @@ function Developers() {
                     }
 
                   </div>
+                  {
+                    !isDataLoaded.apiChartData && (
+                      <>
+                        <ChartCardShimmer />
+                      </>
+                    )
+                  }
                   {
                     isDataLoaded.apiChartData && totalApiRequests > 0 && (
                       <>
