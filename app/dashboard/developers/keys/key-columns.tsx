@@ -147,32 +147,6 @@ export const columns: ColumnDef<DeveloperKeyProps>[] = [
         }
       },
       {
-        accessorKey: "totalApiRequests",
-        header: ({ column }) => {
-          return (
-            <Button
-              variant="ghost"
-              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-            >
-                API Requests
-              <ArrowUpDown className="ml-2 h-4 w-4" />
-            </Button>
-          );
-        },
-        cell: ({ row }) =>{
-          const project = row.original;
-
-          const totalApiRequests = project.totalApiRequests ?? 0;
-        
-          return (
-            <>
-              <span>{formatNumber(totalApiRequests)}</span>
-              
-            </>
-          )
-        }
-      },
-      {
         accessorKey: "environment",
         header: ({ column }) => {
           return (
@@ -204,6 +178,32 @@ export const columns: ColumnDef<DeveloperKeyProps>[] = [
               SANDBOX
             </Badge>
           );
+        }
+      },
+      {
+        accessorKey: "totalApiRequests",
+        header: ({ column }) => {
+          return (
+            <Button
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            >
+                API Requests
+              <ArrowUpDown className="ml-2 h-4 w-4" />
+            </Button>
+          );
+        },
+        cell: ({ row }) =>{
+          const project = row.original;
+
+          const totalApiRequests = project.totalApiRequests ?? 0;
+        
+          return (
+            <>
+              <span>{formatNumber(totalApiRequests)}</span>
+              
+            </>
+          )
         }
       },
       {
