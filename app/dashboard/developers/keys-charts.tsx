@@ -143,7 +143,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
         <ChartContainer
           config={chartConfig}
           //className="aspect-auto h-[250px] w-full"
-          className="aspect-ratio h-[350px] w-full"
+          className="aspect-auto h-[350px] w-full"
         >
           <AreaChart data={filteredData}>
             <defs>
