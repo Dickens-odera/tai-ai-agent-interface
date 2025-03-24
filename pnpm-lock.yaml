@@ -186,7 +186,7 @@ importers:
         specifier: ^0.3.12
         version: 0.3.19(@langchain/core@0.3.40(openai@4.85.4(ws@7.5.10)(zod@3.24.2)))(@langchain/deepseek@0.0.1(@langchain/core@0.3.40(openai@4.85.4(ws@7.5.10)(zod@3.24.2)))(ws@7.5.10))(@langchain/google-genai@0.1.9(@langchain/core@0.3.40(openai@4.85.4(ws@7.5.10)(zod@3.24.2)))(zod@3.24.2))(axios@1.7.9)(openai@4.85.4(ws@7.5.10)(zod@3.24.2))(ws@7.5.10)
       lucide-react:
-        specifier: ^0.471.1
+        specifier: ^0.471.2
         version: 0.471.2(react@19.0.0)
       markdown-to-jsx:
         specifier: ^7.7.3
