@@ -187,7 +187,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
       }
     };
 
-    fetchData();
+    //fetchData();
   }, []);
 
   return (
