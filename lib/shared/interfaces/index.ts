@@ -159,3 +159,13 @@ export interface DeveloperProjectProps {
     isActive: boolean;
     totalApiKeys: number;
 }
+
+export interface ApiKeyChartDataPoint {
+    date: string;
+    successful: number;
+    failed: number;
+}
+  
+export interface DeveloperApiKeyChartProps {
+    initialData: ApiKeyChartDataPoint[];
+}

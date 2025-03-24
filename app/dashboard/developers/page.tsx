@@ -55,6 +55,7 @@ import ApiKeyList from "./keys/key-list"
 import { Loader2 } from 'lucide-react';
 import { useSWRConfig } from 'swr';
 import { Progress } from "@/components/ui/progress";
+import { DeveloperKeyChart } from "./keys-charts"
 
 function ApiUptimeShimmer(){
   return (
@@ -92,7 +93,8 @@ function Developers() {
     fetchApiRequests,
     totalDeveloperKeys,
     totalApiRequests,
-    apiUptimePercentage 
+    apiUptimePercentage,
+    developerApiChartData 
   } = useGlobalContext();
 
   const form = useForm<z.infer<typeof DeveloperProjectSchema>>({
@@ -338,6 +340,7 @@ function Developers() {
                       :
                       (
                         <>
+                         
                 <div className="mt-6 space-y-4">
                   <div className="flex flex-row items-center justify-between">
                     {
@@ -561,8 +564,16 @@ function Developers() {
                     }
 
                   </div>
+                  {
+                    totalApiRequests > 0 && (
+                      <>
+                        <DeveloperKeyChart initialData={developerApiChartData}/>
+                      </>
+                    )
+                  }
                   <ProjectsList />
                 </div>
+                
                         </>
                       )
                     }
@@ -731,7 +742,7 @@ function Developers() {
                         </Dialog>
                           </div>
                         </div>
-                      
+                      {/* <DeveloperKeyChart /> */}
                       </>
                    )
                     :

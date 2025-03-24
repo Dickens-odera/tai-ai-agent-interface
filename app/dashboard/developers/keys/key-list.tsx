@@ -7,7 +7,6 @@ import ApiKeysComponent from './api-keys';
 
 function ApiKeyList() {
     const { developerkeys, isDataLoaded } = useGlobalContext();
-    //console.log(`DEVELOPER KEYS ${developerkeys}`);
 
     if(!isDataLoaded.developerKeys){
         return <ApiKeyShimmerLoader />

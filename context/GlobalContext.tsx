@@ -3,7 +3,7 @@
 import { getApiKeysByUserId } from "@/actions/apiKeys";
 import { fethApiRequests, getActiveProjectsByUserId, getApiUptimeByUserId } from "@/actions/projects";
 import { getSubscriptionByUserId } from "@/actions/stripe";
-import { DeveloperKeyProps, DeveloperProjectProps } from "@/lib/shared/interfaces";
+import { ApiKeyChartDataPoint, DeveloperKeyProps, DeveloperProjectProps } from "@/lib/shared/interfaces";
 import { useAuth } from "@clerk/nextjs";
 import { ApiKey, ApiRequest, DeveloperProject, StripeSubscription } from "@prisma/client";
 import * as React from 'react';
@@ -27,6 +27,7 @@ interface GlobalContextProps {
   developerProjects: DeveloperProjectProps[];
   developerkeys: DeveloperKeyProps[];
   apiRequests: ApiRequest[];
+  developerApiChartData: ApiKeyChartDataPoint[]
   fetchProjects: () => Promise<void>;
   fetchSubscription: () => Promise<void>;
   fetchApiKeys: () => Promise<void>;
@@ -51,6 +52,7 @@ const initialGlobalContextValues: GlobalContextProps = {
   developerProjects: [],
   developerkeys: [],
   apiRequests:[],
+  developerApiChartData:[],
   fetchProjects: async () => {},
   fetchSubscription: async () => {},
   fetchApiKeys: async() => {},
@@ -182,7 +184,8 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
         fetchApiKeys,
         fetchApiRequests,
         totalApiRequests: isLoaded.apiRequests ? apiRequests.length : 0,
-        apiRequests
+        apiRequests,
+        developerApiChartData: []
       }}
     >
       {children}

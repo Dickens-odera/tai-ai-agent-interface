@@ -6,7 +6,7 @@ import { ApiKeyFormSchema } from "@/schema"
 import { auth } from "@clerk/nextjs/server"
 import { ApiKey } from "@prisma/client"
 import * as z from 'zod'
-import { getProjectById } from "../projects"
+import { format } from "date-fns";
 
 export const getApiKeysByUserId = async(
     { userId }: { userId: string }
@@ -228,4 +228,41 @@ export const deleteApiKeysByUserId = async({ userId }: { userId: string}) =>{
             }
         })
     }
+}
+
+export const getApiKeyChartData = async() =>{
+    const user = await auth();
+    if(!user || !user.userId) return;
+
+    const apiRequests = await prisma.apiRequest.findMany({
+        where:{
+            userId: user.userId as string
+        },
+        select:{
+            requestTimestamp: true,
+            statusCode: true
+        },
+        orderBy:{
+            requestTimestamp: 'asc'
+        }
+    });
+
+    // Aggregate data by date
+    const aggregatedData = apiRequests.reduce((acc, req) => {
+        const date = format(new Date(req.requestTimestamp), "yyyy-MM-dd");
+        if (!acc[date]) {
+        acc[date] = { date, successful: 0, failed: 0 };
+        }
+        if (req.statusCode === 200 || req.statusCode === 201) {
+        acc[date].successful += 1;
+        } else {
+        acc[date].failed += 1;
+        }
+        return acc;
+    }, {} as Record<string, { date: string; successful: number; failed: number }>);
+
+    // Convert to array format
+    const chartData = Object.values(aggregatedData);
+
+    return chartData;
 }
