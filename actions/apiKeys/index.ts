@@ -249,7 +249,7 @@ export const getApiKeyChartData = async() => {
 
     // Aggregate data by date
     const aggregatedData = apiRequests.reduce((acc, req) => {
-        const date = format(new Date(req.requestTimestamp), "yyyy-MM-dd HH:mm"); // Minute-level granularity
+        const date = format(new Date(req.requestTimestamp), "yyyy-MM-dd HH:mm:ss"); // Minute-level granularity
         if (!acc[date]) {
           acc[date] = {
             date,
@@ -278,7 +278,9 @@ export const getApiKeyChartData = async() => {
       }, {} as Record<string, { date: string; successful: number; redirected: number; clientErrors: number; serverErrors: number }>);
 
     // Convert to array format
-    const chartData = Object.values(aggregatedData);
+    const chartData = Object.values(aggregatedData).sort((a, b) => 
+        new Date(a.date).getTime() - new Date(b.date).getTime()
+    );
 
     return chartData;
 }
