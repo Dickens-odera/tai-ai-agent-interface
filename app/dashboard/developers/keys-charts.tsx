@@ -138,7 +138,7 @@ const chartConfig = {
 
 export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
   //const [timeRange, setTimeRange] = React.useState("90d")
-  const [timeRange, setTimeRange] = React.useState<"24h" | "7d" | "30d" | "90d" | "all">("24h");
+  const [timeRange, setTimeRange] = React.useState<"24h" | "7d" | "30d" | "90d" | "all">("90d");
 
   const _filteredData = chartData.filter((item) => {
     const date = new Date(item.date)
@@ -189,29 +189,9 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
         <div className="grid flex-1 gap-1 text-center sm:text-left">
           <CardTitle>Api Requests - Interactive</CardTitle>
           <CardDescription>
-            {/* Showing total Api Requests for the last 3 months */}
             Showing total Api Requests for the selected period.
           </CardDescription>
         </div>
-        {/* <Select value={timeRange} onValueChange={setTimeRange}>
-          <SelectTrigger
-            className="w-[160px] rounded-lg sm:ml-auto"
-            aria-label="Select a value"
-          >
-            <SelectValue placeholder="Last 3 months" />
-          </SelectTrigger>
-          <SelectContent className="rounded-xl">
-            <SelectItem value="90d" className="rounded-lg">
-              Last 3 months
-            </SelectItem>
-            <SelectItem value="30d" className="rounded-lg">
-              Last 30 days
-            </SelectItem>
-            <SelectItem value="7d" className="rounded-lg">
-              Last 7 days
-            </SelectItem>
-          </SelectContent>
-        </Select> */}
         <Select value={timeRange} onValueChange={(value: string) => setTimeRange(value as "24h" | "7d" | "30d" | "90d" | "all")}>
           <SelectTrigger className="w-[160px] rounded-lg sm:ml-auto" aria-label="Select a value">
             <SelectValue placeholder="Last 24 Hours" />
