@@ -1,5 +1,3 @@
-"use client"
-
 import React from 'react'
 
 import { ColumnDef } from "@tanstack/react-table"
@@ -148,31 +146,31 @@ export const columns: ColumnDef<DeveloperKeyProps>[] = [
           );
         }
       },
-      {
-        accessorKey: "totalApiRequests",
-        header: ({ column }) => {
-          return (
-            <Button
-              variant="ghost"
-              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-            >
-                API Requests
-              <ArrowUpDown className="ml-2 h-4 w-4" />
-            </Button>
-          );
-        },
-        cell: async({ row }) =>{
-          const project = row.original;
+      // {
+      //   accessorKey: "totalApiRequests",
+      //   header: ({ column }) => {
+      //     return (
+      //       <Button
+      //         variant="ghost"
+      //         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+      //       >
+      //           API Requests
+      //         <ArrowUpDown className="ml-2 h-4 w-4" />
+      //       </Button>
+      //     );
+      //   },
+      //   cell: async({ row }) =>{
+      //     const project = row.original;
 
-          const totalApiRequests = project.totalApiRequests ?? 0;
+      //     const totalApiRequests = project.totalApiRequests ?? 0;
         
-          return (
-            <>
-              <span>{formatNumber(totalApiRequests)}</span>
-            </>
-          )
-        }
-      },
+      //     return (
+      //       <>
+      //         <span>{formatNumber(totalApiRequests)}</span>
+      //       </>
+      //     )
+      //   }
+      // },
       {
         accessorKey: "environment",
         header: ({ column }) => {
