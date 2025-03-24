@@ -212,7 +212,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
             </SelectItem>
           </SelectContent>
         </Select> */}
-        <Select value={timeRange} onValueChange={() => setTimeRange}>
+        <Select value={timeRange} onValueChange={(value: string) => setTimeRange(value as "24h" | "7d" | "30d" | "90d" | "all")}>
           <SelectTrigger className="w-[160px] rounded-lg sm:ml-auto" aria-label="Select a value">
             <SelectValue placeholder="Last 24 Hours" />
           </SelectTrigger>
