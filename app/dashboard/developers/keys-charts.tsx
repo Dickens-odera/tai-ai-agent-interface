@@ -26,7 +26,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { DeveloperApiKeyChartProps } from "@/lib/shared/interfaces"
-import { format, subDays, subHours } from "date-fns";
+import { format, subDays, subHours, subMinutes } from "date-fns";
 
 const chartData = [
   { date: "2024-04-01", successful: 222, failed: 150 },
@@ -138,7 +138,7 @@ const chartConfig = {
 
 export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
   //const [timeRange, setTimeRange] = React.useState("90d")
-  const [timeRange, setTimeRange] = React.useState<"24h" | "7d" | "30d" | "90d" | "all">("30d");
+  const [timeRange, setTimeRange] = React.useState<"5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "all">("30d");
 
   const _filteredData = chartData.filter((item) => {
     const date = new Date(item.date)
@@ -159,6 +159,15 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
     let startDate: Date;
 
     switch (timeRange) {
+      case "5min":
+        startDate = subMinutes(now, 5)
+        break;
+      case "15min":
+        startDate = subMinutes(now, 15)
+        break;
+      case "1h":
+        startDate = subHours(now, 1);
+        break;
       case "24h":
         startDate = subHours(now, 24);
         break;
