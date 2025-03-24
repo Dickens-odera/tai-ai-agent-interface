@@ -200,7 +200,11 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
             Showing total Api Requests for the selected period.
           </CardDescription>
         </div>
-        <Select value={timeRange} onValueChange={(value: string) => setTimeRange(value as "5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "all")}>
+        <Select 
+            value={timeRange} 
+            onValueChange={
+                (value: string) => setTimeRange(value as "5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "all")
+            }>
           <SelectTrigger className="w-[160px] rounded-lg sm:ml-auto" aria-label="Select a value">
             <SelectValue placeholder="Last 24 Hours" />
           </SelectTrigger>
@@ -293,7 +297,13 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               cursor={false}
               content={
                 <ChartTooltipContent
-                  labelFormatter={(value) => format(new Date(value), "MMM d")}
+                  labelFormatter={(value) => {
+                    const date = new Date(value);
+                    if (timeRange === "5min" || timeRange === "15min" || timeRange === "1h") {
+                      return format(date, "MMM d, HH:mm");
+                    }
+                    return format(date, "MMM d");
+                  }}
                   indicator="dot"
                 />
               }
