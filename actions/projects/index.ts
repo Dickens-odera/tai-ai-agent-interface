@@ -137,19 +137,19 @@ export const getActiveProjectsByUserId = async(
     });
 
     const apiKeysCount = await prisma.apiKey.groupBy({
-        by: ['id'],
+        by: ['projectId'],
         _count:{
             _all: true
         },
         where:{
-            id:{
+            projectId:{
                 in: projects.map((project) => project.id) as string[]
             }
         }
     });
 
     const countMap = new Map(
-        apiKeysCount.map((item) => [item.id, item._count._all])
+        apiKeysCount.map((item) => [item.projectId, item._count._all])
     );
 
     return projects.map((project) =>({
