@@ -1,7 +1,7 @@
 "use server"
 
 import { prisma } from "@/lib/prisma"
-import { DeveloperKeyProps, IResponse } from "@/lib/shared/interfaces"
+import { ApiKeyChartDataPoint, DeveloperKeyProps, IResponse } from "@/lib/shared/interfaces"
 import { ApiKeyFormSchema } from "@/schema"
 import { auth } from "@clerk/nextjs/server"
 import { ApiKey } from "@prisma/client"
@@ -230,7 +230,7 @@ export const deleteApiKeysByUserId = async({ userId }: { userId: string}) =>{
     }
 }
 
-export const getApiKeyChartData = async() =>{
+export const getApiKeyChartData = async() => {
     const user = await auth();
     if(!user || !user.userId) return;
 

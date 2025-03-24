@@ -565,7 +565,7 @@ function Developers() {
 
                   </div>
                   {
-                    totalApiRequests > 0 && (
+                    isDataLoaded.apiChartData && totalApiRequests > 0 && (
                       <>
                         <DeveloperKeyChart initialData={developerApiChartData}/>
                       </>

@@ -1,9 +1,9 @@
 "use client"
 
-import { getApiKeysByUserId } from "@/actions/apiKeys";
+import { getApiKeyChartData, getApiKeysByUserId } from "@/actions/apiKeys";
 import { fethApiRequests, getActiveProjectsByUserId, getApiUptimeByUserId } from "@/actions/projects";
 import { getSubscriptionByUserId } from "@/actions/stripe";
-import { ApiKeyChartDataPoint, DeveloperKeyProps, DeveloperProjectProps } from "@/lib/shared/interfaces";
+import { ApiKeyChartDataPoint, DeveloperApiKeyChartProps, DeveloperKeyProps, DeveloperProjectProps } from "@/lib/shared/interfaces";
 import { useAuth } from "@clerk/nextjs";
 import { ApiKey, ApiRequest, DeveloperProject, StripeSubscription } from "@prisma/client";
 import * as React from 'react';
@@ -19,6 +19,7 @@ interface GlobalContextProps {
     developerKeys: boolean;
     apiRequests:boolean;
     apiUptime: boolean;
+    apiChartData: boolean;
   };
   totalProjects: number;
   totalDeveloperKeys: number;
@@ -43,7 +44,8 @@ const initialGlobalContextValues: GlobalContextProps = {
     subscription: false,
     developerKeys: false,
     apiRequests: false,
-    apiUptime: false
+    apiUptime: false,
+    apiChartData: false
   },
   totalProjects: 0,
   totalDeveloperKeys: 0,
@@ -67,6 +69,8 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
   const [developerkeys, setDeveloperKeys ] = React.useState<DeveloperKeyProps[]>([])
   const [apiRequests, setApiRequests ] = React.useState<ApiRequest[]>([])
   const [developerProjects, setDeveloperProjects] = React.useState<DeveloperProjectProps[]>([]);
+  const [developerApiChartData, setDeveloperApiChartData] = React.useState<ApiKeyChartDataPoint[]>([]);
+
   const [upTime, setApiUptime] = React.useState<number>(0)
 
   const [isPro, setIsPro] = React.useState<boolean>(false);
@@ -76,6 +80,7 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
     developerKeys: false,
     apiRequests: false,
     apiUptime: false,
+    apiChartData: false
   });
 
   const fetchProjects = React.useCallback(async () => {
@@ -133,6 +138,14 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
     setIsLoaded(prev => ({ ...prev, apiUptime: true }));
   },[userId])
 
+  const fetchDeveloperChatData = React.useCallback(async() =>{
+    if(!userId) return;
+
+    const developerApiRequestData = await getApiKeyChartData();
+    setIsLoaded(prev => ({ ...prev, apiChartData: true }));
+    setDeveloperApiChartData(developerApiRequestData ?? [])
+  },[userId])
+
   React.useEffect(() => {
     if (!userId) return;
 
@@ -143,13 +156,15 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
           subscriptionPromise,
           apiKeysPromise,
           apiRequestsPromise,
-          apiUptimePromise
+          apiUptimePromise,
+          apiChartDataPromise
         ] = [
           fetchProjects(),
           fetchSubscription(),
           fetchApiKeys(),
           fetchApiRequests(),
-          fetchApiUptime()
+          fetchApiUptime(),
+          fetchDeveloperChatData()
         ];
 
         await Promise.all([
@@ -157,7 +172,8 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
           subscriptionPromise,
           apiKeysPromise,
           apiRequestsPromise,
-          apiUptimePromise
+          apiUptimePromise,
+          apiChartDataPromise
         ]);
       } catch (error) {
         console.error("Error loading data:", error);
@@ -185,7 +201,7 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
         fetchApiRequests,
         totalApiRequests: isLoaded.apiRequests ? apiRequests.length : 0,
         apiRequests,
-        developerApiChartData: []
+        developerApiChartData
       }}
     >
       {children}
