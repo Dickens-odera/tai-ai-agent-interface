@@ -200,7 +200,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
             Showing total Api Requests for the selected period.
           </CardDescription>
         </div>
-        <Select value={timeRange} onValueChange={(value: string) => setTimeRange(value as "24h" | "7d" | "30d" | "90d" | "all")}>
+        <Select value={timeRange} onValueChange={(value: string) => setTimeRange(value as "5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "all")}>
           <SelectTrigger className="w-[160px] rounded-lg sm:ml-auto" aria-label="Select a value">
             <SelectValue placeholder="Last 24 Hours" />
           </SelectTrigger>
