@@ -116,7 +116,7 @@ function StakeComponent() {
                     <Card>
                         <CardHeader>
                             <CardTitle>
-                                Stats
+                                TaiAi Staking Stats
                             </CardTitle>
                             <CardDescription>An overview of TaiAi staking statistics</CardDescription>
                         </CardHeader>
