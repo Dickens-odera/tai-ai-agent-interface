@@ -229,7 +229,7 @@ export function sanitizeUIMessages(messages: Array<Message>): Array<Message> {
 }
 
 export const formatNumber = (num: number | null) => {
-  if (!num || isNaN(num)) return "0";
+  if (num === undefined || num === null || isNaN(num)) return "0";
   num = Number(num);
 
   if (num < 1000) return num.toString();
