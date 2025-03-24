@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { DeveloperProjectSchema } from "@/schema";
 import { auth } from "@clerk/nextjs/server";
 import { ApiKey, ApiRequest, DeveloperProject } from "@prisma/client";
-import { IResponse } from "@/lib/shared/interfaces"
+import { DeveloperProjectProps, IResponse } from "@/lib/shared/interfaces"
 import * as z from 'zod';
 import { getApiKeysByUserId } from "../apiKeys";
 
@@ -119,14 +119,14 @@ export const getProjectById = async(
 
 export const getActiveProjectsByUserId = async(
     { userId }: { userId: string}
-): Promise<Array<DeveloperProject> | []> =>{
+): Promise<Array<DeveloperProjectProps> | []> =>{
     const user = await auth();
 
     if(!user || !user.userId){
         throw new Error("Unauthorzied");
     }
 
-    return await prisma.developerProject.findMany({
+    const projects = await prisma.developerProject.findMany({
         where:{
             userId: user.userId as string
             //isActive: true
@@ -134,7 +134,35 @@ export const getActiveProjectsByUserId = async(
         orderBy: {
             createdAt: 'desc'
         }
-    })
+    });
+
+    const apiKeysCount = await prisma.apiKey.groupBy({
+        by: ['id'],
+        _count:{
+            _all: true
+        },
+        where:{
+            id:{
+                in: projects.map((project) => project.id) as string[]
+            }
+        }
+    });
+
+    const countMap = new Map(
+        apiKeysCount.map((item) => [item.id, item._count._all])
+    );
+
+    return projects.map((project) =>({
+        id: project.id,
+        name: project.name,
+        description: project.description,
+        createdAt: project.createdAt,
+        updatedAt: project.updatedAt,
+        deletedAt: project.deletedAt,
+        isActive: project.isActive,
+        totalApiKeys: countMap.get(project.id) || 0
+
+    }))
 }
 
 export const getArchivedProjectsByUserId = async(

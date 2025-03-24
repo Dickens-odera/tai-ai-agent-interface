@@ -42,13 +42,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
   } from '@/components/ui/alert-dialog';
-export type ProjectProps = {
-    id: string;
-    name: string;
-    description?: string;
-    isActive: boolean;
-    createdAt: Date
-}
+
 import {
     Dialog,
     DialogContent,
@@ -62,8 +56,18 @@ import { DialogClose } from '@radix-ui/react-dialog';
 import { deleteProjectById, archiveProject, unarchiveProject } from '@/actions/projects';
 import { useGlobalContext } from '@/hooks/useGlobalContext';
 import { IconArrowBarToUp } from '@tabler/icons-react';
+import { DeveloperProjectProps } from '@/lib/shared/interfaces';
+import { formatNumber } from '@/lib/utils';
 
-export const columns: ColumnDef<ProjectProps>[] = [
+export type ProjectProps = {
+    id: string;
+    name: string;
+    description?: string;
+    isActive: boolean;
+    createdAt: Date
+}
+
+export const columns: ColumnDef<DeveloperProjectProps>[] = [
     // {
     //     id: "select",
     //     header: ({ table }) => (
@@ -137,6 +141,32 @@ export const columns: ColumnDef<ProjectProps>[] = [
             </Badge>
           );
         }
+      },
+      {
+        accessorKey: "totalApiKeys",
+        header: ({ column }) => {
+          return (
+            <Button
+              variant="ghost"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            >
+                API Keys
+                <ArrowUpDown className="ml-2 h-4 w-4" />
+            </Button>
+            );
+          },
+        cell: ({ row }) =>{
+          const project = row.original;
+      
+          const totalApiKeys = project.totalApiKeys ?? 0;
+              
+          return (
+              <>
+                <span>{formatNumber(totalApiKeys)}</span>
+                    
+              </>
+            )
+          }
       },
       {
         accessorKey: "createdAt",

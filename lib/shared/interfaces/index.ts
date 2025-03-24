@@ -147,3 +147,14 @@ export interface DeveloperKeyProps{
     identifier: string | null;
     totalApiRequests: number;
 }
+
+export interface DeveloperProjectProps {
+    id: string;
+    name: string;
+    description: string | null;
+    createdAt: Date;
+    updatedAt: Date | null;
+    deletedAt: Date | null;
+    isActive: boolean;
+    totalApiKeys: number;
+}

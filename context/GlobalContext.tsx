@@ -3,7 +3,7 @@
 import { getApiKeysByUserId } from "@/actions/apiKeys";
 import { fethApiRequests, getActiveProjectsByUserId, getApiUptimeByUserId } from "@/actions/projects";
 import { getSubscriptionByUserId } from "@/actions/stripe";
-import { DeveloperKeyProps } from "@/lib/shared/interfaces";
+import { DeveloperKeyProps, DeveloperProjectProps } from "@/lib/shared/interfaces";
 import { useAuth } from "@clerk/nextjs";
 import { ApiKey, ApiRequest, DeveloperProject, StripeSubscription } from "@prisma/client";
 import * as React from 'react';
@@ -24,7 +24,7 @@ interface GlobalContextProps {
   totalDeveloperKeys: number;
   totalApiRequests: number;
   apiUptimePercentage: number;
-  developerProjects: DeveloperProject[];
+  developerProjects: DeveloperProjectProps[];
   developerkeys: DeveloperKeyProps[];
   apiRequests: ApiRequest[];
   fetchProjects: () => Promise<void>;
@@ -64,7 +64,7 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
   const [userPlan, setUserPlan] = React.useState<StripeSubscription | null>(null);
   const [developerkeys, setDeveloperKeys ] = React.useState<DeveloperKeyProps[]>([])
   const [apiRequests, setApiRequests ] = React.useState<ApiRequest[]>([])
-  const [developerProjects, setDeveloperProjects] = React.useState<DeveloperProject[]>([]);
+  const [developerProjects, setDeveloperProjects] = React.useState<DeveloperProjectProps[]>([]);
   const [upTime, setApiUptime] = React.useState<number>(0)
 
   const [isPro, setIsPro] = React.useState<boolean>(false);
