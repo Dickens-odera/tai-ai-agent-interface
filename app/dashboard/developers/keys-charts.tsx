@@ -230,13 +230,11 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="5%"
-                  //stopColor="var(--color-desktop)"
                   stopColor="#43A047"
                   stopOpacity={0.8}
                 />
                 <stop
                   offset="95%"
-                  //stopColor="var(--color-desktop)"
                   stopColor="#43A047"
                   stopOpacity={0.1}
                 />
@@ -244,13 +242,11 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               <linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="5%"
-                  //stopColor="var(--color-mobile)"
                   stopColor="#E53935"
                   stopOpacity={0.8}
                 />
                 <stop
                   offset="95%"
-                  //stopColor="var(--color-mobile)"
                   stopColor="#E53935"
                   stopOpacity={0.1}
                 />
@@ -312,7 +308,6 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               dataKey="failed"
               type="natural"
               fill="url(#fillMobile)"
-              //stroke="var(--color-mobile)"
               stroke="#E53935"
               stackId="a"
             />
@@ -320,7 +315,6 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               dataKey="successful"
               type="natural"
               fill="url(#fillDesktop)"
-              //stroke="var(--color-desktop)"
               stroke="#43A047"
               stackId="a"
             />
