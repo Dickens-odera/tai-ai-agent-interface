@@ -1,5 +1,5 @@
 import React from 'react'
-import { DataTable } from './key-datarable'
+import { DataTable } from './key-datatable'
 
 function ApiKeysComponent({ keys, columns }: { keys: any, columns: any}) {
   return (

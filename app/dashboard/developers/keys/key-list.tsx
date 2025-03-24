@@ -1,6 +1,6 @@
 import { useGlobalContext } from '@/hooks/useGlobalContext';
 import React from 'react'
-import { ApiKeyShimmerLoader } from './key-datarable';
+import { ApiKeyShimmerLoader } from './key-datatable';
 import { columns } from './key-columns';
 import ApiKeysComponent from './api-keys';
 

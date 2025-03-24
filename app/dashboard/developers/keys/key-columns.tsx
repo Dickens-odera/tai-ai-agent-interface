@@ -67,7 +67,7 @@ export type KeyProps = {
     createdAt: Date;
     environment: string;
     identifier: string;
-    totalApiRequests?: number;
+    totalApiRequests: number;
 }
 
 export const columns: ColumnDef<KeyProps>[] = [
