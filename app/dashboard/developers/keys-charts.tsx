@@ -220,6 +220,11 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
     });
   }, [timeRange, initialData]);
 
+  const hasSuccessful = filteredData.some((item) => item.successful > 0);
+  const hasRedirected = filteredData.some((item) => item.redirected > 0);
+  const hasClientErrors = filteredData.some((item) => item.clientErrors > 0);
+  const hasServerErrors = filteredData.some((item) => item.serverErrors > 0);
+
   return (
     <Card>
       <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
@@ -309,9 +314,11 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               tickFormatter={(value) => {
                 const date = new Date(value);
                 if (timeRange === "5min" || timeRange === "15min" || timeRange === "1h") {
-                  return format(date, "HH:mm");
+                  return format(date, "HH:mm"); // Show time for short ranges
+                } else if (timeRange === "24h" || timeRange === "7d") {
+                  return format(date, "MMM d HH:mm"); // Show date and time for medium ranges
                 }
-                return format(date, "MMM d");
+                return format(date, "MMM d"); // Show only date for longer ranges
               }}
             />
             <ChartTooltip
@@ -329,34 +336,42 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                 />
               }
             />
-            <Area
-              dataKey="successful"
-              type="natural"
-              fill="url(#fillSuccessful)"
-              stroke="#43A047"
-              stackId="a"
-            />
-            <Area
-              dataKey="redirected"
-              type="natural"
-              fill="url(#fillRedirected)"
-              stroke="#FFA500"
-              stackId="a"
-            />
-            <Area
-              dataKey="clientErrors"
-              type="natural"
-              fill="url(#fillClientErrors)"
-              stroke="#E53935"
-              stackId="a"
-            />
-            <Area
-              dataKey="serverErrors"
-              type="natural"
-              fill="url(#fillServerErrors)"
-              stroke="#8B0000"
-              stackId="a"
-            />
+            {hasSuccessful && (
+              <Area
+                dataKey="successful"
+                type="natural"
+                fill="url(#fillSuccessful)"
+                stroke="#43A047"
+                stackId="a"
+              />
+            )}
+            {hasRedirected && (
+              <Area
+                dataKey="redirected"
+                type="natural"
+                fill="url(#fillRedirected)"
+                stroke="#FFA500"
+                stackId="a"
+              />
+            )}
+            {hasClientErrors && (
+              <Area
+                dataKey="clientErrors"
+                type="natural"
+                fill="url(#fillClientErrors)"
+                stroke="#E53935"
+                stackId="a"
+              />
+            )}
+            {hasServerErrors && (
+              <Area
+                dataKey="serverErrors"
+                type="natural"
+                fill="url(#fillServerErrors)"
+                stroke="#8B0000"
+                stackId="a"
+              />
+            )}
             <ChartLegend content={<ChartLegendContent />} />
           </AreaChart>
         </ChartContainer>
