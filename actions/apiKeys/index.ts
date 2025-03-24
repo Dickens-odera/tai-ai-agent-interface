@@ -6,6 +6,7 @@ import { ApiKeyFormSchema } from "@/schema"
 import { auth } from "@clerk/nextjs/server"
 import { ApiKey } from "@prisma/client"
 import * as z from 'zod'
+import { getProjectById } from "../projects"
 
 export const getApiKeysByUserId = async(
     { userId }: { userId: string }
@@ -35,6 +36,14 @@ export const getApiKeysByUserId = async(
         requestCounts.map((item) => [item.apiKeyId, item._count._all])
     );
 
+    const projects = await prisma.developerProject.findMany({
+        where:{
+            id:{
+                in: apiKeys.map((key) => key.projectId) as string[]
+            }
+        }
+    })
+
     return apiKeys.map((key) => ({
         //...key,
         //totalApiRequests: countMap.get(key.identifier) || 0,
@@ -46,7 +55,8 @@ export const getApiKeysByUserId = async(
         expiresAt: key.expiresAt,
         isActive: key.isActive,
         identifier: key.identifier,
-        totalApiRequests: countMap.get(key.identifier) || 0
+        totalApiRequests: countMap.get(key.identifier) || 0,
+        project: projects[0].name as string
     }));
 }
 

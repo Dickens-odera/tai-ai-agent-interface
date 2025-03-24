@@ -146,6 +146,7 @@ export interface DeveloperKeyProps{
     isActive: boolean;
     identifier: string | null;
     totalApiRequests: number;
+    project: string;
 }
 
 export interface DeveloperProjectProps {
