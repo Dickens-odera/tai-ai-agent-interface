@@ -165,7 +165,7 @@ export const columns: ColumnDef<KeyProps>[] = [
         
           return (
             <>
-              <span>{formatNumber(totalApiRequests as number)}</span>
+              <span>{formatNumber(totalApiRequests)}</span>
             </>
           )
         }
