@@ -63,7 +63,7 @@ function ApiUptimeShimmer(){
       <Card className="overflow-hidden bg-white shadow-lg rounded-xl border border-gray-100">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4 px-6 pt-6">
           <div className="h-5 w-1/3 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
-          <div className="h-4 w-4 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-full animate-shimmer" />
+          <div className="h-4 w-4 p-4 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-full animate-shimmer" />
         </CardHeader>
         <CardContent className="px-6 pb-6">
           <div className="w-full h-2.5 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-full animate-shimmer mb-2" />
