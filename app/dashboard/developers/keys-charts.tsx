@@ -25,8 +25,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { DeveloperApiKeyChartProps } from "@/lib/shared/interfaces"
+import { ApiRequestData, DeveloperApiKeyChartProps, ScalingConfig } from "@/lib/shared/interfaces"
 import { format, subDays, subHours, subMinutes } from "date-fns";
+import { formatNumber } from "@/lib/utils"
+import { getApiKeyChartData } from "@/actions/apiKeys"
 
 const chartConfig = {
   apiRequests: { label: "API Requests" },
@@ -59,6 +61,13 @@ export function ChartCardShimmer() {
 
 export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
   const [timeRange, setTimeRange] = React.useState<"5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "all">("7d");
+  const [data, setData] = React.useState<ApiRequestData[]>([]);
+  const [scalingConfig, setScalingConfig] = React.useState<ScalingConfig>({
+    yAxis: {
+      scale: 'linear',
+      label: 'Requests'
+    }
+  });
 
   const filteredData = React.useMemo(() => {
     const now = new Date();
@@ -98,6 +107,58 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
     });
   }, [timeRange, initialData]);
 
+  const aggregateHighVolumeData = (
+    rawData: ApiRequestData[], 
+    maxDataPoints: number = 500
+  ): ApiRequestData[] => {
+    if (rawData.length <= maxDataPoints) return rawData;
+  
+    const aggregatedData: ApiRequestData[] = [];
+    const intervalSize = Math.ceil(rawData.length / maxDataPoints);
+  
+    for (let i = 0; i < rawData.length; i += intervalSize) {
+      const chunk = rawData.slice(i, i + intervalSize);
+      
+      const aggregatedPoint: ApiRequestData = {
+        date: chunk[Math.floor(chunk.length / 2)].date, // Middle timestamp
+        successful: chunk.reduce((sum, item) => sum + item.successful, 0),
+        redirected: chunk.reduce((sum, item) => sum + item.redirected, 0),
+        clientErrors: chunk.reduce((sum, item) => sum + item.clientErrors, 0),
+        serverErrors: chunk.reduce((sum, item) => sum + item.serverErrors, 0),
+      };
+  
+      aggregatedData.push(aggregatedPoint);
+    }
+  
+    return aggregatedData;
+  };
+
+  const useLogarithmicScaling = (data: ApiRequestData[]): ScalingConfig => {
+    const maxValue = Math.max(
+      Math.max(...data.map(d => d.successful)),
+      Math.max(...data.map(d => d.redirected)),
+      Math.max(...data.map(d => d.clientErrors)),
+      Math.max(...data.map(d => d.serverErrors))
+    );
+  
+    // If daily requests exceed 100,000, consider log scaling
+    if (maxValue > 100000) {
+      return {
+        yAxis: {
+          scale: 'log',
+          label: 'Requests (Log Scale)'
+        }
+      };
+    }
+  
+    return {
+      yAxis: {
+        scale: 'linear',
+        label: 'Requests'
+      }
+    };
+  };
+  
   const hasSuccessful = filteredData.some((item) => item.successful > 0);
   const hasRedirected = filteredData.some((item) => item.redirected > 0);
   const hasClientErrors = filteredData.some((item) => item.clientErrors > 0);
@@ -109,6 +170,25 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
   const maxDate = dates.length > 0 ? new Date(Math.max(...dates.map((d) => d.getTime()))) : new Date();
   const spansMultipleDays = minDate.toDateString() !== maxDate.toDateString();
   const spansMultipleYears = minDate.getFullYear() !== maxDate.getFullYear();
+
+  React.useEffect(() => {
+    const fetchData = async () => {
+      const chartData = await getApiKeyChartData({
+        page: 1,
+        pageSize: 1000,
+        startDate: subDays(new Date(), 30),
+        endDate: new Date()
+      });
+
+      if (chartData) {
+        const processedData = aggregateHighVolumeData(chartData);
+        setData(processedData);
+        setScalingConfig(useLogarithmicScaling(processedData));
+      }
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <Card>
@@ -145,7 +225,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
           //className="aspect-auto h-[250px] w-full"
           className="aspect-auto h-[350px] w-full"
         >
-          <AreaChart data={filteredData}>
+          <AreaChart data={data}>
             <defs>
               <linearGradient id="fillSuccessful" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#43A047" stopOpacity={0.8} />
@@ -199,6 +279,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                     return spansMultipleYears ? format(date, "MMM d, yyyy") : format(date, "MMM d");
                   }}
                   indicator="dot"
+                  
                 />
               }
             />

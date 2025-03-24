@@ -179,3 +179,25 @@ export interface StripePlanProps {
     stripePriceId: string;
     stripeCurrentPeriodEnd: Date | null;
 }
+
+export interface ChartDataParams {
+    page?: number;
+    pageSize?: number;
+    startDate?: Date;
+    endDate?: Date;
+}
+
+export interface ApiRequestData {
+  date: string;
+  successful: number;
+  redirected: number;
+  clientErrors: number;
+  serverErrors: number;
+}
+
+export interface ScalingConfig {
+  yAxis: {
+    scale: 'linear' | 'log';
+    label: string;
+  };
+}

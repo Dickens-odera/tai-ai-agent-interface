@@ -1,7 +1,7 @@
 "use server"
 
 import { prisma } from "@/lib/prisma"
-import { ApiKeyChartDataPoint, DeveloperKeyProps, IResponse } from "@/lib/shared/interfaces"
+import { ApiKeyChartDataPoint, ChartDataParams, DeveloperKeyProps, IResponse } from "@/lib/shared/interfaces"
 import { ApiKeyFormSchema } from "@/schema"
 import { auth } from "@clerk/nextjs/server"
 import { ApiKey } from "@prisma/client"
@@ -230,21 +230,38 @@ export const deleteApiKeysByUserId = async({ userId }: { userId: string}) =>{
     }
 }
 
-export const getApiKeyChartData = async() => {
-    const user = await auth();
-    if(!user || !user.userId) return;
+export const getApiKeyChartData = async(
+        params: ChartDataParams = {}
+    ) => {
+        const user = await auth();
+        if(!user || !user.userId) return;
 
-    const apiRequests = await prisma.apiRequest.findMany({
-        where:{
-            userId: user.userId as string
-        },
-        select:{
+        const { 
+            page = 1, 
+            pageSize = 1000, 
+            startDate, 
+            endDate 
+        } = params;
+
+        const apiRequests = await prisma.apiRequest.findMany({
+            where: {
+            userId: user.userId as string,
+            ...(startDate && endDate && {
+                requestTimestamp: {
+                gte: startDate,
+                lte: endDate
+                }
+            })
+            },
+            select: {
             requestTimestamp: true,
             statusCode: true
-        },
-        orderBy:{
+            },
+            skip: (page - 1) * pageSize,
+            take: pageSize,
+            orderBy: {
             requestTimestamp: 'asc'
-        }
+            }
     });
 
     // Aggregate data by date
