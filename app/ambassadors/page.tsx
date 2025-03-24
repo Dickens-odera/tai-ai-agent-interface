@@ -12,6 +12,7 @@ import {
   Cog, 
   Cuboid, 
   Dot, 
+  Loader2, 
   Network, 
   PiggyBank, 
   Rocket,
@@ -235,7 +236,16 @@ function AmbasssadorRegistrationForm({
                 type="submit" 
                 className="w-full bg-gradient-to-r to-orange-600 from-purple-600 hover:to-purple-600 hover:from-orange-600 text-white"
               >
-                Join Program
+                  {isPending ? (
+                      <>
+                          <div className="flex flex-row gap-2 items-center justify-center">
+                              <Loader2 className="h-8 w-8 animate-spin" />
+                                Processing...
+                          </div>
+                      </>
+                      ) : (
+                           'Join Program'
+                      )}
               </Button>
             
             </div>
