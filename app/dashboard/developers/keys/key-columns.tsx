@@ -162,12 +162,12 @@ export const columns: ColumnDef<DeveloperKeyProps>[] = [
         cell: async({ row }) =>{
           const project = row.original;
 
-          const totalApiRequests = project.totalApiRequests ?? 0;
+          //const totalApiRequests = project.totalApiRequests ?? 0;
         
           return (
             <>
               {/* <span>{formatNumber(totalApiRequests)}</span> */}
-              <p>{totalApiRequests}</p>
+              <span>0</span>
             </>
           )
         }
