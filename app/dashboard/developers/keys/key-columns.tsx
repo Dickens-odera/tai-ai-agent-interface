@@ -159,15 +159,15 @@ export const columns: ColumnDef<DeveloperKeyProps>[] = [
             </Button>
           );
         },
-        cell: async({ row }) =>{
+        cell: ({ row }) =>{
           const project = row.original;
 
-          //const totalApiRequests = project.totalApiRequests ?? 0;
+          const totalApiRequests = project.totalApiRequests ?? 0;
         
           return (
             <>
-              {/* <span>{formatNumber(totalApiRequests)}</span> */}
-              <span>0</span>
+              <span>{formatNumber(totalApiRequests)}</span>
+              
             </>
           )
         }
