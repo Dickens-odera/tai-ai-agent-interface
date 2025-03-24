@@ -190,7 +190,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
           <CardTitle>Api Requests - Interactive</CardTitle>
           <CardDescription>
             {/* Showing total Api Requests for the last 3 months */}
-            Showing total Api Requests for the last {timeRange}
+            Showing total Api Requests for the selected period.
           </CardDescription>
         </div>
         {/* <Select value={timeRange} onValueChange={setTimeRange}>
@@ -262,7 +262,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} />
-            <XAxis
+            {/* <XAxis
               dataKey="date"
               tickLine={false}
               axisLine={false}
@@ -275,8 +275,16 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                   day: "numeric",
                 })
               }}
+            /> */}
+            <XAxis
+              dataKey="date"
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              minTickGap={32}
+              tickFormatter={(value) => format(new Date(value), "MMM d")}
             />
-            <ChartTooltip
+            {/* <ChartTooltip
               cursor={false}
               content={
                 <ChartTooltipContent
@@ -286,6 +294,15 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                       day: "numeric",
                     })
                   }}
+                  indicator="dot"
+                />
+              }
+            /> */}
+            <ChartTooltip
+              cursor={false}
+              content={
+                <ChartTooltipContent
+                  labelFormatter={(value) => format(new Date(value), "MMM d")}
                   indicator="dot"
                 />
               }
