@@ -225,7 +225,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
           //className="aspect-auto h-[250px] w-full"
           className="aspect-auto h-[350px] w-full"
         >
-          <AreaChart data={data}>
+          <AreaChart data={filteredData}>
             <defs>
               <linearGradient id="fillSuccessful" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#43A047" stopOpacity={0.8} />

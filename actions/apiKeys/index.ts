@@ -248,19 +248,19 @@ export const getApiKeyChartData = async(
             userId: user.userId as string,
             ...(startDate && endDate && {
                 requestTimestamp: {
-                gte: startDate,
-                lte: endDate
+                    gte: startDate,
+                    lte: endDate
                 }
             })
             },
             select: {
-            requestTimestamp: true,
-            statusCode: true
+                requestTimestamp: true,
+                statusCode: true
             },
             skip: (page - 1) * pageSize,
             take: pageSize,
             orderBy: {
-            requestTimestamp: 'asc'
+                requestTimestamp: 'asc'
             }
     });
 
