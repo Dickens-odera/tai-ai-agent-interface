@@ -36,14 +36,22 @@ export const getApiKeysByUserId = async(
         requestCounts.map((item) => [item.apiKeyId, item._count._all])
     );
 
-    const projects = await prisma.developerProject.findFirst({
-        where:{
-            id:{
-                in: apiKeys.map((key) => key.projectId) as string[]
-            }
-        }
-    })
-    
+    const projects = await prisma.developerProject.findMany({
+        where: {
+          id: {
+            in: apiKeys.map((key) => key.projectId).filter(Boolean) as string[],
+          },
+        },
+        select: {
+            id: true,
+            name: true,
+        },
+      });
+
+    const projectMap = new Map(
+        projects.map((project) => [project.id, project.name])
+    );
+
     return apiKeys.map((key) => ({
         //...key,
         //totalApiRequests: countMap.get(key.identifier) || 0,
@@ -56,7 +64,7 @@ export const getApiKeysByUserId = async(
         isActive: key.isActive,
         identifier: key.identifier,
         totalApiRequests: countMap.get(key.identifier) || 0,
-        project: projects!.name as string
+        project: projectMap.get(key.projectId as string) || "",
     }));
 }
 
