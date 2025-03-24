@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { CreditCard, BarChart, Users, CheckIcon, ArrowRight } from "lucide-react"
 import { useGlobalContext } from "@/hooks/useGlobalContext"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { formatNumber } from "@/lib/utils"
 
 function StakeComponent() {
     const [selectedTab, setSelectedTab] = useState<string>("staking")
@@ -124,30 +125,37 @@ function StakeComponent() {
                         <Card>
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">Total Staked</CardTitle>
-                            <BarChart className="h-4 w-4 text-muted-foreground" />
+                            <div className="p-2 rounded-full bg-gray-100">
+                                <BarChart className="h-4 w-4 text-purple-600" />
+                            </div>
                           </CardHeader>
                           <CardContent>
-                            <div className="text-2xl font-bold">$0</div>
+                            <div className="text-2xl font-bold">{`$${formatNumber(0)}`}</div>
                             <p className="text-xs text-muted-foreground">Valuation of TaiAi staked</p>
                           </CardContent>
                         </Card>
                         <Card>
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">Active Users</CardTitle>
-                            <Users className="h-4 w-4 text-muted-foreground" />
+                            <div className="p-2 rounded-full bg-gray-100">
+                              <Users className="h-4 w-4 text-purple-600" />
+                            </div>
+                            
                           </CardHeader>
                           <CardContent>
-                            <div className="text-2xl font-bold">0</div>
+                            <div className="text-2xl font-bold">{formatNumber(0)}</div>
                             <p className="text-xs text-muted-foreground">Total number of stakers</p>
                           </CardContent>
                         </Card>
                         <Card>
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">My Position</CardTitle>
-                            <CreditCard className="h-4 w-4 text-muted-foreground" />
+                            <div className="p-2 rounded-full bg-gray-100">
+                              <CreditCard className="h-4 w-4 text-purple-600" />
+                            </div>
                           </CardHeader>
                           <CardContent>
-                            <div className="text-2xl font-bold">0</div>
+                            <div className="text-2xl font-bold">{`${formatNumber(0)} TaiAi`}</div>
                             <p className="text-xs text-muted-foreground">Amount of TaiAi staked</p>
                           </CardContent>
                         </Card>
