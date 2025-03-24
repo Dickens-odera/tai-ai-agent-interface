@@ -58,6 +58,7 @@ import { IconArrowBarToUp } from '@tabler/icons-react';
 import { archiveApiKey, deleteApiKey, unarchiveApiKey } from '@/actions/apiKeys';
 import { useAuth } from '@clerk/nextjs';
 import { formatNumber } from '@/lib/utils';
+import { DeveloperKeyProps } from '@/lib/shared/interfaces';
 
 export type KeyProps = {
     id: string;
@@ -70,7 +71,7 @@ export type KeyProps = {
     totalApiRequests: number;
 }
 
-export const columns: ColumnDef<KeyProps>[] = [
+export const columns: ColumnDef<DeveloperKeyProps>[] = [
     // {
     //     id: "select",
     //     header: ({ table }) => (

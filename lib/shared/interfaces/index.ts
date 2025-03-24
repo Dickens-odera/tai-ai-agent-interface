@@ -134,4 +134,16 @@ export interface IResponse{
     error: string;
     success: string;
     data: any
-  }
+}
+
+export interface DeveloperKeyProps{
+    id: string;
+    name: string | null;
+    description: string | null;
+    environment: string | null;
+    createdAt: Date;
+    expiresAt: Date | null;
+    isActive: boolean;
+    identifier: string | null;
+    totalApiRequests: number;
+}

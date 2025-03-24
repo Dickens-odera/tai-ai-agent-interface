@@ -1,7 +1,7 @@
 "use server"
 
 import { prisma } from "@/lib/prisma"
-import { IResponse } from "@/lib/shared/interfaces"
+import { DeveloperKeyProps, IResponse } from "@/lib/shared/interfaces"
 import { ApiKeyFormSchema } from "@/schema"
 import { auth } from "@clerk/nextjs/server"
 import { ApiKey } from "@prisma/client"
@@ -9,7 +9,7 @@ import * as z from 'zod'
 
 export const getApiKeysByUserId = async(
     { userId }: { userId: string }
-): Promise<Array<ApiKey> | []> =>{
+): Promise<Array<DeveloperKeyProps> | []> =>{
     const apiKeys = await prisma.apiKey.findMany({
         where: {
             userId
@@ -36,8 +36,17 @@ export const getApiKeysByUserId = async(
     );
 
     return apiKeys.map((key) => ({
-        ...key,
-        totalApiRequests: countMap.get(key.identifier) || 0,
+        //...key,
+        //totalApiRequests: countMap.get(key.identifier) || 0,
+        id: key.id,
+        name: key.name,
+        description: key.description,
+        environment: key.environment,
+        createdAt: key.createdAt,
+        expiresAt: key.expiresAt,
+        isActive: key.isActive,
+        identifier: key.identifier,
+        totalApiRequests: countMap.get(key.identifier) || 0
     }));
 }
 
