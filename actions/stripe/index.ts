@@ -100,7 +100,7 @@ export const getSubscriptionByUserId = async(
     });
 }
 
-export const updateUserSubscription= async(
+export const updateUserSubscription = async(
     subscription: Stripe.Subscription
 ): Promise<StripeSubscription> =>{
     return await prisma.stripeSubscription.update({
@@ -118,18 +118,10 @@ export const updateUserSubscription= async(
 
 export const getUserSubscription = async(
     userId: string
-): Promise<StripePlanProps | null> =>{
-    const subscription = await prisma.stripeSubscription.findUnique({
+): Promise<StripeSubscription | null> =>{
+    return await prisma.stripeSubscription.findUnique({
         where: {
             userId: userId
         },
     });
-
-    return {
-        id: subscription?.id as string,
-        planAlias: subscription?.planAlias as string,
-        stripeCurrentPeriodEnd: subscription?.stripeCurrentPeriodEnd as Date,
-        stripePriceId: subscription?.stripePriceId as string,
-        userId: subscription?.userId as string
-    }
 }
