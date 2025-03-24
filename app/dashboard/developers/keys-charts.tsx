@@ -137,8 +137,7 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
-  //const [timeRange, setTimeRange] = React.useState("90d")
-  const [timeRange, setTimeRange] = React.useState<"5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "all">("30d");
+  const [timeRange, setTimeRange] = React.useState<"5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "all">("7d");
 
   const _filteredData = chartData.filter((item) => {
     const date = new Date(item.date)
@@ -206,6 +205,9 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
             <SelectValue placeholder="Last 24 Hours" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
+            <SelectItem value="5min" className="rounded-lg">Last 5 Minutes</SelectItem>
+            <SelectItem value="15min" className="rounded-lg">Last 15 Minutes</SelectItem>
+            <SelectItem value="1h" className="rounded-lg">Last 1 Hour</SelectItem>
             <SelectItem value="24h" className="rounded-lg">Last 24 Hours</SelectItem>
             <SelectItem value="7d" className="rounded-lg">Last 7 Days</SelectItem>
             <SelectItem value="30d" className="rounded-lg">Last 30 Days</SelectItem>
