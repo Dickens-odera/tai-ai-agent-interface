@@ -1,3 +1,5 @@
+"use client"
+
 import { useGlobalContext } from '@/hooks/useGlobalContext';
 import React from 'react'
 import { ApiKeyShimmerLoader } from './key-datatable';
