@@ -9,7 +9,7 @@ export const useCheckActiveSubscription = async(userId: string|null|undefined) =
 
     const subscription = await getUserSubscription(userId);
 
-    if(!subscription || subscription == null){
+    if(!subscription || subscription == null || subscription == undefined){
         return false;
     }
 

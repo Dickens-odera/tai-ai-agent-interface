@@ -169,3 +169,11 @@ export interface ApiKeyChartDataPoint {
 export interface DeveloperApiKeyChartProps {
     initialData: ApiKeyChartDataPoint[];
 }
+
+export interface StripePlanProps {
+    id: string;
+    userId: string;
+    planAlias: string;
+    stripePriceId: string;
+    stripeCurrentPeriodEnd: Date | null;
+}

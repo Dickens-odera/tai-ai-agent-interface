@@ -3,7 +3,7 @@
 import { getApiKeyChartData, getApiKeysByUserId } from "@/actions/apiKeys";
 import { fethApiRequests, getActiveProjectsByUserId, getApiUptimeByUserId } from "@/actions/projects";
 import { getSubscriptionByUserId } from "@/actions/stripe";
-import { ApiKeyChartDataPoint, DeveloperApiKeyChartProps, DeveloperKeyProps, DeveloperProjectProps } from "@/lib/shared/interfaces";
+import { ApiKeyChartDataPoint, DeveloperApiKeyChartProps, DeveloperKeyProps, DeveloperProjectProps, StripePlanProps } from "@/lib/shared/interfaces";
 import { useAuth } from "@clerk/nextjs";
 import { ApiKey, ApiRequest, DeveloperProject, StripeSubscription } from "@prisma/client";
 import * as React from 'react';

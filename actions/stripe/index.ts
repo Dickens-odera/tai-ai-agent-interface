@@ -2,7 +2,7 @@
 
 import { stripe } from '@/lib/helpers/stripe';
 import { prisma } from '@/lib/prisma';
-import { IStripeCheckoutTransactionParams, IStripeSubscription } from '@/lib/shared/interfaces';
+import { IStripeCheckoutTransactionParams, IStripeSubscription, StripePlanProps } from '@/lib/shared/interfaces';
 import { currentUser} from '@clerk/nextjs/server';
 import { StripeSubscription } from '@prisma/client';
 import { redirect } from 'next/navigation';
@@ -118,22 +118,18 @@ export const updateUserSubscription= async(
 
 export const getUserSubscription = async(
     userId: string
-): Promise<StripeSubscription | null> =>{
-    return await prisma.stripeSubscription.findUnique({
+): Promise<StripePlanProps | null> =>{
+    const subscription = await prisma.stripeSubscription.findUnique({
         where: {
             userId: userId
         },
-        select: {
-            stripeSubscriptionId: true,
-            stripeCurrentPeriodEnd: true,
-            stripeCustomerId: true,
-            stripePriceId: true,
-            createdAt: true,
-            deletedAt: true,
-            updatedAt: true,
-            id: true,
-            userId: true,
-            planAlias: true
-        }
     });
+
+    return {
+        id: subscription?.id as string,
+        planAlias: subscription?.planAlias as string,
+        stripeCurrentPeriodEnd: subscription?.stripeCurrentPeriodEnd as Date,
+        stripePriceId: subscription?.stripePriceId as string,
+        userId: subscription?.userId as string
+    }
 }
