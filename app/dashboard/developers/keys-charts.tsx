@@ -138,7 +138,7 @@ const chartConfig = {
 
 export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
   //const [timeRange, setTimeRange] = React.useState("90d")
-  const [timeRange, setTimeRange] = React.useState<"24h" | "7d" | "30d" | "90d" | "all">("90d");
+  const [timeRange, setTimeRange] = React.useState<"24h" | "7d" | "30d" | "90d" | "all">("30d");
 
   const _filteredData = chartData.filter((item) => {
     const date = new Date(item.date)
