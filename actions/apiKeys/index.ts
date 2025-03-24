@@ -249,7 +249,7 @@ export const getApiKeyChartData = async() => {
 
     // Aggregate data by date
     const aggregatedData = apiRequests.reduce((acc, req) => {
-        const date = format(new Date(req.requestTimestamp), "yyyy-MM-dd");
+        const date = format(new Date(req.requestTimestamp), "yyyy-MM-dd HH:mm"); //yyyy-MM-dd
         if (!acc[date]) {
         acc[date] = { date, successful: 0, failed: 0 };
         }

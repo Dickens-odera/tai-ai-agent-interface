@@ -289,7 +289,8 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                   labelFormatter={(value) => {
                     const date = new Date(value);
                     if (timeRange === "5min" || timeRange === "15min" || timeRange === "1h") {
-                      return format(date, "MMM d, HH:mm");
+                      //return format(date, "MMM d, HH:mm");
+                      return format(date, "HH:mm");
                     }
                     return format(date, "MMM d");
                   }}
