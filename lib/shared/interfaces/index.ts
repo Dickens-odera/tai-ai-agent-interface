@@ -163,7 +163,9 @@ export interface DeveloperProjectProps {
 export interface ApiKeyChartDataPoint {
     date: string;
     successful: number;
-    failed: number;
+    redirected: number;
+    clientErrors: number;
+    serverErrors: number;
 }
   
 export interface DeveloperApiKeyChartProps {

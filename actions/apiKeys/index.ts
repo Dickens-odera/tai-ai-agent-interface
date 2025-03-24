@@ -249,17 +249,33 @@ export const getApiKeyChartData = async() => {
 
     // Aggregate data by date
     const aggregatedData = apiRequests.reduce((acc, req) => {
-        const date = format(new Date(req.requestTimestamp), "yyyy-MM-dd HH:mm"); //yyyy-MM-dd
+        const date = format(new Date(req.requestTimestamp), "yyyy-MM-dd HH:mm"); // Minute-level granularity
         if (!acc[date]) {
-        acc[date] = { date, successful: 0, failed: 0 };
+          acc[date] = {
+            date,
+            successful: 0,     // 2xx
+            redirected: 0,     // 3xx
+            clientErrors: 0,   // 4xx
+            serverErrors: 0,   // 5xx
+          };
         }
-        if (req.statusCode === 200 || req.statusCode === 201) {
-        acc[date].successful += 1;
+    
+        const status = req.statusCode;
+        if (status >= 200 && status < 300) {
+          acc[date].successful += 1;      // 200 OK, 201 Created, 204 No Content, etc.
+        } else if (status >= 300 && status < 400) {
+          acc[date].redirected += 1;      // 301 Moved Permanently, 302 Found, etc.
+        } else if (status >= 400 && status < 500) {
+          acc[date].clientErrors += 1;    // 400 Bad Request, 404 Not Found, etc.
+        } else if (status >= 500 && status < 600) {
+          acc[date].serverErrors += 1;    // 500 Internal Server Error, 503 Service Unavailable, etc.
         } else {
-        acc[date].failed += 1;
+          // Handle rare or invalid status codes (e.g., 0, 999) as client errors by default
+          acc[date].clientErrors += 1;
         }
+    
         return acc;
-    }, {} as Record<string, { date: string; successful: number; failed: number }>);
+      }, {} as Record<string, { date: string; successful: number; redirected: number; clientErrors: number; serverErrors: number }>);
 
     // Convert to array format
     const chartData = Object.values(aggregatedData);

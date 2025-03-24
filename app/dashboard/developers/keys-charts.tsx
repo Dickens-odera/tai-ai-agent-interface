@@ -122,19 +122,27 @@ const chartData = [
   { date: "2024-06-30", successful: 446, failed: 400 },
 ]
 
+// const chartConfig = {
+//   visitors: {
+//     label: "Api Requests",
+//   },
+//   successful: {
+//     label: "Successful Requests",
+//     color: "hsl(var(--chart-1))",
+//   },
+//   failed: {
+//     label: "Failed Requests",
+//     color: "hsl(var(--chart-2))",
+//   },
+// } satisfies ChartConfig
+
 const chartConfig = {
-  visitors: {
-    label: "Api Requests",
-  },
-  successful: {
-    label: "Successful Requests",
-    color: "hsl(var(--chart-1))",
-  },
-  failed: {
-    label: "Failed Requests",
-    color: "hsl(var(--chart-2))",
-  },
-} satisfies ChartConfig
+  visitors: { label: "API Requests" },
+  successful: { label: "Successful Requests", color: "#43A047" }, // Green
+  redirected: { label: "Redirected Requests", color: "#FFA500" }, // Orange
+  clientErrors: { label: "Client Errors", color: "#E53935" }, // Red
+  serverErrors: { label: "Server Errors", color: "#8B0000" }, // Dark Red
+} satisfies ChartConfig;
 
 export function ChartCardShimmer() {
   return (
@@ -247,7 +255,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
           className="aspect-auto h-[250px] w-full"
         >
           <AreaChart data={filteredData}>
-            <defs>
+            {/* <defs>
               <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="5%"
@@ -272,6 +280,24 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                   stopOpacity={0.1}
                 />
               </linearGradient>
+            </defs> */}
+            <defs>
+              <linearGradient id="fillSuccessful" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#43A047" stopOpacity={0.8} />
+                <stop offset="95%" stopColor="#43A047" stopOpacity={0.1} />
+              </linearGradient>
+              <linearGradient id="fillRedirected" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#FFA500" stopOpacity={0.8} />
+                <stop offset="95%" stopColor="#FFA500" stopOpacity={0.1} />
+              </linearGradient>
+              <linearGradient id="fillClientErrors" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#E53935" stopOpacity={0.8} />
+                <stop offset="95%" stopColor="#E53935" stopOpacity={0.1} />
+              </linearGradient>
+              <linearGradient id="fillServerErrors" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#8B0000" stopOpacity={0.8} />
+                <stop offset="95%" stopColor="#8B0000" stopOpacity={0.1} />
+              </linearGradient>
             </defs>
             <CartesianGrid vertical={false} />
             <XAxis
@@ -280,7 +306,13 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               axisLine={false}
               tickMargin={8}
               minTickGap={32}
-              tickFormatter={(value) => format(new Date(value), "MMM d")}
+              tickFormatter={(value) => {
+                const date = new Date(value);
+                if (timeRange === "5min" || timeRange === "15min" || timeRange === "1h") {
+                  return format(date, "HH:mm");
+                }
+                return format(date, "MMM d");
+              }}
             />
             <ChartTooltip
               cursor={false}
@@ -289,8 +321,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                   labelFormatter={(value) => {
                     const date = new Date(value);
                     if (timeRange === "5min" || timeRange === "15min" || timeRange === "1h") {
-                      //return format(date, "MMM d, HH:mm");
-                      return format(date, "HH:mm");
+                      return format(date, "MMM d, HH:mm");
                     }
                     return format(date, "MMM d");
                   }}
@@ -299,22 +330,41 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               }
             />
             <Area
-              dataKey="failed"
+              dataKey="successful"
               type="natural"
-              fill="url(#fillMobile)"
+              fill="url(#fillSuccessful)"
+              stroke="#43A047"
+              stackId="a"
+            />
+            <Area
+              dataKey="redirected"
+              type="natural"
+              fill="url(#fillRedirected)"
+              stroke="#FFA500"
+              stackId="a"
+            />
+            <Area
+              dataKey="clientErrors"
+              type="natural"
+              fill="url(#fillClientErrors)"
               stroke="#E53935"
               stackId="a"
             />
             <Area
-              dataKey="successful"
+              dataKey="serverErrors"
               type="natural"
-              fill="url(#fillDesktop)"
-              stroke="#43A047"
+              fill="url(#fillServerErrors)"
+              stroke="#8B0000"
               stackId="a"
             />
             <ChartLegend content={<ChartLegendContent />} />
           </AreaChart>
         </ChartContainer>
+        {filteredData.length === 0 && (
+          <div className="text-center text-muted-foreground mt-4">
+            No data available for the selected period.
+          </div>
+        )}
       </CardContent>
     </Card>
   )
