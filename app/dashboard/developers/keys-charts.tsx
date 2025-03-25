@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 
 import {
   Card,
@@ -171,6 +171,44 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
   const spansMultipleDays = minDate.toDateString() !== maxDate.toDateString();
   const spansMultipleYears = minDate.getFullYear() !== maxDate.getFullYear();
 
+  const maxStackedValue = filteredData.reduce((max, item) => {
+    const total = (item.successful || 0) + (item.redirected || 0) + (item.clientErrors || 0) + (item.serverErrors || 0);
+    return Math.max(max, total);
+  }, 0);
+
+  const formatPeriod = (filteredPeriod: string) =>{
+    let _period: string;
+    switch (filteredPeriod) {
+      case "5min":
+        _period = "last 5 Minutes"
+        break;
+      case "15min":
+        _period = "last 15 Minutes"
+        break;
+      case "1h":
+        _period = "last 1 Hour"
+        break;
+      case "24h":
+        _period = "last 24 Hours"
+        break;
+      case "7d":
+        _period = "last 7 Days"
+        break;
+      case "30d":
+        _period = "last 30 Days"
+        break;
+      case "90d":
+        _period = "last 90 Days"
+        break;
+      case "all":
+        return "selected period";
+      default:
+        _period = "last 24 Hours"
+    }
+
+    return _period;
+  }
+
   React.useEffect(() => {
     const fetchData = async () => {
       const chartData = await getApiKeyChartData({
@@ -196,7 +234,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
         <div className="grid flex-1 gap-1 text-center sm:text-left">
           <CardTitle>Api Requests - Interactive</CardTitle>
           <CardDescription>
-            Showing total Api Requests for the selected period.
+            {`Showing total Api Requests for the ${formatPeriod(timeRange)}.`}
           </CardDescription>
         </div>
         <Select 
@@ -208,9 +246,9 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
             <SelectValue placeholder="Last 24 Hours" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
-            {/* <SelectItem value="5min" className="rounded-lg">Last 5 Minutes</SelectItem>
+            <SelectItem value="5min" className="rounded-lg">Last 5 Minutes</SelectItem>
             <SelectItem value="15min" className="rounded-lg">Last 15 Minutes</SelectItem>
-            <SelectItem value="1h" className="rounded-lg">Last 1 Hour</SelectItem> */}
+            <SelectItem value="1h" className="rounded-lg">Last 1 Hour</SelectItem>
             <SelectItem value="24h" className="rounded-lg">Last 24 Hours</SelectItem>
             <SelectItem value="7d" className="rounded-lg">Last 7 Days</SelectItem>
             <SelectItem value="30d" className="rounded-lg">Last 30 Days</SelectItem>
@@ -222,12 +260,10 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
       <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
         <ChartContainer
           config={chartConfig}
-          //className="aspect-auto h-[250px] w-full"
           className="aspect-auto h-[250px] w-full"
         >
           <AreaChart 
               data={filteredData}
-             
               >
             <defs>
               <linearGradient id="fillSuccessful" x1="0" y1="0" x2="0" y2="1">
@@ -264,6 +300,24 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                   return spansMultipleYears ? format(date, "MMM d, yyyy") : format(date, "MMM d");
                 }
                 return spansMultipleYears ? format(date, "MMM d, yyyy") : format(date, "MMM d");
+              }}
+            />
+            <YAxis
+              tickLine={false}
+              axisLine={false}
+              allowDecimals={false}
+              tickMargin={8}
+              domain={[0, Math.ceil(maxStackedValue * 1.1)]}
+              tickFormatter={(value) => formatNumber(value)}
+              label={{
+                value: "API Requests", 
+                angle: -90, 
+                position: 'insideLeft', 
+                style: { 
+                  textAnchor: 'middle',
+                  //fontWeight: 'bold',
+                  color: "black" 
+                }
               }}
             />
             <ChartTooltip

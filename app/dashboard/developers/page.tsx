@@ -5,7 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { CreditCard, BarChart, Users, CheckIcon, ArrowRight, Copy, Search, Loader } from "lucide-react"
-import { sampleApiRequestsData, subscriptionPlans } from "@/lib/constants"
+import { sampleApiRequestsData, sampleData, subscriptionPlans } from "@/lib/constants"
 import { IStripeCheckoutTransactionParams, ISubscriptionPlan } from "@/lib/shared/interfaces"
 import { cn, formatNumber } from "@/lib/utils"
 import { initiatePlanUpgrade } from "@/actions/stripe"
@@ -577,6 +577,7 @@ function Developers() {
                         <DeveloperKeyChart 
                           initialData={developerApiChartData}
                           //initialData={sampleApiRequestsData}
+                          //initialData={sampleData}
                           />
                       </>
                     )
