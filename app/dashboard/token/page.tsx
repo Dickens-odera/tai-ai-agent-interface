@@ -20,6 +20,9 @@ function StakeComponent() {
     const [stakeDuration, setStakeDuration] = useState<number>(30)
     const [percentageStake, setPercentageStake] = useState("0")
 
+    const [selectedStakingTab, setSelectedStakingTab] = useState<string>("stake")
+
+
     const userBalance = 20000
 
     const handleStake = () => {
@@ -63,8 +66,16 @@ function StakeComponent() {
                         </CardHeader>
                        
                         <CardContent className="space-y-6">
-                        <div className="space-y-2">
-                            <Label>Select Stake Amount</Label>
+                          <Tabs defaultValue={selectedStakingTab} onValueChange={setSelectedStakingTab} className="w-full">
+                              <TabsList className={`grid gap-1 sm:gap-2 grid-cols-2 w-full bg-gray-50 items-start justify-start`}>
+                                <TabsTrigger  className="tabs-trigger-btn" value="stake">Stake</TabsTrigger>
+                                <TabsTrigger className="tabs-trigger-btn" value="unstake">Withdraw</TabsTrigger>
+                              </TabsList>
+                              <TabsContent value="stake">
+                            <Card>
+                              <CardContent className="space-y-4">
+                              <div className="space-y-2 mt-4">
+                            <Label >Select Stake Amount</Label>
                             <RadioGroup value={percentageStake} onValueChange={handlePercentageChange} className="flex flex-wrap gap-2">
                                 {["10", "25", "50", "75", "100"].map((percent) => (
                                 <div key={percent} className="flex items-center space-x-2">
@@ -78,7 +89,8 @@ function StakeComponent() {
                                 </div>
                             </RadioGroup>
                         </div>
-                            <div className="space-y-2">
+
+                        <div className="space-y-2">
                             <Label htmlFor="stake-amount">Stake Amount</Label>
                             <Input
                                 id="stake-amount"
@@ -106,12 +118,47 @@ function StakeComponent() {
                                 {(stakeAmount * (stakeDuration / 365) * 0.1).toFixed(2)} TaiAi
                             </p>
                             </div>
-                        </CardContent>
-                        <CardFooter>
-                            <Button className="w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 px-4" onClick={handleStake}>
+
+                            <Button 
+                            disabled
+                            className="w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 px-4" onClick={handleStake}>
                                Stake
                             </Button>
-                        </CardFooter>
+                              </CardContent>
+                            </Card>
+                              </TabsContent>
+
+                              <TabsContent value="unstake">
+                                <Card>
+                                  <CardContent className="space-y-4">
+                                  <div className="space-y-2 mt-4">
+                                  <Label htmlFor="stake-amount">Amount</Label>
+                                  <Input
+                                      id="stake-amount"
+                                      type="number"
+                                      placeholder="Enter amount to unstake"
+                                      value={stakeAmount.toString()}
+                                      onChange={(e) => handleStakeAmountChange(e.target.value)}
+                                  />
+                            <p className="text-sm text-muted-foreground">Available balance: {userBalance} TaiAi</p>
+                            </div>
+                                  </CardContent>
+                                  <CardFooter>
+                                  <Button 
+                                    disabled
+                                    className="w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 px-4" onClick={handleStake}>
+                                      Withdraw
+                                  </Button>
+                                  </CardFooter>
+                                </Card>
+                              </TabsContent>
+                          </Tabs>
+                      
+                           
+                        </CardContent>
+                        {/* <CardFooter>
+
+                        </CardFooter> */}
                     </Card>
                     <Card>
                         <CardHeader>
