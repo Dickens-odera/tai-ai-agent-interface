@@ -223,7 +223,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
         <ChartContainer
           config={chartConfig}
           //className="aspect-auto h-[250px] w-full"
-          className="aspect-auto min-h-[250px] w-full"
+          className="aspect-auto h-[250px] w-full"
         >
           <AreaChart data={filteredData}>
             <defs>
@@ -279,9 +279,9 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                     return spansMultipleYears ? format(date, "MMM d, yyyy") : format(date, "MMM d");
                   }}
                   indicator="dot"
-                  
                 />
               }
+              formatter={(value) => formatNumber(value as number)}
             />
             {hasSuccessful && (
               <Area
