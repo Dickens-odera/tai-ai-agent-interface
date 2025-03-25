@@ -306,6 +306,7 @@ function Developers() {
                                                   variant="secondary" 
                                                   className="rounded-md"
                                                   disabled={isPending}
+                                                  onClick={() => {form.reset()}}
                                                   >
                                                     Cancel
                                                 </Button>
@@ -420,6 +421,7 @@ function Developers() {
                                               variant="secondary" 
                                               className="rounded-md"
                                               disabled={isPending}
+                                              onClick={() =>{form.reset()}}
                                               >
                                                 Cancel
                                             </Button>
@@ -724,6 +726,7 @@ function Developers() {
                                               variant="secondary" 
                                               className="rounded-md"
                                               disabled={isPending}
+                                              onClick={() => {keyForm.reset()}}
                                               >
                                                 Cancel
                                             </Button>
@@ -895,6 +898,7 @@ function Developers() {
                                                         variant="secondary" 
                                                         className="rounded-md"
                                                         disabled={isPending}
+                                                        onClick={() =>{keyForm.reset()}}
                                                         >
                                                           Cancel
                                                       </Button>
