@@ -279,9 +279,9 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                     return spansMultipleYears ? format(date, "MMM d, yyyy") : format(date, "MMM d");
                   }}
                   indicator="dot"
+                  formatter={(value) => formatNumber(value as number)}
                 />
               }
-              formatter={(value) => formatNumber(value as number)}
             />
             {hasSuccessful && (
               <Area
