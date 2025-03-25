@@ -223,6 +223,12 @@ export const navItems: NavItem[] = [
         icon: 'stake',
         label: 'stake'
     },
+    {
+      title: "Airdrops",
+      href:"/dashboard/airdrops",
+      icon: 'airdrop',
+      label: 'airdrop'
+    },
     // {
     //   title: "Settings",
     //   href: "/dashboard/settings",

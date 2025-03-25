@@ -58,6 +58,7 @@ import {
     InfoIcon,
     HandCoinsIcon,
     Users2Icon,
+    PiggyBank,
   } from "lucide-react";
   
   export type Icon = LucideIcon;
@@ -113,8 +114,9 @@ import {
     bollingerBands: ChartCandlestick,
     settings2: Settings2,
     info:InfoIcon,
-    stake: HandCoinsIcon,
+    stake: PiggyBank,
     ambassadors: Users2Icon,
+    airdrop: HandCoinsIcon,
     gitHub: ({ ...props }: LucideProps) => (
       <svg
         aria-hidden="true"
