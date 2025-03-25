@@ -60,7 +60,7 @@ export function ChartCardShimmer() {
 }
 
 export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
-  const [timeRange, setTimeRange] = React.useState<"5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "all">("7d");
+  const [timeRange, setTimeRange] = React.useState<"5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "180d" | "365d" | "all">("7d");
   const [data, setData] = React.useState<ApiRequestData[]>([]);
   const [scalingConfig, setScalingConfig] = React.useState<ScalingConfig>({
     yAxis: {
@@ -72,6 +72,8 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
   const filteredData = React.useMemo(() => {
     const now = new Date();
     let startDate: Date;
+
+    //24hrs, 7days, 30Days, 3Months, 6Months, 12 Months
 
     switch (timeRange) {
       case "5min":
@@ -93,7 +95,13 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
         startDate = subDays(now, 30);
         break;
       case "90d":
-        startDate = subDays(now, 90);
+        startDate = subDays(now, 90); //3 Months
+        break;
+      case "180d":
+        startDate = subDays(now, 180); // 6 Months
+        break;
+      case "365d":
+        startDate = subDays(now, 365); //12 Months
         break;
       case "all":
         return initialData; // No filtering for "All Time"
@@ -198,7 +206,13 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
         _period = "last 30 Days"
         break;
       case "90d":
-        _period = "last 90 Days"
+        _period = "last 3 Months"
+        break;
+      case "180d":
+        _period = "last 6 Months";
+        break;
+      case "365d":
+        _period = "last 12 Months";
         break;
       case "all":
         return "selected period";
@@ -240,19 +254,21 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
         <Select 
             value={timeRange} 
             onValueChange={
-                (value: string) => setTimeRange(value as "5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "all")
+                (value: string) => setTimeRange(value as "5min" | "15min" | "1h" | "24h" | "7d" | "30d" | "90d" | "180d" | "365d" | "all")
             }>
           <SelectTrigger className="w-[160px] rounded-lg sm:ml-auto" aria-label="Select a value">
             <SelectValue placeholder="Last 24 Hours" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
-            <SelectItem value="5min" className="rounded-lg">Last 5 Minutes</SelectItem>
+            {/* <SelectItem value="5min" className="rounded-lg">Last 5 Minutes</SelectItem>
             <SelectItem value="15min" className="rounded-lg">Last 15 Minutes</SelectItem>
-            <SelectItem value="1h" className="rounded-lg">Last 1 Hour</SelectItem>
+            <SelectItem value="1h" className="rounded-lg">Last 1 Hour</SelectItem> */}
             <SelectItem value="24h" className="rounded-lg">Last 24 Hours</SelectItem>
             <SelectItem value="7d" className="rounded-lg">Last 7 Days</SelectItem>
             <SelectItem value="30d" className="rounded-lg">Last 30 Days</SelectItem>
-            <SelectItem value="90d" className="rounded-lg">Last 90 Days</SelectItem>
+            <SelectItem value="90d" className="rounded-lg">Last 3 Months</SelectItem>
+            <SelectItem value="180d" className="rounded-lg">Last 6 Months</SelectItem>
+            <SelectItem value="365d" className="rounded-lg">Last 12 Months</SelectItem>
             <SelectItem value="all" className="rounded-lg">All Time</SelectItem>
           </SelectContent>
         </Select>
