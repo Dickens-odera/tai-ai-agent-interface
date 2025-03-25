@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { Button } from "@/components/ui/button"
-import { CreditCard, BarChart, Users, CheckIcon, ArrowRight } from "lucide-react"
+import { CreditCard, BarChart, Users, CheckIcon, ArrowRight, PiggyBankIcon, PiggyBank } from "lucide-react"
 import { useGlobalContext } from "@/hooks/useGlobalContext"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { formatNumber } from "@/lib/utils"
@@ -151,12 +151,24 @@ function StakeComponent() {
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">My Position</CardTitle>
                             <div className="p-2 rounded-full bg-gray-100">
-                              <CreditCard className="h-4 w-4 text-purple-600" />
+                              <PiggyBank className="h-4 w-4 text-purple-600" />
                             </div>
                           </CardHeader>
                           <CardContent>
                             <div className="text-2xl font-bold">{`${formatNumber(0)} TaiAi`}</div>
                             <p className="text-xs text-muted-foreground">Amount of TaiAi staked</p>
+                          </CardContent>
+                        </Card>
+                        <Card>
+                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">TaiAi Balance</CardTitle>
+                            <div className="p-2 rounded-full bg-gray-100">
+                              <CreditCard className="h-4 w-4 text-purple-600" />
+                            </div>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="text-2xl font-bold">{`${formatNumber(0)} TaiAi`}</div>
+                            <p className="text-xs text-muted-foreground">Amount of $TaiAi held</p>
                           </CardContent>
                         </Card>
                       </div>
