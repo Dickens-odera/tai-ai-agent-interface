@@ -32,10 +32,10 @@ import { getApiKeyChartData } from "@/actions/apiKeys"
 
 const chartConfig = {
   apiRequests: { label: "API Requests" },
-  successful: { label: "Successful Requests", color: "#43A047" }, // Green
-  redirected: { label: "Redirected Requests", color: "#FFA500" }, // Orange
-  clientErrors: { label: "Client Errors", color: "#E53935" }, // Red
-  serverErrors: { label: "Server Errors", color: "#8B0000" }, // Dark Red
+  successful: { label: "Successful ", color: "#43A047" }, // Green
+  redirected: { label: "Redirected ", color: "#FFA500" }, // Orange
+  clientErrors: { label: "Client Errors ", color: "#E53935" }, // Red
+  serverErrors: { label: "Server Errors ", color: "#8B0000" }, // Dark Red
 } satisfies ChartConfig;
 
 export function ChartCardShimmer() {
@@ -141,7 +141,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
       Math.max(...data.map(d => d.serverErrors))
     );
   
-    // If daily requests exceed 100,000, consider log scaling
+    // If daily requests exceed 100,000, log scale
     if (maxValue > 100000) {
       return {
         yAxis: {
@@ -225,7 +225,10 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
           //className="aspect-auto h-[250px] w-full"
           className="aspect-auto h-[250px] w-full"
         >
-          <AreaChart data={filteredData}>
+          <AreaChart 
+              data={filteredData}
+             
+              >
             <defs>
               <linearGradient id="fillSuccessful" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#43A047" stopOpacity={0.8} />
@@ -279,7 +282,7 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                     return spansMultipleYears ? format(date, "MMM d, yyyy") : format(date, "MMM d");
                   }}
                   indicator="dot"
-                  formatter={(value) => formatNumber(value as number)}
+                  valueFormatter={(value) => formatNumber(value as number)}
                 />
               }
             />
