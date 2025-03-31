@@ -15,6 +15,7 @@ import Logo from '@/app/assets/logo/apple-touch-icon.png';
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import { useClientMediaQuery } from '@/hooks/use-client-media-query';
 import { useGlobalContext } from "@/hooks/useGlobalContext";
+import { Zap } from 'lucide-react';
 
 interface DashboardNavProps {
   items: NavItem[];
@@ -154,7 +155,10 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
 
                       <CardFooter>
                           <Button className="w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white">
-                            <Link href="/dashboard/billing">Upgrade to Pro</Link>
+                            <Link href="/dashboard/billing" className="flex flex-row items-center gasp-2 justify-center">
+                            <Zap className="mr-2 h-4 w-4" />
+                              Upgrade to Pro
+                            </Link>
                           </Button>
                       </CardFooter>
             </Card>

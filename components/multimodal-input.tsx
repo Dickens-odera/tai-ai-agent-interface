@@ -350,7 +350,7 @@ function PureMultimodalInput({
         onChange={handleInput}
         onKeyDown={handleKeyDown}
         className={cx(
-          'min-h-[24px] max-h-[calc(75dvh)] overflow-hidden resize-none rounded-2xl !text-base bg-gray-50 pb-10 dark:border-zinc-700',
+          'min-h-[24px] max-h-[calc(75dvh)] overflow-hidden resize-none rounded-2xl !text-base bg-gray-50 dark:text-black pb-10 dark:border-zinc-700',
           className,
         )}
         rows={2}
