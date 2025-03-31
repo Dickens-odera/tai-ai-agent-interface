@@ -22,10 +22,10 @@ export default async function RootLayout({
 
   return (
     <>
-      <Script
+      {/* <Script
         src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"
         strategy="beforeInteractive"
-      />
+      /> */}
       
       <ClerkProvider 
         waitlistUrl="/waitlist"
@@ -42,7 +42,7 @@ export default async function RootLayout({
           <GlobalContextProvider>
                   <SidebarProvider 
                     defaultOpen={isCollapsed}
-                    className='bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'
+                    //className='bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'
                     >
                       <AppSidebar/>
                       <SidebarInset className='flex-1 overflow-hidden flex flex-col mt-4 '>

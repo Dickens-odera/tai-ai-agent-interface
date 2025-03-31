@@ -9,6 +9,7 @@ import { PlusIcon } from '@/components/icons';
 import { useSidebar } from '@/components/ui/sidebar';
 import { memo } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { useTheme } from 'next-themes';
 
 export function PureChatHeader({
   chatId,
@@ -17,11 +18,12 @@ export function PureChatHeader({
 }) {
   const router = useRouter();
   const { open } = useSidebar();
+  const {theme} = useTheme()
 
   const { width: windowWidth } = useWindowSize();
 
   return (
-    <header className="flex sticky top-0 bg-background py-1.5 items-center px-2 md:px-2 gap-2 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
+    <header className={`flex sticky top-0 bg-background py-1.5 items-center px-2 md:px-2 gap-2 ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''}`}>
       <SidebarToggle />
 
       {(!open || windowWidth < 768) && (

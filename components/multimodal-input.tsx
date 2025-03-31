@@ -31,6 +31,7 @@ import { SuggestedActions } from '@/components/suggested-actions';
 import equal from 'fast-deep-equal';
 import { TickerSuggestions } from '@/components/ticker-suggestions';
 import { useQueryLoading } from '@/hooks/use-query-loading';
+import { useTheme } from 'next-themes';
 
 const TICKER_SUGGESTIONS = ['BTC', 'SOL', 'ETH', 'DOGE', 'TRUMP'];
 
@@ -71,6 +72,7 @@ function PureMultimodalInput({
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { width } = useWindowSize();
+  const {theme} = useTheme()
 
   useEffect(() => {
     if (textareaRef.current) {
@@ -296,7 +298,7 @@ function PureMultimodalInput({
   };
 
   return (
-    <div className="relative w-full flex flex-col gap-4 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
+    <div className={`relative w-full flex flex-col gap-4 ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''}`}>
       {messages.length === 0 &&
         attachments.length === 0 &&
         uploadQueue.length === 0 && (

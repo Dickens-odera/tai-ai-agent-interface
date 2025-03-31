@@ -12,6 +12,7 @@ import { IVote } from '@/lib/shared/interfaces';
 import { fetcher } from '@/lib/utils';
 import { useBlockSelector } from '@/hooks/use-block';
 import { Block } from './block';
+import { useTheme } from 'next-themes';
 
 function ChatArea({
 id,
@@ -23,6 +24,7 @@ isReadonly
     isReadonly: boolean;
 }) {
     const { mutate } = useSWRConfig();
+    const {theme} = useTheme()
 
     const {
       messages,
@@ -74,7 +76,7 @@ isReadonly
 
     return (
      <>
-         <div className="flex flex-col min-w-0 h-dvh bg-background overflow-scroll scrollbar-hide bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
+         <div className={`flex flex-col min-w-0 h-dvh bg-background overflow-scroll scrollbar-hide ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''}`}>
           <PureChatHeader 
             chatId={id}
           />

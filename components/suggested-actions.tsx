@@ -54,7 +54,7 @@ function PureSuggestedActions({ chatId, append }: SuggestedActionsProps) {
           exit={{ opacity: 0, y: 20 }}
           transition={{ delay: 0.05 * index }}
           key={`suggested-action-${suggestedAction.title}-${index}`}
-          className="block hover:bg-zinc-50 hover:scale-105 hover:border-zinc-400 transition-all duration-500 ease-in-out hover:mx-2"
+          className="block  hover:scale-105 hover:border-zinc-400 transition-all duration-500 ease-in-out hover:mx-2"
         >
           <Button
             variant="ghost"
