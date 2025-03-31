@@ -37,7 +37,7 @@ export const NavLink = ({
   return (
     <Link
       href={href}
-      className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 text-gray-600 hover:text-orange-500 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
+      className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
     >
       {children}
     </Link>
@@ -99,7 +99,7 @@ export default function Header() {
           </SignedIn>
 
         <SignedOut>
-        <ThemeToggle/>
+        
           <SignUpButton>
             <NavLink href="/sign-up">Sign Up</NavLink>
           </SignUpButton>
@@ -107,6 +107,7 @@ export default function Header() {
             <NavLink href="/sign-in">Sign In</NavLink>
           </SignInButton>
         </SignedOut>
+        <ThemeToggle/>
       </div>
 
       <Sheet open={open} onOpenChange={setOpen}>
@@ -119,7 +120,7 @@ export default function Header() {
             <MenuIcon />
           </SheetTrigger>
           <SheetContent side="left" className="!px-0">
-            <div className="space-y-4 py-4 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] h-full overflow-scroll scrollbar-hide">
+            <div className={`space-y-4 py-4 ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''} h-full overflow-scroll scrollbar-hide`}>
               <div className="px-3 py-2">
               <span className="flex items-center gap-2 shrink-0 ">
             <Image
