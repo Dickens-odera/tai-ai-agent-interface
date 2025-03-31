@@ -52,9 +52,20 @@ function StakeComponent() {
         </CardHeader>
               <CardContent>
                 <Tabs defaultValue={selectedTab} onValueChange={setSelectedTab} className="w-full">
-                  <TabsList className={`grid gap-1 sm:gap-2 grid-cols-2 w-[300px] sm:w-[300px] bg-gray-50 items-start justify-start`}>
-                    <TabsTrigger  className="tabs-trigger-btn" value="staking">Staking</TabsTrigger>
-                    <TabsTrigger className="tabs-trigger-btn" value="tokenomics">Tokenomics</TabsTrigger>
+                  <TabsList className={`grid gap-1 sm:gap-2 grid-cols-2 w-[300px] sm:w-[300px]  items-start justify-start`
+                  //bg-gray-50
+
+                  }>
+                    <TabsTrigger  
+                      //className="tabs-trigger-btn" 
+                      value="staking">
+                        Staking
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      //className="tabs-trigger-btn" 
+                      value="tokenomics">
+                        Tokenomics
+                    </TabsTrigger>
                   </TabsList>
                   <TabsContent value="staking">
                     <div className="mt-6 space-y-4 ">
@@ -67,9 +78,19 @@ function StakeComponent() {
                        
                         <CardContent className="space-y-6">
                           <Tabs defaultValue={selectedStakingTab} onValueChange={setSelectedStakingTab} className="w-full">
-                              <TabsList className={`grid gap-1 sm:gap-2 grid-cols-2 w-full bg-gray-50 items-start justify-start`}>
-                                <TabsTrigger  className="tabs-trigger-btn" value="stake">Stake</TabsTrigger>
-                                <TabsTrigger className="tabs-trigger-btn" value="unstake">Withdraw</TabsTrigger>
+                              <TabsList className={`grid gap-1 sm:gap-2 grid-cols-2 w-full  items-start justify-start`
+                                //bg-gray-50
+                              }>
+                                <TabsTrigger  
+                                  //className="tabs-trigger-btn" 
+                                  value="stake">
+                                    Stake
+                                </TabsTrigger>
+                                <TabsTrigger 
+                                  //className="tabs-trigger-btn" 
+                                  value="unstake">
+                                    Unstake
+                                </TabsTrigger>
                               </TabsList>
                               <TabsContent value="stake">
                             <Card>
@@ -172,7 +193,7 @@ function StakeComponent() {
                         <Card>
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">Total Staked</CardTitle>
-                            <div className="p-2 rounded-full bg-gray-100">
+                            <div className="p-2 rounded-full bg-gray-100 dark:bg-transparent">
                                 <BarChart className="h-4 w-4 text-purple-600" />
                             </div>
                           </CardHeader>
@@ -184,7 +205,7 @@ function StakeComponent() {
                         <Card>
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">Active Users</CardTitle>
-                            <div className="p-2 rounded-full bg-gray-100">
+                            <div className="p-2 rounded-full bg-gray-100 dark:bg-transparent">
                               <Users className="h-4 w-4 text-purple-600" />
                             </div>
                             
@@ -197,7 +218,7 @@ function StakeComponent() {
                         <Card>
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">My Position</CardTitle>
-                            <div className="p-2 rounded-full bg-gray-100">
+                            <div className="p-2 rounded-full bg-gray-100 dark:bg-transparent">
                               <PiggyBank className="h-4 w-4 text-purple-600" />
                             </div>
                           </CardHeader>
@@ -209,7 +230,7 @@ function StakeComponent() {
                         <Card>
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">TaiAi Balance</CardTitle>
-                            <div className="p-2 rounded-full bg-gray-100">
+                            <div className="p-2 rounded-full bg-gray-100 dark:bg-transparent">
                               <CreditCard className="h-4 w-4 text-purple-600" />
                             </div>
                           </CardHeader>

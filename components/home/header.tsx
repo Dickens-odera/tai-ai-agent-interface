@@ -24,6 +24,8 @@ import {
 } from "@/components/ui/navigation-menu"
 import MainMobileNav from "../mobile-nav";
 import { Separator } from "@radix-ui/react-separator";
+import { useTheme } from 'next-themes';
+import { ThemeToggle } from "../theme/theme-toggle";
 
 export const NavLink = ({
   href,
@@ -46,9 +48,10 @@ export default function Header() {
   const scrollPosition = useScrollPosition()
   const isMobile = useClientMediaQuery('(max-width: 600px)')
   const [open, setOpen] = useState(false);
-  
+  const {theme} = useTheme()
+
   return (
-    <nav className={`sticky top-0 z-50 transition-shadow  flex items-center justify-between px-8 py-4  bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]
+    <nav className={`sticky top-0 z-50 transition-shadow  flex items-center justify-between px-8 py-4  ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''}
     mx-auto ${scrollPosition > 0 ? 'rounded-lg shadow-lg bg-opacity-70 backdrop-blur-3xl backdrop-filter': 'shadow-none'}`}>
       <div className="flex container items-center justify-center mx-auto">
       <div className="flex lg:flex-1">
@@ -90,12 +93,13 @@ export default function Header() {
                   </NavigationMenuItem>
                 </NavigationMenuList>
               </NavigationMenu>
-
+            <ThemeToggle/>
               <UserButton afterSwitchSessionUrl="/" showName={false}/>
             </div>
           </SignedIn>
 
         <SignedOut>
+        <ThemeToggle/>
           <SignUpButton>
             <NavLink href="/sign-up">Sign Up</NavLink>
           </SignUpButton>
@@ -152,7 +156,7 @@ export default function Header() {
       {
         !isMobile && (
           <>
-          <div className="flex lg:justify-end lg:flex-1">
+          <div className="flex lg:justify-end lg:flex-1 gap-1">
         <SignedOut>
           <SignUpButton>
             <NavLink href="/sign-up">Sign Up</NavLink>
@@ -161,6 +165,7 @@ export default function Header() {
             <NavLink href="/sign-in">Sign In</NavLink>
           </SignInButton>
         </SignedOut>
+        <ThemeToggle/>
         <SignedIn>
           <UserButton afterSwitchSessionUrl="/" showName={false}/>
         </SignedIn>

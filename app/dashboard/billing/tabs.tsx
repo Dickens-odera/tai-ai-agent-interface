@@ -58,9 +58,19 @@ export default function TabSection() {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className={`grid gap-1 sm:gap-2 grid-cols-2 w-[300px] sm:w-[300px] bg-gray-50 items-start justify-start`}>
-            <TabsTrigger  className="tabs-trigger-btn" value="plans">Plans</TabsTrigger>
-            <TabsTrigger className="tabs-trigger-btn" value="billing">Billing</TabsTrigger>
+          <TabsList className={`grid gap-1 sm:gap-2 grid-cols-2 w-[300px] sm:w-[300px]  items-start justify-start`
+            // /bg-gray-50
+          }>
+            <TabsTrigger  
+              //className="tabs-trigger-btn" 
+              value="plans">
+                Plans
+            </TabsTrigger>
+            <TabsTrigger 
+              //className="tabs-trigger-btn" 
+              value="billing">
+                Billing
+            </TabsTrigger>
             {/* <TabsTrigger  className="tabs-trigger-btn" value="overview">Billing Address</TabsTrigger> */}
           </TabsList>
           <TabsContent value="plans">

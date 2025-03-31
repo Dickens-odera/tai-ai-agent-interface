@@ -1,3 +1,5 @@
+"use client"
+
 import BgGradient from "@/components/common/bg-gradient";
 import Header from "@/components/home/header";
 import { SignIn } from "@clerk/nextjs";
@@ -5,18 +7,20 @@ import Footer from "@/components/home/footer";
 import images from '@/lib/shared/images';
 import Image from "next/image";
 import { BackgroundAnimationV2 } from "@/components/home/backgrounds/background-animation";
+import { useTheme } from "next-themes";
 
 export default function SignInPage() {
+  const {theme} = useTheme()
   return (
     <>
     <Header />
-    <main className="flex justify-center items-center py-16 mx-auto w-full inset-0 h-full bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
+    <main className={`flex justify-center items-center py-16 mx-auto w-full inset-0 h-full ${theme === 'light' ?  'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]' :''}`}>
       <BgGradient>
          <BackgroundAnimationV2 />
         <SignIn />
       </BgGradient>
     </main>
-           <footer className="bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] flex h-20 py-24 px-12 z-20 relative overflow-hidden flex-col gap-2 items-center justify-center">
+           <footer className={`${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''} flex h-20 py-24 px-12 z-20 relative overflow-hidden flex-col gap-2 items-center justify-center`}>
            <div className="flex flex-row gap-2">
              <a href="https://twitter.com/ajiraPayDefi" target="_blank">
                <Image src={images.XLogo} className="w-6 h-6" alt="xLogo"/>

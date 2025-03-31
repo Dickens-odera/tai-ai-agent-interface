@@ -56,6 +56,7 @@ import { Loader2 } from 'lucide-react';
 import { useSWRConfig } from 'swr';
 import { Progress } from "@/components/ui/progress";
 import { ChartCardShimmer, DeveloperKeyChart } from "./keys-charts"
+import { useTheme } from 'next-themes';
 
 function ApiUptimeShimmer(){
   return (
@@ -74,7 +75,9 @@ function ApiUptimeShimmer(){
   );
 }
 
-function Developers() {      
+function Developers() {    
+  const { theme } = useTheme()
+
   const [selectedTab, setSelectedTab] = useState("projects")
   const [isPending, startTransition] = useTransition()
   const [open, setOpen] = useState<boolean>(false);
@@ -215,7 +218,7 @@ function Developers() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl overflow-scroll scrollbar-hide h-full">
+    <div className={`mx-auto max-w-7xl overflow-scroll scrollbar-hide h-full ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''}`}>
             <div className="w-full">
           <CardHeader>
             <CardTitle>Developers</CardTitle>
@@ -223,9 +226,20 @@ function Developers() {
           </CardHeader>
           <CardContent>
             <Tabs defaultValue={selectedTab} onValueChange={setSelectedTab} className="w-full">
-              <TabsList className={`grid gap-1 sm:gap-2 grid-cols-2 w-[300px] bg-gray-50 items-start justify-start`}>
-                <TabsTrigger  className="tabs-trigger-btn" value="projects">Projects</TabsTrigger>
-                <TabsTrigger className="tabs-trigger-btn" value="keys">API Keys</TabsTrigger>
+              <TabsList className={`grid gap-1 sm:gap-2 grid-cols-2 w-[300px]  items-start justify-start`
+
+              //bg-gray-50
+              }>
+                <TabsTrigger  
+                  //className="tabs-trigger-btn" 
+                  value="projects">
+                    Projects
+                </TabsTrigger>
+                <TabsTrigger 
+                  //className="tabs-trigger-btn" 
+                  value="keys">
+                    API Keys
+                </TabsTrigger>
               </TabsList>
               <TabsContent value="projects">
               {
@@ -465,7 +479,7 @@ function Developers() {
                         <Card>
                           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                             <CardTitle className="text-sm font-medium">Total Projects</CardTitle>
-                            <div className="p-2 rounded-full bg-gray-100">
+                            <div className="p-2 rounded-full bg-gray-100 dark:bg-inherit">
                               <BarChart className="h-4 w-4 text-purple-600" />
                             </div>
                           </CardHeader>
@@ -491,7 +505,7 @@ function Developers() {
                             <CardTitle className="text-sm font-medium">
                               API Uptime
                             </CardTitle>
-                            <div className="p-2 rounded-full bg-gray-100">
+                            <div className="p-2 rounded-full bg-gray-100 dark:bg-inherit">
                               <BarChart className="h-4 w-4 text-purple-600" />
                             </div>
                           </CardHeader>
@@ -522,7 +536,7 @@ function Developers() {
                               Total API Keys
                             </CardTitle>
                             {/* <CreditCard className="h-4 w-4 text-muted-foreground" /> */}
-                            <div className="p-2 rounded-full bg-gray-100">
+                            <div className="p-2 rounded-full bg-gray-100 dark:bg-inherit">
                               <BarChart className="h-4 w-4 text-purple-600" />
                             </div>
                           </CardHeader>
@@ -550,7 +564,7 @@ function Developers() {
                               <CardTitle className={`text-sm font-medium ${!isDataLoaded ? "bg-muted animate-pulse" : ""}`}>
                                 Total API Requests
                               </CardTitle>
-                              <div className="p-2 rounded-full bg-gray-100">
+                              <div className="p-2 rounded-full bg-gray-100 dark:bg-inherit">
                                     <BarChart className="h-4 w-4 text-purple-600" />
                                   </div>
                             </CardHeader>

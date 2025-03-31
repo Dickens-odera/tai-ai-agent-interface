@@ -1,11 +1,16 @@
+"use client"
+
 import Link from "next/link"
 import { Twitter, Github, Linkedin } from "lucide-react"
 import images from '@/lib/shared/images';
 import Image from "next/image";
+import { useTheme } from "next-themes";
 
 export default function Footer() {
+  const {theme} = useTheme()
+
   return (
-    <footer className="border-t bg-background/50 backdrop-blur-sm bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
+    <footer className={`border-t bg-background/50 backdrop-blur-sm ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''}`}>
       <div className="w-[90%] sm:max-w-5xl mx-auto py-12">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
           <div>

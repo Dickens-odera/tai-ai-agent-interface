@@ -19,14 +19,6 @@ export default function DashboardLayout({
 }) {
   return (
     <>   
-    {/* <ThemeProvider 
-        attribute="class"
-        defaultTheme="light"
-        enableSystem={true}
-        disableTransitionOnChange={true}
-        >
-
-    </ThemeProvider> */}
 
     <GlobalContextProvider>
       <DashboardHeader />
@@ -36,7 +28,8 @@ export default function DashboardLayout({
                 <Sidebar />
                 <main 
                 //dark:#191C24
-                    className="w-full pt-2 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#000000_1px,transparent_1px)] [background-size:16px_16px]"
+                    className="w-full pt-2 "
+                    //bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#000000_1px,transparent_1px)] [background-size:16px_16px]
                     >
                         <EndpointsContext>
                           {children}
@@ -46,9 +39,7 @@ export default function DashboardLayout({
                 </main>
             </div>
     </GlobalContextProvider>
-
-
-
+    {/* </ThemeProvider>  */}
     </>
   );
 }

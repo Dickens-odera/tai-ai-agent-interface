@@ -45,6 +45,7 @@ import { createAmbassador } from '@/actions/ambassadors'
 import { IResponse } from '@/lib/shared/interfaces'
 import { toast } from 'sonner'
 import { AmbassadorFormSchema } from "@/schema"
+import { useTheme } from 'next-themes'
 
 function AmbasssadorRegistrationForm({
   className,
@@ -270,12 +271,12 @@ function AmbasssadorRegistrationForm({
 
 
 function Ambassadors() {
+  const {theme} = useTheme()
   return (
     <>
         <Header/>
 
-        <main className='mx-auto w-full inset-0 h-full
-    bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'>
+        <main className={`mx-auto w-full inset-0 h-full ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''}`}>
         <BgGradient />
         <BackgroundAnimationV2 />
         <section className="lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-2 sm:py-28 sm:pt-10 2xl:pt-32 transition-all animate-in">

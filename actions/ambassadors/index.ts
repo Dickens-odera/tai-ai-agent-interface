@@ -137,3 +137,11 @@ export const getAmbassadorByDiscordId = async(
         }
     })
 }
+
+export const listAllApplicants = async(): Promise<Array<Ambassador>> =>{
+    return await prisma.ambassador.findMany({
+        orderBy: {
+            createdAt: "desc"
+        }
+    })
+}

@@ -23,12 +23,14 @@ import AgenticFeatures from "./home/agent-features";
 import AgentsList from "./home/agent-list";
 import ProductsList from "./home/product-list";
 import AmbassadorCTA from "./home/ambassadors-cta";
+import { useTheme } from 'next-themes';
 
 export default function HomePage() {
+  const {theme} = useTheme()
+
   return (
-    <main className="mx-auto w-full inset-0 h-full
-    bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"
-    >
+    <main className={`mx-auto w-full inset-0 h-full ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]' : '' }`}>
+    
       <BgGradient />
       <BackgroundAnimationV2 />
       {/* <BackgroundAnimationV2 /> */}

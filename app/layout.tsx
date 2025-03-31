@@ -10,6 +10,7 @@ import MouseMoveEffect from "@/components/mouse-move-effect";
 import { BackgroundAnimationV2 } from "@/components/home/backgrounds/background-animation";
 import { SmoothScrollWrapper } from "@/components/home/SmoothScrollWrapper";
 import { Toaster } from 'sonner'
+import { ThemeProvider } from "@/components/theme/theme-provider";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -40,6 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+        
     <ClerkProvider 
     waitlistUrl="/waitlist"
     appearance={{
@@ -61,22 +63,29 @@ export default function RootLayout({
           )}
         >
            {/* <Header /> */}
+           <ThemeProvider 
+                  attribute="class"
+                  defaultTheme="light"
+                  enableSystem={true}
+                  disableTransitionOnChange={true}
+            >
               <main>
                 {/* <MouseMoveEffect/> */}
                
                 {/* <BackgroundAnimationV2 /> */}
                 
                
-
-                {/* <SmoothScrollWrapper> */}
-                <Toaster position="top-center" />
+               {/* <SmoothScrollWrapper> */}
+               <Toaster position="top-center" />
                     {children}
                   {/* </SmoothScrollWrapper> */}
-                
               </main>
+              </ThemeProvider>
             {/* <Toaster /> */}
         </body>
       </html>
     </ClerkProvider>
+            // </ThemeProvider>
+
   );
 }

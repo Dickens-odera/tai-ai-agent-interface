@@ -13,11 +13,11 @@ export default function Dashboard() {
         Current Plan
       </Badge> */}
 
-      <h2 className="capitalize text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+      <h2 className="capitalize text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
         Start exploring TaiAI
       </h2>
 
-      <p className="mt-2 text-lg leading-8 text-gray-600 max-w-2xl text-center">
+      <p className="mt-2 text-lg leading-8 text-gray-600 dark:text-gray-400 max-w-2xl text-center">
         Get ahead of the rest, make sound trading decisions faster, elevate your crypto portfolio with TaiAI agent.
       </p>
 

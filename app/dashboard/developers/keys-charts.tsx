@@ -283,8 +283,8 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
               >
             <defs>
               <linearGradient id="fillSuccessful" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#43A047" stopOpacity={0.8} />
-                <stop offset="95%" stopColor="#43A047" stopOpacity={0.1} />
+                <stop offset="5%" stopColor="#9333ea" stopOpacity={0.8} />
+                <stop offset="95%" stopColor="#9333ea" stopOpacity={0.1} />
               </linearGradient>
               <linearGradient id="fillRedirected" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#FFA500" stopOpacity={0.8} />
@@ -361,7 +361,8 @@ export function DeveloperKeyChart({ initialData }: DeveloperApiKeyChartProps) {
                 dataKey="successful"
                 type="natural"
                 fill="url(#fillSuccessful)"
-                stroke="#43A047"
+                //stroke="#43A047"
+                stroke="#9333ea"
                 stackId="a"
               />
             )}

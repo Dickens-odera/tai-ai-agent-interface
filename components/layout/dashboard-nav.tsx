@@ -64,8 +64,10 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
               <span
                 className={cn(
                   "group flex items-center rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground",
-                  path === item.href ? "bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white hover:text-white dark:bg-[#0F0F12]  dark:text-orange-600" : "transparent",
+                  path === item.href ? "dark:bg-slate-800 dark:text-white text-white hover:text-white bg-purple-600 " : "transparent",
                   item.disabled && "cursor-not-allowed opacity-80",
+                  //dark:bg-[#0F0F12]  dark:text-orange-600
+                  //dark:bg-slate-600 dark:text-white bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600
                 )}
                 //bg-[#4B49AC]
               >
