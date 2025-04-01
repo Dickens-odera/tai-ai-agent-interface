@@ -588,11 +588,11 @@ function Developers() {
                     )
                   }
                   {
-                    isDataLoaded.apiChartData && totalApiRequests == 0 && (
+                    isDataLoaded.apiChartData && totalApiRequests > 0 && (
                       <>
                         <DeveloperKeyChart 
-                          //initialData={developerApiChartData}
-                          initialData={sampleApiRequestsData}
+                          initialData={developerApiChartData}
+                          //initialData={sampleApiRequestsData}
                           //initialData={sampleData}
                           />
                       </>
