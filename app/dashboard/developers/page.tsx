@@ -218,7 +218,7 @@ function Developers() {
   };
 
   return (
-    <div className={`mx-auto max-w-7xl overflow-scroll scrollbar-hide h-full ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''}`}>
+    <div className={`mx-auto max-w-7xl overflow-scroll scrollbar-hide h-full`}>
             <div className="w-full">
           <CardHeader>
             <CardTitle>Developers</CardTitle>

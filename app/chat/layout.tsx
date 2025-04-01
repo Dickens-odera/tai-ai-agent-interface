@@ -8,6 +8,7 @@ import { GlobalContextProvider } from '@/context/GlobalContext'
 import Script from 'next/script';
 import { ClerkProvider } from '@clerk/nextjs'
 import { Toaster } from 'sonner'
+import ChatSidebarLayout from './chat-sidebar-layout'
 
 export const experimental_ppr = true;
 
@@ -40,17 +41,10 @@ export default async function RootLayout({
           }
         }}>
           <GlobalContextProvider>
-                  <SidebarProvider 
-                    defaultOpen={isCollapsed}
-                    //className='bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]'
-                    >
-                      <AppSidebar/>
-                      <SidebarInset className='flex-1 overflow-hidden flex flex-col mt-4 '>
-                      {/* <Toaster position="top-center" /> */}
-                        {children}
-                      </SidebarInset>
-                  </SidebarProvider>
-                </GlobalContextProvider>
+            <ChatSidebarLayout isCollapsed={isCollapsed}>
+                {children}
+            </ChatSidebarLayout>
+          </GlobalContextProvider>
         </ClerkProvider>
           
     </>
