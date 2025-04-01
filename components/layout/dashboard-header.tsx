@@ -1,19 +1,15 @@
 'use client'
 
-import React, {useEffect, useState } from 'react';
+import React from 'react';
 
-//import ThemeToggle from "@/components/layout/ThemeToggle/theme-toggle";
 import { cn } from "@/lib/utils";
 import { MobileSidebar } from "@/components/layout/mobile-sidebar";
 import Link from "next/link";
 import logo from '@/app/assets/logo/android-chrome-192x192.png'
 import Image from 'next/image'
-import { Button } from "@/components/ui/button";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
-import Sidebar from './sidebar';
 import { ThemeToggle } from '../theme/theme-toggle';
 import { useTheme } from 'next-themes';
-import { redirect } from 'next/navigation';
 
 const NavLink = ({
     href,
@@ -51,15 +47,16 @@ export default function DashboardHeader() {
             //target="_blank"
             className='flex flex-row items-center justify-center gap-2'
           >
-            <Image 
-              src={logo.src}
-              height={28}
-              width={28}
-              alt={'eagle-ai-logo'}  
-              className="dark:h-10 dark:w-h-10"
+             <Image 
+                src={logo.src}
+                height={28}
+                width={28}
+                alt={'eagle-ai-logo'}  
+                className="rounded-full"
             />
               <p className="font-extrabold text-lg text-orange-500">Tai<span className="text-purple-600">AI</span></p>
           </Link>
+          
         </div>
         <div className={cn("block lg:!hidden")}>
           <MobileSidebar />

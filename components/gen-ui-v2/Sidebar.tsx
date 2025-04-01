@@ -32,6 +32,7 @@ import { useGlobalContext } from '@/hooks/useGlobalContext'
 import { useQueryLoading } from '@/hooks/use-query-loading';
 import Image from "next/image";
 import logo from '@/app/assets/logo/android-chrome-192x192.png'
+import { Separator } from '../ui/separator'
 
 const sidebarItems = [
   { icon: Home, label: 'Home', href: '/dashboard' },
@@ -40,7 +41,7 @@ const sidebarItems = [
 export function AppSidebar() {
   const router = useRouter();
   const { setOpenMobile } = useSidebar();
-    const { setQueryLoading } = useQueryLoading();
+  const { setQueryLoading } = useQueryLoading();
 
   const { userId, isDataLoaded } = useGlobalContext()
 
@@ -61,10 +62,11 @@ export function AppSidebar() {
                           height={28}
                           width={28}
                           alt={'eagle-ai-logo'}  
-                          className="dark:h-10 dark:w-h-10"
+                          className="rounded-full"
                         />
                           <p className="font-extrabold text-lg text-orange-500">Tai<span className="text-purple-600">AI</span></p>
                       </Link>
+                      
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button
@@ -86,6 +88,7 @@ export function AppSidebar() {
                 </TooltipContent>
               </Tooltip>
           </div>
+          <Separator />
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent className=''>

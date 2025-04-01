@@ -7,7 +7,7 @@ import { AppSidebar } from '@/components/gen-ui-v2/Sidebar'
 export default function ChatSidebarLayout(
     { children, isCollapsed }: { children: React.ReactNode, isCollapsed: boolean }) {
 
-    const { theme } = useTheme();
+  const { theme } = useTheme();
 
   return (
     <SidebarProvider 

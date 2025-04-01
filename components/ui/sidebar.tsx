@@ -221,7 +221,7 @@ const Sidebar = React.forwardRef<
             <SheetTitle className='sr-only'>
                 TaiAi
             </SheetTitle>
-            <div className="flex h-full w-full flex-col bg-gray-50 dark:bg-black dark:text-white bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]">
+            <div className="flex h-full w-full flex-col bg-gray-50 dark:bg-black dark:text-white">
               
               {children}
           </div>
