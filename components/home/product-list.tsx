@@ -67,7 +67,7 @@ const products:ProductProps[] = [
 function ProductIcon({ icon }: { icon?: React.ReactElement}){
     return (
         <>
-            <div className="mb-2 text-orange-600">
+            <div className="mb-2 text-orange-500">
                 {icon || null}
             </div>
         </>
@@ -133,7 +133,7 @@ export default function ProductsList() {
       </div>
 
       <div className="flex items-center justify-center w-full pb-6">
-        <h2 className="font-bold text-xl  mb-0 text-orange-600">
+        <h2 className="font-bold text-xl  mb-0 text-orange-500">
             Products
         </h2>
       </div>

@@ -79,42 +79,42 @@ export function NavigationMenuDemo() {
       <NavigationMenuList>
       <NavigationMenuItem>
             <Link href="/#products" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500`}>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 dark:hover:text-orange-500`}>
                     Products
                 </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>
       <NavigationMenuItem>
             <Link href="/#how-it-works" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500`}>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 dark:hover:text-orange-500`}>
                     How It Works
                 </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
             <Link href="/#features" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500`}>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 dark:hover:text-orange-500`}>
                     Features
                 </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
             <Link href="/#agents" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500`}>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 dark:hover:text-orange-500`}>
                     Agents
                 </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
             <Link href="/#developers" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500`}>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 dark:hover:text-orange-500`}>
                     Developers
                 </NavigationMenuLink>
             </Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
             <Link href="/#pricing" legacyBehavior passHref>
-                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500`}>
+                <NavigationMenuLink className={`${navigationMenuTriggerStyle()} transition-colors bg-inherit duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 dark:hover:text-orange-500`}>
                     Pricing
                 </NavigationMenuLink>
             </Link>
@@ -157,7 +157,7 @@ export function NavigationMenuDemo() {
           </NavigationMenuContent>
         </NavigationMenuItem> */}
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="transition-colors duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 bg-inherit">Company</NavigationMenuTrigger>
+          <NavigationMenuTrigger className="transition-colors duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 bg-inherit dark:hover:text-orange-500">Company</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
               {components.map((component) => (

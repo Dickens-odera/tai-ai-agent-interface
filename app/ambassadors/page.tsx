@@ -281,8 +281,10 @@ function Ambassadors() {
         <BackgroundAnimationV2 />
         <section className="lg:max-w-6xl mx-auto flex flex-col z-0 items-center justify-center py-2 sm:py-28 sm:pt-10 2xl:pt-32 transition-all animate-in">
       <h1 className="py-6 text-center">
-        Join The TaiAi  {" "}
-        <span className="underline underline-offset-8 decoration-dashed decoration-purple-200">
+        Join The TaiAI  {" "}
+        <span className="light:text-orange-500"
+          //underline underline-offset-8 dark:decoration-dashed  dark:decoration-transparent decoration-purple-200
+        >
         Ambassador Program
         </span>
       </h1>

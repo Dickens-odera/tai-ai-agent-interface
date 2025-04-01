@@ -37,7 +37,7 @@ export const NavLink = ({
   return (
     <Link
       href={href}
-      className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
+      className="group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2  dark:hover:text-orange-500 text-sm font-medium transition-colors duration-200 text-gray-600 dark:text-gray-400 hover:text-orange-500 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
     >
       {children}
     </Link>
@@ -93,8 +93,9 @@ export default function Header() {
                   </NavigationMenuItem>
                 </NavigationMenuList>
               </NavigationMenu>
-            <ThemeToggle/>
+           
               <UserButton afterSwitchSessionUrl="/" showName={false}/>
+              <ThemeToggle/>
             </div>
           </SignedIn>
 
@@ -106,8 +107,10 @@ export default function Header() {
           <SignInButton>
             <NavLink href="/sign-in">Sign In</NavLink>
           </SignInButton>
+
+          <ThemeToggle/>
         </SignedOut>
-        <ThemeToggle/>
+    
       </div>
 
       <Sheet open={open} onOpenChange={setOpen}>

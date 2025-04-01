@@ -254,7 +254,7 @@ export const ThinkingMessage = () => {
                   visible={true}
                   height="20"
                   width="20"
-                  color="purple"
+                  color="#ea580c"
                   radius="9"
                   ariaLabel="three-dots-loading"
                   wrapperStyle={{}}
@@ -290,7 +290,7 @@ export const LoadingMessage = ({ loadingMessages }: { loadingMessages: string[] 
           <div className="flex flex-col gap-4 text-muted-foreground">
             {loadingMessages.map((message, index) => (
               <div key={index} className="flex items-center gap-2">
-                <div className="h-4 w-4 animate-spin rounded-full border-2 border-solid border-current border-r-transparent text-[#2383F4] align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"></div>
+                <div className="h-4 w-4 animate-spin rounded-full border-2 border-solid border-current border-r-transparent text-[#ea580c] align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"></div>
                 <span className="text-sm text-foreground">{message}</span>
               </div>
             ))}

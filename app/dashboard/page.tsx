@@ -1,11 +1,14 @@
-//'use client'
+'use client'
 
 import React from 'react'
 import BgGradient from "@/components/common/bg-gradient";
 import { Badge } from "@/components/ui/badge";
 import { Button } from '@/components/ui/button';
+import { useTheme } from 'next-themes';
 
 export default function Dashboard() {  
+  const {theme} = useTheme()
+  
   return (
     <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8 overflow-scroll h-full scrollbar-hide">
     <div className="flex flex-col items-center justify-center gap-6 text-center">

@@ -56,7 +56,7 @@ function ChatSidebarFooter() {
                   Switch Theme
                 </DropdownMenuItem> 
                 {/* <DropdownMenuSeparator /> */}
-                  <DropdownMenuItem className="cursor-pointer" asChild>
+                  <DropdownMenuItem className="cursor-pointe" asChild>
                     <SignedIn>
                       <div className='flex flex-row items-center justify-normal gap-2'>
                         {/* <UserButton showName={false}/> */}
