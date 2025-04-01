@@ -42,46 +42,46 @@ interface DataTableProps<TData, TValue> {
 
   export function ApiKeyShimmerLoader() {
     return (
-      <Card className="p-6 bg-white shadow-lg rounded-xl border border-gray-100">
+      <Card className="p-6 bg-white dark:bg-black shadow-lg rounded-xl border border-gray-100/50 dark:border-gray-800">
         <CardHeader className="pb-4">
           <div className="space-y-3">
             {/* Title shimmer */}
-            <div className="h-7 w-1/5 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-lg animate-shimmer" />
+            <div className="h-7 w-1/5 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-lg animate-shimmer" />
             {/* Description shimmer */}
-            <div className="h-4 w-1/3 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-lg animate-shimmer" />
+            <div className="h-4 w-1/3 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-lg animate-shimmer" />
           </div>
         </CardHeader>
         <CardContent>
           {/* Filter row shimmer */}
           <div className="flex items-center py-5 gap-3">
             <div className="relative w-64">
-              <div className="absolute left-2 top-1/2 h-4 w-4 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-full animate-shimmer -translate-y-1/2" />
-              <div className="h-9 w-full pl-8 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
+              <div className="absolute left-2 top-1/2 h-4 w-4 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-full animate-shimmer -translate-y-1/2" />
+              <div className="h-9 w-full pl-8 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer" />
             </div>
-            <div className="h-9 w-28 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer ml-auto" />
+            <div className="h-9 w-28 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer ml-auto" />
           </div>
   
           {/* Table shimmer */}
-          <div className="rounded-lg border border-gray-100 bg-gray-50/50 overflow-hidden">
+          <div className="rounded-lg border border-gray-100 dark:border-gray-800 bg-gray-100/50 dark:bg-gray-900/50 overflow-hidden">
             <div className="p-4 space-y-3">
               {/* Table header shimmer - aligned to start, full width */}
               <div className="flex gap-4 w-full">
                 {[...Array(5)].map((_, index) => (
                   <div
                     key={index}
-                    className="h-5 flex-1 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer"
+                    className="h-5 flex-1 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer"
                   />
                 ))}
               </div>
-  
+              
               {/* Table rows shimmer - full width */}
               {[...Array(5)].map((_, index) => (
                 <div key={index} className="flex gap-4 w-full">
-                  <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
-                  <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
-                  <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
-                  <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
-                  <div className="h-10 w-16 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
+                  <div className="h-10 flex-1 bg-gradient-to-r  from-gray-100 via-gray-200 to-gray-100  dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer" />
+                  <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer" />
+                  <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer" />
+                  <div className="h-10 flex-1 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer" />
+                  <div className="h-10 w-16 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer" />
                 </div>
               ))}
             </div>
@@ -89,8 +89,8 @@ interface DataTableProps<TData, TValue> {
   
           {/* Pagination shimmer */}
           <div className="flex items-center justify-end gap-3 py-5">
-            <div className="h-9 w-24 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
-            <div className="h-9 w-24 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
+            <div className="h-9 w-24 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer" />
+            <div className="h-9 w-24 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer" />
           </div>
         </CardContent>
       </Card>

@@ -40,20 +40,16 @@ const chartConfig = {
 
 export function ChartCardShimmer() {
   return (
-    <Card className="overflow-hidden bg-white shadow-lg rounded-xl border border-gray-100">
-      <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
+    <Card className="overflow-hidden shadow-lg rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-black">
+      <CardHeader className="flex items-center gap-2 space-y-0 border-b border-gray-200 dark:border-gray-800 py-5 sm:flex-row">
         <div className="grid flex-1 gap-1 text-center sm:text-left">
-        
-          <div className="h-6 w-1/2 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
-         
-          <div className="h-4 w-3/4 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer mt-2" />
+          <div className="h-6 w-1/2 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer" />
+          <div className="h-4 w-3/4 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer mt-2" />
         </div>
-       
-        <div className="h-10 w-[160px] bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-lg animate-shimmer sm:ml-auto" />
+        <div className="h-10 w-[160px] bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-lg animate-shimmer sm:ml-auto" />
       </CardHeader>
       <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
-      
-        <div className="aspect-auto h-[250px] w-full bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-md animate-shimmer" />
+        <div className="aspect-auto h-[250px] w-full bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 rounded-md animate-shimmer" />
       </CardContent>
     </Card>
   );
