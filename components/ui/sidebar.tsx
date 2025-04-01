@@ -18,6 +18,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useTheme } from 'next-themes';
 
 const SIDEBAR_COOKIE_NAME = 'sidebar:state';
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -188,6 +189,7 @@ const Sidebar = React.forwardRef<
     ref,
   ) => {
     const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+    const {theme} = useTheme()
 
     if (collapsible === 'none') {
       return (
@@ -219,9 +221,9 @@ const Sidebar = React.forwardRef<
             side={side}
           >
             <SheetTitle className='sr-only'>
-                TaiAi
+                TaiAI
             </SheetTitle>
-            <div className="flex h-full w-full flex-col bg-gray-50 dark:bg-black dark:text-white">
+            <div className={`flex h-full w-full flex-col bg-gray-50 dark:bg-black dark:text-white ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]' : '' }`}>
               
               {children}
           </div>

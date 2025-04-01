@@ -5,20 +5,11 @@ import Banner from "@/components/home/banner";
 import HowItWorks from "@/components/home/how-it-works";
 import Pricing from "@/components/home/pricing";
 import { Dot } from "lucide-react";
-import Image from "next/image";
-import images from '@/lib/shared/images';
 import CTA from "@/components/home/cta";
 import Footer from "@/components/home/footer";
 import TaiInAction from "./home/tai-in-action";
-import EnhancedBackground from "./home/enhanched-background";
-import LightBackground from "./home/ligh-background";
-import EnhancedLightBackground from "./home/ligh-background";
-import GradientBackground from "./home/gradient-background";
-import BackgroundAnimation from "./home/animated-backgroun";
-import LightBackgroundAnimation from "./home/framer-light-background-animation";
 import Developers from "./home/developers";
 import { BackgroundAnimationV2 } from "./home/backgrounds/background-animation";
-import { SmoothScrollWrapper } from "./home/SmoothScrollWrapper";
 import AgenticFeatures from "./home/agent-features";
 import AgentsList from "./home/agent-list";
 import ProductsList from "./home/product-list";
@@ -33,12 +24,6 @@ export default function HomePage() {
     
       <BgGradient />
       <BackgroundAnimationV2 />
-      {/* <BackgroundAnimationV2 /> */}
-      {/* <EnhancedBackground/> */}
-      {/* <LightBackground/> */}
-      {/* <SmoothScrollWrapper /> */}
-      {/* <BackgroundAnimation/> */}
-      {/* <LightBackgroundAnimation/> */}
       <Banner />
 
       <div className="flex items-center justify-center">
