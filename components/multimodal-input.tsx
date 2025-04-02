@@ -306,7 +306,7 @@ function PureMultimodalInput({
           <div className='flex flex-col gap-2 items-center justify-center content-center mb-10'>
             <h3 className='font-bold text-black dark:text-white'>Hey Champ👋. I am <span className='text-orange-500'>Tai</span></h3>
             <p className='font-medium text-muted-foreground max-w-2xl text-center'>
-              I'm here to help you intelligently navigate the crypto markets, I share some knowledge on the current status of the crypto market and crypto in general.
+              My main goal is to provide you with detailed, clear, and actionable insights about cryptocurrencies. Whether you're looking for technical analysis, market trends, or specific price information, I'm here to help!
             </p>
           </div>
         )}
