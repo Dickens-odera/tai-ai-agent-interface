@@ -59,6 +59,11 @@ export default function TechnicalAnalysisCard({
      timestamp 
     }: TechnicalDataProps
 ) {
+
+  if(!close){
+    return null;
+  }
+  
     const formatPrice = (price: number) => {
         if(price !=undefined || price != null){
           return new Intl.NumberFormat("en-US", {

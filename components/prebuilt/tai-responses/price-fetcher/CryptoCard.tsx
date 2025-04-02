@@ -10,6 +10,10 @@ interface CryptoCardProps {
 }
 
 export default function CryptoCard({ name, symbol, price, change24h }: CryptoCardProps) {
+  if(!price){
+    return null;
+  }
+  
   const formatPrice = (price: number) => {
     if(price !=undefined || price != null){
       return new Intl.NumberFormat("en-US", {
