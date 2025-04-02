@@ -13,7 +13,7 @@ export default function CryptoCard({ name, symbol, price, change24h }: CryptoCar
   if(!price){
     return null;
   }
-  
+
   const formatPrice = (price: number) => {
     if(price !=undefined || price != null){
       return new Intl.NumberFormat("en-US", {
@@ -48,7 +48,7 @@ export default function CryptoCard({ name, symbol, price, change24h }: CryptoCar
           {symbol} •
           <span className={change24h >= 0 ? "text-green-600 dark:text-green-300" : "text-red-300"}>
             {" "}
-            {change24h >= 0 ? "+" : "-"}
+            {change24h >= 0 ? "+" : " "}
             {formatChange(change24h)}%
           </span>
         </p>

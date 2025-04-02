@@ -63,7 +63,7 @@ export default function TechnicalAnalysisCard({
   if(!close){
     return null;
   }
-  
+
     const formatPrice = (price: number) => {
         if(price !=undefined || price != null){
           return new Intl.NumberFormat("en-US", {
@@ -105,8 +105,8 @@ export default function TechnicalAnalysisCard({
     {/* Price Section */}
     <div>
       <div className="text-2xl sm:text-3xl font-bold">{formatPrice(close)}</div>
-      <div className={`text-xs sm:text-sm ${calculatePriceChange(close, open) >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-300 dark:text-red-400'}`}>
-        {calculatePriceChange(close, open) >= 0 ? '+' : '-'}{calculatePriceChange(close, open).toFixed(2)}%
+      <div className={`text-xs sm:text-sm ${calculatePriceChange(close, open) >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-500 dark:text-red-400'}`}>
+        {calculatePriceChange(close, open) >= 0 ? '+' : ' '}{calculatePriceChange(close, open).toFixed(2)}%
       </div>
     </div>
 
