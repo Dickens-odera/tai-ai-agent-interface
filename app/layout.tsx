@@ -65,7 +65,7 @@ export default function RootLayout({
            {/* <Header /> */}
            <ThemeProvider 
                   attribute="class"
-                  defaultTheme="light"
+                  defaultTheme="dark"
                   enableSystem={true}
                   disableTransitionOnChange={true}
             >
