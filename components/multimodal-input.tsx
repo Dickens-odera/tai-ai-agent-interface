@@ -33,7 +33,7 @@ import { TickerSuggestions } from '@/components/ticker-suggestions';
 import { useQueryLoading } from '@/hooks/use-query-loading';
 import { useTheme } from 'next-themes';
 
-const TICKER_SUGGESTIONS = ['BTC', 'SOL', 'ETH', 'DOGE', 'TRUMP'];
+const TICKER_SUGGESTIONS = ['BTC', 'SOL', 'ETH', 'DOGE', 'TRUMP', 'LINK', 'XRP', 'BNB'];
 
 function PureMultimodalInput({
   chatId,
@@ -299,6 +299,19 @@ function PureMultimodalInput({
 
   return (
     <div className={`relative w-full flex flex-col gap-4 ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''}`}>
+
+      {messages.length === 0 &&
+        attachments.length === 0 &&
+        uploadQueue.length === 0 && (
+          <div className='flex flex-col gap-2 items-center justify-center content-center mb-10'>
+            <h3 className='font-bold text-black dark:text-white'>Hey Champ👋. I am <span className='text-orange-500'>Tai</span></h3>
+            <p className='font-medium text-muted-foreground max-w-2xl text-center'>
+              I'm here to help you intelligently navigate the crypto markets, I share some knowledge on the current status of the crypto market and crypto in general.
+            </p>
+          </div>
+        )}
+
+
       {messages.length === 0 &&
         attachments.length === 0 &&
         uploadQueue.length === 0 && (
@@ -345,7 +358,7 @@ function PureMultimodalInput({
 
       <Textarea
         ref={textareaRef}
-        placeholder="Ask Tai about crypto... type @ to include asset tickers"
+        placeholder="Ask me anything about crypto... type @ to include asset tickers for current prices"
         value={input}
         onChange={handleInput}
         onKeyDown={handleKeyDown}
