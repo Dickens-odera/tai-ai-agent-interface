@@ -56,6 +56,7 @@ export async function POST(request: Request) {
 
       return NextResponse.json(data);
     } catch (error) {
+      //console.log(error);
       return NextResponse.json({ error: 'Upload failed' }, { status: 500 });
     }
   } catch (error) {

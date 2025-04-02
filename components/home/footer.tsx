@@ -10,7 +10,9 @@ function Footer() {
   const { theme } = useTheme();
 
   return (
-    <footer className={`w-full py-12 px-6  transition-colors duration-300 ${theme === 'light'? "bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]":""}`}>
+    <footer className={`w-full py-12 px-6  transition-colors duration-300 `}
+    //${theme === 'light'? "bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]":""}
+    >
       <div className="max-w-6xl mx-auto flex flex-col items-center justify-center gap-6">
         {/* Social Icons */}
         <div className="flex flex-row gap-4">

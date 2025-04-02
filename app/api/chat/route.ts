@@ -140,7 +140,7 @@ export async function POST(req: Request) {
       const result = streamText({
         model: openai('gpt-4o-mini') as LanguageModel, //gpt-4o-mini, o3-mini
         messages: coreMessagesWithTaskNames,//convertToCoreMessages(messages),
-        system: `You are Tai, a helpful crypto assistant developed by Ajira Pay Finance. 
+        system: `You are Tai, a helpful crypto assistant fine-tuned by Ajira Pay Finance. 
         The current date is ${new Date().toLocaleDateString()}. 
         Your goal is to provide detailed, clear, and actionable responses to user queries about cryptocurrencies. 
         - For technical analysis queries, use only the technicalAnaLyzer tool, which provides comprehensive data including open, high, low, close prices and indicators (SMA_20, EMA_20, RSI, MACD, etc.). Do not call tokenPriceTool unless real-time price is explicitly requested (e.g., "current price of BTC").
