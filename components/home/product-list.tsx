@@ -93,7 +93,7 @@ function ProductCard({ product }: { product: ProductProps }) {
         ) 
         : (
         <>
-         <Badge className="bg-green-600 text-black bg-opacity-50 uppercase hover:text-black hover:bg-green-600 hover:bg-opacity-50">
+         <Badge className=" bg-green-600 dark:text-white text-black bg-opacity-50 uppercase hover:text-black hover:bg-green-600 hover:bg-opacity-50">
               Free Access
           </Badge>
         </>) 

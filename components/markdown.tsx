@@ -7,47 +7,114 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math'; // For parsing LaTeX in markdown
 import rehypeKatex from 'rehype-katex'; // For rendering LaTeX
 import { InlineMath, BlockMath } from 'react-katex';
-import { CodeBlock } from './code-block';
+import { CodeBlock } from './code-block'; // Import the CodeBlock component
 
-// Simple heuristic to detect mathematical expressions
+// Enhanced heuristic to detect and wrap mathematical expressions, excluding code blocks
 const detectMath = (text: string): string => {
   const mathPatterns = [
     /\b\d+\s*[\+\-\*\/]\s*\d+\b/, // Basic arithmetic (e.g., 2 + 3)
     /\b[a-zA-Z]\^\d+\b/, // Exponents (e.g., x^2)
     /\b\d+[a-zA-Z]\b/, // Coefficients (e.g., 2x)
-    /=|≤|≥|≈|∫|∑|√/, // Common math symbols
+    /=|≤|≥|≈|∫|∑|√|π/, // Common math symbols including pi
+    /\b\d+\s*\^\s*\d+\b/, // Explicit exponents (e.g., 3^2)
+    /\\text\{.*?\}/, // LaTeX \text{} commands
+    /\\frac\{.*?\}\{.*?\}/, // Fractions (e.g., \frac{1.15}{4})
+    /\\hat\{.*?\}/, // LaTeX \hat{} commands (e.g., \hat{y})
+    /_[a-zA-Z0-9]/, // Subscripts (e.g., _i)
+    /[A-Za-z]\s*=\s*[A-Za-z0-9\s\^\*π]+/, // Equations like A = pi r^2
   ];
 
-  // If already wrapped in $ or $$, return as-is
-  if ((text.startsWith('$') && text.endsWith('$')) || (text.startsWith('$$') && text.endsWith('$$'))) {
-    return text;
-  }
-
-  // Split text into lines and check each
+  // Split text into lines
   const lines = text.split('\n');
-  const processedLines = lines.map((line) => {
-    if (mathPatterns.some((pattern) => pattern.test(line))) {
-      // Wrap standalone math lines in $$...$$, inline in $...$
-      if (line.trim().length < 50 && !line.includes(' ')) {
-        return `$${line}$`; // Inline for short, single-term expressions
-      }
-      return `$$${line}$$`; // Block for longer or complex expressions
+  let processedLines: string[] = [];
+  let inCodeBlock = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i].trim();
+
+    // Check for code block delimiters (```)
+    if (line.startsWith('```')) {
+      inCodeBlock = !inCodeBlock;
+      processedLines.push(line);
+      continue;
     }
-    return line;
-  });
+
+    // Skip processing if inside a code block
+    if (inCodeBlock) {
+      processedLines.push(lines[i]); // Preserve the original line, including indentation
+      continue;
+    }
+
+    // Skip empty lines or lines that are part of markdown structure
+    if (!line || line.startsWith('#') || line.startsWith('-') || line.startsWith('*')) {
+      processedLines.push(line);
+      continue;
+    }
+
+    // Remove square brackets if they wrap a potential math expression
+    const bracketMatch = line.match(/^\[(.*?)\]$/);
+    if (bracketMatch && bracketMatch[1]) {
+      const contentInsideBrackets = bracketMatch[1].trim();
+      if (mathPatterns.some((pattern) => pattern.test(contentInsideBrackets))) {
+        line = contentInsideBrackets;
+      }
+    }
+
+    // Check for inline math within parentheses (e.g., (( \hat{y}_i )) )
+    const inlineMathWithParens = line.match(/\(\(\s*(.*?)\s*\)\)/);
+    if (inlineMathWithParens && inlineMathWithParens[1]) {
+      const mathContent = inlineMathWithParens[1];
+      if (mathPatterns.some((pattern) => pattern.test(mathContent))) {
+        // Replace the double parentheses with single parentheses and wrap the math
+        line = line.replace(
+          inlineMathWithParens[0],
+          `($${mathContent}$)`
+        );
+      }
+    }
+
+    // Split the line into segments to detect inline math
+    const segments = line.split(/(\[.*?\]|\(.*?\))/); // Split around brackets and parentheses
+    const processedSegments = segments.map((segment) => {
+      // Skip segments that are already processed (e.g., inside parentheses)
+      if (segment.startsWith('(') && segment.endsWith(')') && segment.includes('$')) {
+        return segment;
+      }
+
+      // Check for math patterns in the segment
+      if (mathPatterns.some((pattern) => pattern.test(segment))) {
+        // If the segment is already wrapped in $...$, leave it
+        if (segment.startsWith('$') && segment.endsWith('$')) {
+          return segment;
+        }
+        // If the segment contains spaces and is part of a sentence, treat as inline math
+        if (segment.includes(' ') && segment.length < 50) {
+          return `$${segment}$`;
+        }
+        // Otherwise, treat as block math
+        return `$$${segment}$$`;
+      }
+      return segment;
+    });
+
+    processedLines.push(processedSegments.join(''));
+  }
 
   return processedLines.join('\n');
 };
 
 const components: Partial<Components> = {
-  // @ts-expect-error
-  code: ({ node, inline, className, children, ...props }) => {
-    const content = String(children).replace(/\n$/, '');
-    if (inline && className === 'language-math') {
-      return <InlineMath math={content} />;
-    }
-    
-    return <CodeBlock inline={inline} className={className} {...props}>{children}</CodeBlock>;
+  // Use the CodeBlock component for code rendering
+  code: ({ node, inline, className, children, ...props }: any) => {
+    return (
+      <CodeBlock
+        node={node}
+        inline={inline}
+        className={className}
+        children={children}
+        {...props}
+      />
+    );
   },
   pre: ({ children }) => <>{children}</>,
   ol: ({ node, children, ...props }) => (
@@ -114,6 +181,7 @@ const components: Partial<Components> = {
   // Block math (e.g., $$x^2 + y^2 = z^2$$)
   p: ({ node, children, ...props }) => {
     const childString = String(children);
+    // Check for block math
     if (childString.startsWith('$$') && childString.endsWith('$$')) {
       const mathContent = childString.slice(2, -2).trim();
       return (
@@ -134,7 +202,26 @@ const components: Partial<Components> = {
         </div>
       );
     }
-    return <p className="my-2 text-gray-800 dark:text-gray-200" {...props}>{children}</p>;
+    // Check for inline math within the paragraph
+    const processedChildren = React.Children.map(children, (child) => {
+      if (typeof child === 'string') {
+        const words = child.split(/(\$.*?\$)/);
+        return words.map((word, index) => {
+          if (word.startsWith('$') && word.endsWith('$') && word.length > 2) {
+            const mathContent = word.slice(1, -1);
+            return <InlineMath key={index} math={mathContent} />;
+          }
+          return word;
+        });
+      }
+      return child;
+    });
+
+    return (
+      <p className="my-2 text-gray-800 dark:text-gray-200" {...props}>
+        {processedChildren}
+      </p>
+    );
   },
 };
 
