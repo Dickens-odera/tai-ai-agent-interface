@@ -21,8 +21,8 @@ export default async function Page() {
         key={id}
         id={id}
         initialMessages={[]}
-        //selectedModelId={selectedModelId}
-        //selectedVisibilityType="private"
+        selectedModelId={selectedModelId}
+        selectedVisibilityType="private"
         isReadonly={false}
       />
       <DataStreamHandler id={id} />

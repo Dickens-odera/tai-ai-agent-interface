@@ -6,6 +6,7 @@ import { createChat, deleteChatById, generateTitleFromUserMessage, getChatById, 
 import { useGlobalContext } from '@/hooks/useGlobalContext';
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { sanitizeResponseMessages } from '@/lib/utils';
+import { AISDKExporter, TelemetrySettings } from 'langsmith/vercel';
 
 export const maxDuration = 30;
 
@@ -153,7 +154,9 @@ export async function POST(req: Request) {
         - Minimize API calls by relying on the most relevant tool for the query.
         - If a ticker is unsupported, respond with an error message and suggest alternatives (e.g., BTC, ETH)`,
         experimental_activeTools: allTools,
-        maxSteps: 5,
+        maxSteps: 10,
+        experimental_telemetry: AISDKExporter.getSettings() as TelemetrySettings,
+
         onChunk(event) {
           const isToolCall = event.chunk.type === 'tool-call';
           if (!receivedFirstChunk && !isToolCall) {

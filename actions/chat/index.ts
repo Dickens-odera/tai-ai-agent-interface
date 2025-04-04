@@ -3,8 +3,10 @@
 import { VisibilityType } from "@/components/visibility-selector";
 import { prisma } from "@/lib/prisma";
 import { openai } from "@ai-sdk/openai";
+import { auth } from "@clerk/nextjs/server";
 import { Chat, Message } from "@prisma/client";
 import { CoreUserMessage, generateText, LanguageModel} from "ai";
+import { cookies } from 'next/headers';
 
 interface IChatProps{
     id?: string;
@@ -25,7 +27,8 @@ export const createChat = async({ id, title, userId }: IChatProps) =>{
         data:{
             id: id,
             title :title,
-            userId: userId
+            userId: userId,
+            visibility: 'private'
         }
     })
 }
@@ -124,14 +127,29 @@ export async function deleteTrailingMessages({ id }: { id: string }) {
 }
 
 export const updateChatVisiblityById = async({ chatId, visibility}: { chatId: string, visibility: string}) =>{
-    return await prisma.chat.update({
+    const user = await auth();
+
+    if(!user || !user.userId){
+        throw new Error("Unauthorized");
+    }
+
+    const chat = await prisma.chat.findUnique({
         where:{
+            userId: user.userId as string,
             id: chatId
-        },
-        data: {
-            visibility: visibility
         }
     })
+
+    if(chat){
+        await prisma.chat.update({
+            where:{
+                id: chatId
+            },
+            data: {
+                visibility: visibility
+            }
+        })
+    }
 }
 
 export async function updateChatVisibility({
@@ -143,3 +161,9 @@ export async function updateChatVisibility({
   }) {
     await updateChatVisiblityById({ chatId, visibility });
   }
+
+
+export async function saveModelId(model: string) {
+    const cookieStore = await cookies();
+    cookieStore.set('model-id', model);
+}

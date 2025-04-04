@@ -10,11 +10,19 @@ import { useSidebar } from '@/components/ui/sidebar';
 import { memo } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useTheme } from 'next-themes';
+import { VisibilitySelector, VisibilityType } from '../visibility-selector';
+import { ModelSelector } from '../model-selector';
 
 export function PureChatHeader({
   chatId,
+  selectedModelId,
+  selectedVisibilityType,
+  isReadonly,
 }: {
   chatId: string;
+  selectedModelId: string;
+  selectedVisibilityType: VisibilityType;
+  isReadonly: boolean;
 }) {
   const router = useRouter();
   const { open } = useSidebar();
@@ -43,6 +51,21 @@ export function PureChatHeader({
           </TooltipTrigger>
           <TooltipContent className='bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600'>New Chat</TooltipContent>
         </Tooltip>
+      )}
+
+    {!isReadonly && (
+        <ModelSelector
+          selectedModelId={selectedModelId}
+          className="order-1 md:order-2"
+        />
+      )}
+
+      {!isReadonly && (
+        <VisibilitySelector
+          chatId={chatId}
+          selectedVisibilityType={selectedVisibilityType}
+          className="order-1 md:order-3"
+        />
       )}
     </header>
   );

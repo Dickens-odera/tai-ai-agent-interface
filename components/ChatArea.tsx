@@ -13,15 +13,20 @@ import { fetcher } from '@/lib/utils';
 import { useBlockSelector } from '@/hooks/use-block';
 import { Block } from './block';
 import { useTheme } from 'next-themes';
+import { VisibilityType } from './visibility-selector';
 
 function ChatArea({
-id,
-initialMessages,
-isReadonly
+  id,
+  initialMessages,
+  selectedModelId,
+  selectedVisibilityType,
+  isReadonly,
 }:{
-    id: string;
-    initialMessages: Array<Message>;
-    isReadonly: boolean;
+  id: string;
+  initialMessages: Array<Message>;
+  selectedModelId: string;
+  selectedVisibilityType: VisibilityType;
+  isReadonly: boolean;
 }) {
     const { mutate } = useSWRConfig();
     const {theme} = useTheme()
@@ -77,10 +82,15 @@ isReadonly
     return (
      <>
          <div className={`flex flex-col min-w-0 h-dvh bg-background overflow-scroll scrollbar-hide ${theme === 'light' ? 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]':''}`}>
-          <PureChatHeader 
+          {/* <PureChatHeader 
             chatId={id}
-          />
-
+          /> */}
+        <PureChatHeader
+          chatId={id}
+          selectedModelId={selectedModelId}
+          selectedVisibilityType={selectedVisibilityType}
+          isReadonly={isReadonly}
+        />
           <MessagesArea
             chatId={id}
             isLoading={isLoading}
