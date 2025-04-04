@@ -89,7 +89,7 @@ export function ModelSelector({
             ):(
                 <>
                   <span className='text-xs mx-2'>Select your preferred language model</span>
-                        {models.filter((model) => model.isPlatfornmActivated).map((model) => (
+                        {models.filter((model) => model.isPlatformActivated).map((model) => (
                             <DropdownMenuItem
                                 key={model.id}
                                 onSelect={() => {

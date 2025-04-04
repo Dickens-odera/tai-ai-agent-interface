@@ -38,6 +38,10 @@ export async function POST(req: Request) {
     return new Response('Model not found', { status: 404 });
   }
 
+  if(!model.isPlatformActivated){
+    return new Response('Selected Model is not platform activated', { status: 404});
+  }
+
   const coreMessages = convertToCoreMessages(messages);
   const userMessage = getMostRecentUserMessage(coreMessages);
 

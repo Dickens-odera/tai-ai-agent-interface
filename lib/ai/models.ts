@@ -5,7 +5,7 @@ export interface Model {
   apiIdentifier: string;
   description: string;
   isPro: boolean;
-  isPlatfornmActivated: boolean; 
+  isPlatformActivated: boolean; 
 }
 
 export interface ModelProviderProps {
@@ -25,7 +25,7 @@ export const SUPPORTED_MODEL_PROVIDERS: ModelProviderProps[] = [
         apiIdentifier: 'gpt-4o-mini',
         description: 'Small model for fast, lightweight tasks',
         isPro: false,
-        isPlatfornmActivated: true
+        isPlatformActivated: true
       },
       {
         id: 'gpt-4o',
@@ -33,7 +33,7 @@ export const SUPPORTED_MODEL_PROVIDERS: ModelProviderProps[] = [
         apiIdentifier: 'gpt-4o',
         description: 'Great for most questions',
         isPro: true,
-        isPlatfornmActivated: true
+        isPlatformActivated: true
       },
       {
         id: 'o3-mini',
@@ -41,7 +41,7 @@ export const SUPPORTED_MODEL_PROVIDERS: ModelProviderProps[] = [
         apiIdentifier: 'o3-mini',
         description: 'Fast, flexible, intelligent reasoning model',
         isPro: true,
-        isPlatfornmActivated: true
+        isPlatformActivated: true
       },
     ]
   },
@@ -55,7 +55,7 @@ export const SUPPORTED_MODEL_PROVIDERS: ModelProviderProps[] = [
         apiIdentifier: 'deepseek-chat',
         description: 'Fast, flexible, intelligent reasoning model',
         isPro: true,
-        isPlatfornmActivated: true
+        isPlatformActivated: true
       },
     ]
   },
@@ -83,7 +83,7 @@ export const models: Array<Model> = [
     apiIdentifier: 'gpt-4o-mini',
     description: 'Small model for fast, lightweight tasks',
     isPro: false,
-    isPlatfornmActivated: true
+    isPlatformActivated: true
   },
   {
     id: 'gpt-4o',
@@ -91,7 +91,7 @@ export const models: Array<Model> = [
     apiIdentifier: 'gpt-4o',
     description: 'Great for most questions',
     isPro: true,
-    isPlatfornmActivated: true
+    isPlatformActivated: true
   },
   {
     id: 'o3-mini',
@@ -99,7 +99,7 @@ export const models: Array<Model> = [
     apiIdentifier: 'o3-mini',
     description: 'Fast, flexible, intelligent reasoning model',
     isPro: true,
-    isPlatfornmActivated: true
+    isPlatformActivated: true
   },
   {
     id: 'claude-3.7-sonnet',
@@ -107,7 +107,7 @@ export const models: Array<Model> = [
     apiIdentifier: 'claude-3.7-sonnet',
     description: 'Better at coding and complex reasoning tasks',
     isPro: true,
-    isPlatfornmActivated: false
+    isPlatformActivated: false
   },
 ] as const;
 
