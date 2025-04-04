@@ -2,7 +2,7 @@
 
 import { startTransition, useMemo, useOptimistic, useState } from 'react';
 
-import { saveModelId } from '@/actions/chat';
+import { saveModelId } from '@/actions/chat'; 
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -89,7 +89,7 @@ export function ModelSelector({
             ):(
                 <>
                   <span className='text-xs mx-2'>Select your preferred language model</span>
-                        {models.map((model) => (
+                        {models.filter((model) => model.isPlatfornmActivated).map((model) => (
                             <DropdownMenuItem
                                 key={model.id}
                                 onSelect={() => {

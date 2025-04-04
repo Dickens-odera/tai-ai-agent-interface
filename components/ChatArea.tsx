@@ -44,7 +44,8 @@ function ChatArea({
       } = useChat({
         id,
         body: { 
-          id
+          id,
+          modelId: selectedModelId
         },
         initialMessages,
         maxSteps: 5,

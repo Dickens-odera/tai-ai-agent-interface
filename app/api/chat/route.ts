@@ -7,19 +7,17 @@ import { useGlobalContext } from '@/hooks/useGlobalContext';
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { sanitizeResponseMessages } from '@/lib/utils';
 import { AISDKExporter, TelemetrySettings } from 'langsmith/vercel';
+import { models } from '@/lib/ai/models';
+import { customModel } from '@/lib/ai';
 
 export const maxDuration = 30;
 
 type AllowedTools = 
 | 'tokenPriceTool'
-//| 'weatherTool'
-//| 'convertFahrenheitToCelsius'
 | 'technicalAnaLyzer'
 
 const taiAiTools: AllowedTools[] =[
   'tokenPriceTool',
-  //'weatherTool',
-  //'convertFahrenheitToCelsius',
   'technicalAnaLyzer'
 ]
 
@@ -28,10 +26,17 @@ const allTools: AllowedTools[] = [...taiAiTools];
 const pendingToolExecutions: Map<string, { toolName: string; params: any; resolve: (value: any) => void }> = new Map();
 
 export async function POST(req: Request) {
-  const { id, messages } : {
+  const { id, messages, modelId } : {
     id: string,
-    messages: Array<Message>
+    messages: Array<Message>,
+    modelId: string
   } = await req.json();
+
+  const model = models.find((model) => model.id === modelId);
+
+  if (!model) {
+    return new Response('Model not found', { status: 404 });
+  }
 
   const coreMessages = convertToCoreMessages(messages);
   const userMessage = getMostRecentUserMessage(coreMessages);
@@ -45,6 +50,8 @@ export async function POST(req: Request) {
   if (!userMessage) {
     return new Response('No user message found', { status: 400 });
   }
+
+
 
   const chat = await getChatById({ id });
 
@@ -96,7 +103,7 @@ export async function POST(req: Request) {
       });
 
       const { object } = await generateObject({
-        model: openai('gpt-4o-mini') as LanguageModel,
+        model: customModel(model.apiIdentifier) as LanguageModel, //openai('gpt-4o-mini')
         output: 'array',
         schema: z.object({
           task_name: z.string(),
@@ -139,7 +146,7 @@ export async function POST(req: Request) {
       }
 
       const result = streamText({
-        model: openai('gpt-4o-mini') as LanguageModel, //gpt-4o-mini, o3-mini
+        model: customModel(model.apiIdentifier) as LanguageModel, //openai('gpt-4o-mini') as LanguageModel, //gpt-4o-mini, o3-mini
         messages: coreMessagesWithTaskNames,//convertToCoreMessages(messages),
         system: `You are Tai, a helpful crypto assistant fine-tuned by Ajira Pay Finance. 
         The current date is ${new Date().toLocaleDateString()}. 

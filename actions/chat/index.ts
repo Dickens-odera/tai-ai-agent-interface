@@ -1,6 +1,7 @@
 "use server"
 
 import { VisibilityType } from "@/components/visibility-selector";
+import { customModel } from "@/lib/ai";
 import { prisma } from "@/lib/prisma";
 import { openai } from "@ai-sdk/openai";
 import { auth } from "@clerk/nextjs/server";
@@ -94,7 +95,7 @@ export async function generateTitleFromUserMessage({
     message: CoreUserMessage;
   }) {
     const { text: title } = await generateText({
-      model: openai('gpt-4o-mini') as LanguageModel,
+      model: customModel('gpt-4o-mini') as LanguageModel,// openai('gpt-4o-mini') as LanguageModel,
       system: `\n
       - you will generate a short title based on the first message a user begins a conversation with
       - ensure it is not more than 80 characters long
