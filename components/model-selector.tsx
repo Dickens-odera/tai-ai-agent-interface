@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 import { CheckCircleFillIcon, ChevronDownIcon } from './icons';
 import {Badge} from '@/components/ui/badge'
 import { useGlobalContext } from '@/hooks/useGlobalContext';
+import { ZapIcon } from 'lucide-react';
 
 const ModelShimmerLoader = () => {
   const rows = Array.from({ length: 4 });
@@ -106,9 +107,13 @@ export function ModelSelector({
                                 <div className="flex flex-col gap-1 items-start">
                                 <div className='flex flex-row items-center justify-start gap-2'>
                                     {model.label} 
-                                    {model.isPro && (
+                                    {model.isPro && !userSubscriptionPlan &&(
                                     <>
-                                        <Badge className="bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-xs text-white font-semibold">Pro</Badge>
+                                     <Badge className="flex flex-row items-center justify-start bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-xs text-white font-semibold">
+                                      <ZapIcon className='size-4'/>
+                                        Pro
+                                      </Badge>
+                                        
                                     </>
                                     )
                                     }
