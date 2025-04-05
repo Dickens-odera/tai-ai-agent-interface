@@ -49,12 +49,14 @@ function PureSuggestedActions({ chatId, append }: SuggestedActionsProps) {
     <div className="flex flex-col sm:grid sm:grid-cols-2 gap-2 w-full ">
       {suggestedActions.map((suggestedAction, index) => (
         <motion.div
+          exit={{ opacity: 0, y: 20 }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 20 }}
+          whileHover={{ scale: 1.03, rotateZ: 0.5 }}
+          whileTap={{ scale: 0.98 }}
           transition={{ delay: 0.05 * index }}
           key={`suggested-action-${suggestedAction.title}-${index}`}
-          className="block  hover:scale-105 hover:border-zinc-400 transition-all duration-500 ease-in-out hover:mx-2"
+          className="block  hover:scale-105 hover:border-zinc-400 transition-all duration-500 ease-in-out hover:mx-2 cursor-pointer"
         >
           <Button
             variant="ghost"
