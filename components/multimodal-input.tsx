@@ -20,7 +20,7 @@ import {
 } from 'react';
 import { toast } from 'sonner';
 import { useLocalStorage, useWindowSize } from 'usehooks-ts';
-
+import { motion, AnimatePresence } from "framer-motion"
 import { sanitizeUIMessages } from '@/lib/utils';
 
 import { ArrowUpIcon, PaperclipIcon, StopIcon } from './icons';
@@ -32,6 +32,7 @@ import equal from 'fast-deep-equal';
 import { TickerSuggestions } from '@/components/ticker-suggestions';
 import { useQueryLoading } from '@/hooks/use-query-loading';
 import { useTheme } from 'next-themes';
+import { Sparkles } from 'lucide-react';
 
 const TICKER_SUGGESTIONS = ['BTC', 'SOL', 'ETH', 'DOGE', 'TRUMP', 'LINK', 'XRP', 'BNB'];
 
@@ -303,14 +304,38 @@ function PureMultimodalInput({
       {messages.length === 0 &&
         attachments.length === 0 &&
         uploadQueue.length === 0 && (
-          <div className='flex flex-col gap-2 items-center justify-center content-center mb-10'>
-            <h3 className='font-bold text-black dark:text-white'>Hey Champ👋. I am <span className='text-orange-500'>Tai</span></h3>
-            <p className='font-medium text-muted-foreground max-w-2xl text-center'>
-              My main goal is to provide you with detailed, clear, and actionable insights about cryptocurrencies. Whether you're looking for technical analysis, market trends, or specific price information, I'm here to help!
-            </p>
-          </div>
-        )}
+          <div className="text-center mb-8 mt-8">
+              <motion.div
+                className="inline-flex items-center gap-2 mb-2"
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.5 }}
+                  >
+                    <h1 className="text-4xl font-bold tracking-tight">
+                        Hey Champ <span className="inline-block animate-wave origin-bottom-right">👋</span>
+                    </h1>
+                    <motion.div
+                      animate={{ rotate: [0, 5, -5, 0] }}
+                      transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
+                    >
+                    <Sparkles className="h-6 w-6 text-yellow-400" />
+                    </motion.div>
+              </motion.div>
 
+                <h1 className="text-4xl font-bold tracking-tight mb-4">
+                    I am{" "}
+                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-amber-500">
+                        Tai
+                    </span>
+              </h1>
+
+              <p className="text-muted-foreground max-w-2xl text-center mx-auto">
+                  My main goal is to provide you with detailed, clear, and actionable insights about
+                  cryptocurrencies. Whether you're looking for technical analysis, market trends, or specific
+                  price information, I'm here to help!
+              </p>
+            </div>
+        )}
 
       {messages.length === 0 &&
         attachments.length === 0 &&

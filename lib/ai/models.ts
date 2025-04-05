@@ -55,7 +55,7 @@ export const SUPPORTED_MODEL_PROVIDERS: ModelProviderProps[] = [
         apiIdentifier: 'deepseek-chat',
         description: 'Fast, flexible, intelligent reasoning model',
         isPro: true,
-        isPlatformActivated: true
+        isPlatformActivated: false
       },
     ]
   },
@@ -81,7 +81,7 @@ export const models: Array<Model> = [
     id: 'gpt-4o-mini',
     label: 'GPT 4o mini',
     apiIdentifier: 'gpt-4o-mini',
-    description: 'Small model for fast, lightweight tasks',
+    description: 'Small model for fast, lightweight tasks.',
     isPro: false,
     isPlatformActivated: true
   },
@@ -89,7 +89,7 @@ export const models: Array<Model> = [
     id: 'gpt-4o',
     label: 'GPT 4o',
     apiIdentifier: 'gpt-4o',
-    description: 'Great for most questions',
+    description: 'Great for most questions.',
     isPro: true,
     isPlatformActivated: true
   },
@@ -97,7 +97,7 @@ export const models: Array<Model> = [
     id: 'o3-mini',
     label: 'o3 Mini',
     apiIdentifier: 'o3-mini',
-    description: 'Fast, flexible, intelligent reasoning model',
+    description: 'Fast, flexible, intelligent reasoning model.',
     isPro: true,
     isPlatformActivated: true
   },
@@ -105,10 +105,18 @@ export const models: Array<Model> = [
     id: 'claude-3.7-sonnet',
     label: 'Claude 3.7 Sonnet',
     apiIdentifier: 'claude-3.7-sonnet',
-    description: 'Better at coding and complex reasoning tasks',
+    description: 'Better at coding and complex reasoning tasks.',
     isPro: true,
     isPlatformActivated: false
   },
+  {
+    id: 'deepseek-chat',
+    label: 'Deepseek R1',
+    apiIdentifier: 'deepseek-chat',
+    description: 'Advanced and high performing model.',
+    isPro: true,
+    isPlatformActivated: false
+  }
 ] as const;
 
 export const DEFAULT_MODEL_NAME: string = 'gpt-4o-mini';
