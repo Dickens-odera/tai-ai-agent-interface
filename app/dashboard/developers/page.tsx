@@ -226,21 +226,32 @@ function Developers() {
           </CardHeader>
           <CardContent>
             <Tabs defaultValue={selectedTab} onValueChange={setSelectedTab} className="w-full">
-              <TabsList className={`grid gap-1 sm:gap-2 grid-cols-2 w-[300px]  items-start justify-start`
+              <TabsList className={`grid gap-1 sm:gap-2 grid-cols-3 w-[300px]  items-start justify-start`
 
               //bg-gray-50
               }>
-                <TabsTrigger  
-                  //className="tabs-trigger-btn" 
-                  value="projects">
-                    Projects
-                </TabsTrigger>
-                <TabsTrigger 
-                  //className="tabs-trigger-btn" 
-                  value="keys">
-                    API Keys
-                </TabsTrigger>
+                <TabsTrigger  value="projects">Projects</TabsTrigger>
+                <TabsTrigger value="keys">API Keys</TabsTrigger>
+                <TabsTrigger value="docs">Docs</TabsTrigger>
               </TabsList>
+              <TabsContent value="docs">
+              <div className="mt-6 space-y-4">
+                  <div className="flex flex-row items-center justify-between">
+                    {
+                      isDataLoaded.projects && (
+                        <>
+                          <div className="flex flex-col gap-2">
+                            <h3 className="text-lg font-medium">
+                              Documentation
+                            </h3>
+                            <p className="text-sm text-muted-foreground">Documentation will be avaialble as soon as we rool out the SDK.</p>
+                          </div>
+                        </>
+                      )
+                    }
+                    </div>
+                    </div>
+              </TabsContent>
               <TabsContent value="projects">
               {
                   isDataLoaded.projects && totalProjects == 0 ? (

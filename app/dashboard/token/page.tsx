@@ -168,7 +168,7 @@ function StakeComponent() {
                                   <Button 
                                     disabled
                                     className="w-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 px-4" onClick={handleStake}>
-                                      Withdraw
+                                      Unstake
                                   </Button>
                                   </CardFooter>
                                 </Card>
