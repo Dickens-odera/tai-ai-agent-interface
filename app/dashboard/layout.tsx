@@ -21,14 +21,12 @@ export default function DashboardLayout({
   return (
     <>   
 
-    <GlobalContextProvider>
       <DashboardHeader />
       <DashbaordClientLayout>
           <EndpointsContext>
               {children}
           </EndpointsContext>
       </DashbaordClientLayout>
-    </GlobalContextProvider>
     {/* </ThemeProvider>  */}
     </>
   );

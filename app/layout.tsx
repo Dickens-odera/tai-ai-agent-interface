@@ -11,6 +11,7 @@ import { BackgroundAnimationV2 } from "@/components/home/backgrounds/background-
 import { SmoothScrollWrapper } from "@/components/home/SmoothScrollWrapper";
 import { Toaster } from 'sonner'
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { GlobalContextProvider } from "@/context/GlobalContext";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -43,16 +44,19 @@ export default function RootLayout({
   return (
         
     <ClerkProvider 
-    waitlistUrl="/waitlist"
-    appearance={{
-      variables: {
-        colorPrimary: '#f97316'
-      },
-      layout: {
-        socialButtonsPlacement: 'bottom',
-        shimmer: true,
-        socialButtonsVariant: "iconButton"
-      }
+      waitlistUrl="/waitlist"
+      afterSignOutUrl={'/sign-in'}
+      signInUrl='/sign-in'
+      signUpUrl='/sign-up'
+      appearance={{
+        variables: {
+          colorPrimary: '#f97316'
+        },
+        layout: {
+          socialButtonsPlacement: 'bottom',
+          shimmer: true,
+          socialButtonsVariant: "iconButton"
+        }
     }}>
       <html lang="en" suppressHydrationWarning>
         <body
@@ -69,17 +73,20 @@ export default function RootLayout({
                   enableSystem={true}
                   disableTransitionOnChange={true}
             >
-              <main>
-                {/* <MouseMoveEffect/> */}
-               
-                {/* <BackgroundAnimationV2 /> */}
+               <GlobalContextProvider>
+                <main>
+                  {/* <MouseMoveEffect/> */}
                 
-               
-               {/* <SmoothScrollWrapper> */}
-               <Toaster position="top-center" />
-                    {children}
-                  {/* </SmoothScrollWrapper> */}
-              </main>
+                  {/* <BackgroundAnimationV2 /> */}
+                  
+                
+                {/* <SmoothScrollWrapper> */}
+                <Toaster position="top-center" />
+                      {children}
+                    {/* </SmoothScrollWrapper> */}
+                </main>
+               </GlobalContextProvider>
+              
               </ThemeProvider>
             {/* <Toaster /> */}
         </body>

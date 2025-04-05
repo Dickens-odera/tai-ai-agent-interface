@@ -28,24 +28,9 @@ export default async function RootLayout({
         strategy="beforeInteractive"
       /> */}
       
-      <ClerkProvider 
-        waitlistUrl="/waitlist"
-        appearance={{
-          variables: {
-            colorPrimary: '#f97316'
-          },
-          layout: {
-            socialButtonsPlacement: 'bottom',
-            shimmer: true,
-            socialButtonsVariant: "iconButton"
-          }
-        }}>
-          <GlobalContextProvider>
-            <ChatSidebarLayout isCollapsed={isCollapsed}>
-                {children}
-            </ChatSidebarLayout>
-          </GlobalContextProvider>
-        </ClerkProvider>
+      <ChatSidebarLayout isCollapsed={isCollapsed}>
+          {children}
+      </ChatSidebarLayout>
           
     </>
 

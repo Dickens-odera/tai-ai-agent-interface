@@ -93,7 +93,7 @@ function Developers() {
     fetchProjects, 
     developerProjects, 
     fetchApiKeys, 
-    fetchApiRequests,
+    fetchDeveloperApiRequests,
     totalDeveloperKeys,
     totalApiRequests,
     apiUptimePercentage,

@@ -234,7 +234,7 @@ export const unarchiveProject = async(
     })
 }
 
-export const fethApiRequests = async(): Promise<Array<ApiRequest> | []> =>{
+export const fetchApiRequests = async(): Promise<Array<ApiRequest> | []> =>{
     const user = await auth();
 
     if(!user || !user.userId){

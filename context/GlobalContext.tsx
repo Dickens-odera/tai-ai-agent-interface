@@ -1,7 +1,7 @@
 "use client"
 
 import { getApiKeyChartData, getApiKeysByUserId } from "@/actions/apiKeys";
-import { fethApiRequests, getActiveProjectsByUserId, getApiUptimeByUserId } from "@/actions/projects";
+import { fetchApiRequests, getActiveProjectsByUserId, getApiUptimeByUserId } from "@/actions/projects";
 import { getSubscriptionByUserId } from "@/actions/stripe";
 import { ApiKeyChartDataPoint, DeveloperApiKeyChartProps, DeveloperKeyProps, DeveloperProjectProps, StripePlanProps } from "@/lib/shared/interfaces";
 import { useAuth } from "@clerk/nextjs";
@@ -32,7 +32,7 @@ interface GlobalContextProps {
   fetchProjects: () => Promise<void>;
   fetchSubscription: () => Promise<void>;
   fetchApiKeys: () => Promise<void>;
-  fetchApiRequests: () => Promise<void>;
+  fetchDeveloperApiRequests: () => Promise<void>;
 }
 
 const initialGlobalContextValues: GlobalContextProps = {
@@ -58,7 +58,7 @@ const initialGlobalContextValues: GlobalContextProps = {
   fetchProjects: async () => {},
   fetchSubscription: async () => {},
   fetchApiKeys: async() => {},
-  fetchApiRequests: async() =>{},
+  fetchDeveloperApiRequests: async() =>{},
 };
 
 export const GlobalContext = React.createContext<GlobalContextProps>(initialGlobalContextValues);
@@ -119,10 +119,10 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
     }
   },[userId])
 
-  const fetchApiRequests = React.useCallback(async() =>{
+  const fetchDeveloperApiRequests = React.useCallback(async() =>{
     if(!userId) return;
     try{
-      const requests = await fethApiRequests();
+      const requests = await fetchApiRequests();
       setApiRequests(requests);
       setIsLoaded(prev => ({ ...prev, apiRequests: true }));
     }catch(error){
@@ -162,7 +162,7 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
           fetchProjects(),
           fetchSubscription(),
           fetchApiKeys(),
-          fetchApiRequests(),
+          fetchDeveloperApiRequests(),
           fetchApiUptime(),
           fetchDeveloperChatData()
         ];
@@ -181,7 +181,7 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
     };
 
     loadAllData();
-  }, [userId, fetchProjects, fetchSubscription, fetchApiKeys, fetchApiRequests, fetchApiUptime]);
+  }, [userId, fetchProjects, fetchSubscription, fetchApiKeys, fetchDeveloperApiRequests, fetchApiUptime]);
 
   return (
     <GlobalContext.Provider 
@@ -198,7 +198,7 @@ export const GlobalContextProvider = ({ children }: { children: React.ReactNode 
         fetchProjects,
         fetchSubscription,
         fetchApiKeys,
-        fetchApiRequests,
+        fetchDeveloperApiRequests,
         totalApiRequests: isLoaded.apiRequests ? apiRequests.length : 0,
         apiRequests,
         developerApiChartData
