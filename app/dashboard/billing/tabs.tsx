@@ -84,7 +84,7 @@ export default function TabSection() {
                         visible={true}
                         height="20"
                         width="20"
-                        color="purple"
+                        color="orange"
                         radius="9"
                         ariaLabel="three-dots-loading"
                         wrapperStyle={{}}

@@ -5,7 +5,7 @@ import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import {redirect} from "next/navigation"
 import { Badge } from "@/components/ui/badge"
-
+import Link from 'next/link'
 type ProductProps = {
     name: string;
     description: string;
@@ -14,6 +14,7 @@ type ProductProps = {
     buttonLabel?: string;
     isLive: boolean;
     isPremium?:boolean;
+    isTaiGPT?: boolean;
 }
 
 const products:ProductProps[] = [
@@ -21,19 +22,21 @@ const products:ProductProps[] = [
     name: "TaiGPT",
     description: "Your ultimate crypto companion that helps you navigate the markets and supercharge your knowledge of the crypto markets with just a prompt.",
     icon: <Bot size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
-    link: "/chat",
+    link: "https://chat.tai-ai.ajirapay.finance",
     buttonLabel: "Get Started",
     isLive: true,
-    isPremium: false
+    isPremium: false,
+    isTaiGPT: true
   },
   {
     name: "Tai Agent Marketplace",
     description: "A marketplace for on-chain AI agents where creators earn revenue by buying, selling and renting out their AI agents.",
     icon: <Bot size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
-    link: "/marketplace",
+    link: "#",
     buttonLabel: "Coming Soon",
     isLive: false,
-    isPremium: true
+    isPremium: true,
+    isTaiGPT: false
   },
   {
     name: "Tai API & SDK",
@@ -42,7 +45,8 @@ const products:ProductProps[] = [
     link: "/#developers",
     buttonLabel: "Learn More",
     isLive: true,
-    isPremium: true
+    isPremium: true,
+    isTaiGPT: false
   },
   {
     name: "Staking",
@@ -51,16 +55,18 @@ const products:ProductProps[] = [
     link: "/dashboard/token",
     buttonLabel: "Coming Soon",
     isLive: false,
-    isPremium: false
+    isPremium: false,
+    isTaiGPT: false
   },
   {
     name: "TaiAI Alpha",
     description: "Unlock the power of advanced AI powered crypto trading strategies to securely trade and optimize your portfolio on Binance, OKX and other supported exchanges.",
     icon: <ChartCandlestick size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
-    link: "/alpha",
+    link: "/#how-it-works",
     buttonLabel: "Learn More",
     isLive: true,
-    isPremium: true
+    isPremium: true,
+    isTaiGPT: false
   },
 ]
 
@@ -105,12 +111,21 @@ function ProductCard({ product }: { product: ProductProps }) {
       <Button
         variant="link"
         disabled={!product.isLive}
-        onClick={handleClick}
+        //onClick={handleClick}
         className={cn(
             "border-2 rounded-full flex gap-2 bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 px-4 text-gray-100 hover:no-underline w-full"
           )}
       >
-        {product.buttonLabel}
+        <Link 
+            href={product.link || "#"} 
+            target={product.isTaiGPT ? "_blank" : "_self"}
+            className="w-full flex items-center justify-center"
+            // onClick={(e) => {
+            //     if (!product.isLive) e.preventDefault()
+            // }}
+        >
+          {product.buttonLabel || "Learn More"}
+        </Link>
       </Button>
     </div>
   )
