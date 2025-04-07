@@ -195,7 +195,7 @@ export const navItems: NavItem[] = [
     },
     {
         title: "Ask Tai",
-        href: "/chat",
+        href: "https://chat.tai-ai.ajirapay.finance",
         icon: "agent",
         label: "agent",
     },
