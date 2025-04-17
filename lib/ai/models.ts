@@ -43,6 +43,30 @@ export const SUPPORTED_MODEL_PROVIDERS: ModelProviderProps[] = [
         isPro: true,
         isPlatformActivated: true
       },
+      {
+        id: 'gpt-4.1',
+        label: 'GPT-4.1',
+        apiIdentifier: 'gpt-4.1',
+        description: 'Smartest model for complex tasks.',
+        isPro: true,
+        isPlatformActivated: true
+      },
+      {
+        id: 'gpt-4.1-mini',
+        label: 'GPT-4.1 Mini',
+        apiIdentifier: 'gpt-4.1-mini',
+        description: 'Affordable model balancing speed and intelligence.',
+        isPro: true,
+        isPlatformActivated: true
+      },
+      {
+        id: 'gpt-4.1-nano',
+        label: 'GPT-4.1 Nano',
+        apiIdentifier: 'gpt-4.1-nano',
+        description: 'Fastest, most cost-effective model for low-latency tasks.',
+        isPro: true,
+        isPlatformActivated: true
+      },
     ]
   },
   {
@@ -90,6 +114,30 @@ export const models: Array<Model> = [
     label: 'GPT 4o',
     apiIdentifier: 'gpt-4o',
     description: 'Great for most questions.',
+    isPro: true,
+    isPlatformActivated: true
+  },
+  {
+    id: 'gpt-4.1',
+    label: 'GPT-4.1',
+    apiIdentifier: 'gpt-4.1',
+    description: 'Smartest model for complex tasks.',
+    isPro: true,
+    isPlatformActivated: true
+  },
+  {
+    id: 'gpt-4.1-mini',
+    label: 'GPT-4.1 Mini',
+    apiIdentifier: 'gpt-4.1-mini',
+    description: 'Affordable model balancing speed and intelligence.',
+    isPro: true,
+    isPlatformActivated: true
+  },
+  {
+    id: 'gpt-4.1-nano',
+    label: 'GPT-4.1 Nano',
+    apiIdentifier: 'gpt-4.1-nano',
+    description: 'Fastest, most cost-effective model for low-latency tasks.',
     isPro: true,
     isPlatformActivated: true
   },
