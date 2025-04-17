@@ -11,6 +11,7 @@ import { CreditCard, BarChart, Users, CheckIcon, ArrowRight, PiggyBankIcon, Pigg
 import { useGlobalContext } from "@/hooks/useGlobalContext"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { formatNumber } from "@/lib/utils"
+import Link from "next/link"
 
 function StakeComponent() {
     const [selectedTab, setSelectedTab] = useState<string>("staking")
@@ -247,10 +248,15 @@ function StakeComponent() {
                   </TabsContent>
         
                   <TabsContent value="tokenomics">
-                    <div className="mt-6 space-y-4">
-                      <h3 className="text-lg font-medium">TaiAi Tokenomics</h3>
-                        <p>Coming Soon</p>
-                    </div>
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Token Distribution</CardTitle>
+                        <CardDescription>Explore Tai's Tokenomics</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                      <Link href="https://chat.tai-ai.ajirapay.finance/#tokenomics" target="_blank">Learn More <span className="text-orange-600">here</span></Link>
+                      </CardContent>
+                    </Card>
                   </TabsContent>
                 </Tabs>
               </CardContent>

@@ -244,7 +244,7 @@ function Developers() {
                             <h3 className="text-lg font-medium">
                               Documentation
                             </h3>
-                            <p className="text-sm text-muted-foreground">Documentation will be avaialble as soon as we rool out the SDK.</p>
+                            <p className="text-sm text-muted-foreground">Documentation will be avaialble as soon as we roll out the SDK.</p>
                           </div>
                         </>
                       )
