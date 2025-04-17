@@ -205,42 +205,42 @@ export const navItems: NavItem[] = [
   //     icon: "agent",
   //     label: "agent",
   // },
-    {
-      title: "Markets",
-      href: "/dashboard/markets",
-      icon: "bollingerBands",
-      label: "markets",
-    },
-    {
-      title: "Portfolio",
-      href: "/dashboard/portfolio",
-      icon: "chart",
-      label: "chart",
-    },
+    // {
+    //   title: "Markets",
+    //   href: "/dashboard/markets",
+    //   icon: "bollingerBands",
+    //   label: "markets",
+    // },
+    // {
+    //   title: "Portfolio",
+    //   href: "/dashboard/portfolio",
+    //   icon: "chart",
+    //   label: "chart",
+    // },
     {
         title: 'Stake',
         href: '/dashboard/token',
         icon: 'stake',
         label: 'stake'
     },
-    {
-      title: "Airdrops",
-      href:"/dashboard/airdrops",
-      icon: 'airdrop',
-      label: 'airdrop'
-    },
+    // {
+    //   title: "Airdrops",
+    //   href:"/dashboard/airdrops",
+    //   icon: 'airdrop',
+    //   label: 'airdrop'
+    // },
     // {
     //   title: "Settings",
     //   href: "/dashboard/settings",
     //   icon: "settings",
     //   label: "settings",
     // },
-    {
-        title: 'Plans & Billing',
-        href: '/dashboard/billing',
-        icon: 'credit_card',
-        label: 'credit_card'
-    },
+    // {
+    //     title: 'Plans & Billing',
+    //     href: '/dashboard/billing',
+    //     icon: 'credit_card',
+    //     label: 'credit_card'
+    // },
     {
         title: "Developers",
         href: "/dashboard/developers",

@@ -5,6 +5,7 @@ import BgGradient from "@/components/common/bg-gradient";
 import { Badge } from "@/components/ui/badge";
 import { Button } from '@/components/ui/button';
 import { useTheme } from 'next-themes';
+import Link from "next/link"
 
 export default function Dashboard() {  
   const {theme} = useTheme()
@@ -17,7 +18,7 @@ export default function Dashboard() {
       </Badge> */}
 
       <h2 className="capitalize text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
-        Start exploring TaiAI
+        Start exploring Tai
       </h2>
 
       <p className="mt-2 text-lg leading-8 text-gray-600 dark:text-gray-400 max-w-2xl text-center">
@@ -28,7 +29,9 @@ export default function Dashboard() {
           <Button
             className='p-4 rounded-full bg-gradient-to-r from-orange-600 to-purple-600 hover:from-purple-600 hover:to-orange-600 text-white'
           >
-            Explore Agents
+            <Link href="https://chat.tai-ai.ajirapay.finance/" target="_blank">
+              Ask Tai
+            </Link>
           </Button>
       </div>
     </div>

@@ -116,15 +116,13 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
         {/* <LogOut className=" group flex items-center rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground mr-2 h-4 w-4"/>  <span>Sign Out</span> */}
         {/* <Separator className="my-3" /> */}
 
-        {
+        {/* {
           isDataLoaded.subscription && !isProUser && (
             <>
             <Card
-                  //className="bg-muted/50 relative mt-8 flex flex-col justify-center items-center"
                   className="mt-8 flex flex-col justify-center items-center bg-[#000000] text-white shadow-inner bg-opacity-100"
                 >
                       <CardHeader 
-                        //className="mt-8 flex justify-center items-center pb-2"
                         >
                         <CardTitle className="relative grid gap-4 place-items-center font-bold">
                           <span 
@@ -164,7 +162,7 @@ export function DashboardNav({ items, setOpen }: DashboardNavProps) {
             </Card>
             </>
           )
-        }
+        } */}
 
     </nav>
   );
