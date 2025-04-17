@@ -35,14 +35,14 @@ function ChatSidebarFooter() {
                     side='top'
                     className="w-[--radix-popper-anchor-width]"
                 >
-                  <DropdownMenuItem className='cursor-pointer' asChild>
+                  {/* <DropdownMenuItem className='cursor-pointer' asChild>
                     <Link href='/dashboard/billing'>
                         <div className='flex flex-row items-center justify-normal gap-2'>
                             <ZapIcon className='mr-2 size-4'/>
                             <p>Upgrade</p>
                         </div>
                     </Link>
-                </DropdownMenuItem>
+                </DropdownMenuItem> */}
                     <DropdownMenuItem
                         className="cursor-pointer"
                         onSelect={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
