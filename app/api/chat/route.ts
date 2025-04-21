@@ -231,6 +231,7 @@ export async function POST(req: Request) {
                 const symbol = `${ticker}-USD`
 
                 const endpoint = `https://tai-backend-v1.ajirapay.finance/api/v1/${symbol}/analysis`
+                const ec2Endpoint = `${process.env.TAI_BACKEND_URL}/${symbol}/analysis`
                 //get the historical price of the asset
                 //calculate the technical analysis parameters
                 //pass this result to an LLM
@@ -256,7 +257,7 @@ export async function POST(req: Request) {
                     "Authorization": `Bearer ${apiKey}`
                   }
                   
-                  const response = await fetch(endpoint,{
+                  const response = await fetch(ec2Endpoint,{
                     headers: headers
                   })
       
@@ -322,7 +323,7 @@ export async function POST(req: Request) {
               let price
     
               const taiBackendURL = `https://tai-backend-v1.ajirapay.finance/api/v1/${ticker}/price`
-          
+              const ec2Endpoint = `${process.env.TAI_BACKEND_URL}/${ticker}/price`
               // {
               //   "symbol": "BNBBTC",
               //   "priceChange": "-94.99999800",
@@ -360,7 +361,7 @@ export async function POST(req: Request) {
                   "Authorization": `Bearer ${apiKey}`
                 }
     
-                const response = await fetch(taiBackendURL,{
+                const response = await fetch(ec2Endpoint,{
                   headers: headers
                 })
     
