@@ -382,7 +382,6 @@ export async function POST(req: Request) {
               }catch(error:any){
                 console.error(error.message);
                 return `Error: Failed to retrieve the price for "${ticker}". Please ensure the ticker is correct (e.g., BTC, ETH, SOL).`;
-                //throw new Error(`Something went wrong getting ${ticker} price`)
               }
             }
           })
