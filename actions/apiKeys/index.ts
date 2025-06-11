@@ -175,6 +175,7 @@ export const createApiKey = async(
         return { data: dataInfo }
 
     }catch(error){
+        console.log(`Error creating API key: ERROR ${error}`);
         dataInfo = {
             data: "",
             error: "Something went wrong, please try again.",
