@@ -130,7 +130,7 @@ export const createApiKey = async(
             return { data: dataInfo }
         }
 
-        const endpoint = `https://tai-backend-service.ajirapay.finance/api/v1/keys`
+        const endpoint = `${process.env.TAI_BACKEND_URL}/keys`
         const staleEndpoint = `https://tai-backend-v1.ajirapay.finance/api/v1/keys`
 
         const payload = {

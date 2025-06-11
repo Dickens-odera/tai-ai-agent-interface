@@ -262,6 +262,7 @@ export async function POST(req: Request) {
                   })
       
                   if(!response.ok){
+                    console.log(`Error fetching technical analysis for ${ticker}, ERROR: ${response.text}`)
                     throw new Error(`Failed to fetch ${ticker} technical analysis data`)
                   }
       
