@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import {redirect} from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import Link from 'next/link'
+
 type ProductProps = {
     name: string;
     description: string;
@@ -19,23 +20,33 @@ type ProductProps = {
 
 const products:ProductProps[] = [
   {
+    name: "TaiAI Alpha",
+    description: "Unlock the power of advanced AI powered crypto trading strategies to securely trade and optimize your portfolio on Binance, OKX and other supported exchanges.",
+    icon: <ChartCandlestick size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
+    link: "/#how-it-works",
+    buttonLabel: "Learn More",
+    isLive: true,
+    isPremium: true,
+    isTaiGPT: false
+  },
+  {
     name: "TaiGPT",
     description: "Your ultimate crypto companion that helps you navigate the markets and supercharge your knowledge of the crypto markets with just a prompt.",
     icon: <Bot size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
     link: "https://chat.tai-ai.ajirapay.finance",
-    buttonLabel: "Get Started",
+    buttonLabel: "Ask Tai",
     isLive: true,
     isPremium: false,
     isTaiGPT: true
   },
   {
-    name: "Tai Agent Marketplace",
-    description: "A marketplace for on-chain AI agents where creators earn revenue by buying, selling and renting out their AI agents.",
+    name: "Tai X Agent",
+    description: "Tai, a crypto X AI agent dropping raw market truth on X(formerly Twitter), hitting hard with price calls, whale moves, and hack shocks. It rivals aixbt_agent by a16z crypto",
     icon: <Bot size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
-    link: "#",
-    buttonLabel: "Coming Soon",
-    isLive: false,
-    isPremium: true,
+    link: "https://x.com/taiAI_agent",
+    buttonLabel: "Ask Tai",
+    isLive: true,
+    isPremium: false,
     isTaiGPT: false
   },
   {
@@ -59,15 +70,15 @@ const products:ProductProps[] = [
     isTaiGPT: false
   },
   {
-    name: "TaiAI Alpha",
-    description: "Unlock the power of advanced AI powered crypto trading strategies to securely trade and optimize your portfolio on Binance, OKX and other supported exchanges.",
-    icon: <ChartCandlestick size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
-    link: "/#how-it-works",
-    buttonLabel: "Learn More",
-    isLive: true,
+    name: "Tai Agent Marketplace",
+    description: "A marketplace for on-chain AI agents where creators earn revenue by buying, selling and renting out their AI agents.",
+    icon: <Bot size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
+    link: "#",
+    buttonLabel: "Coming Soon",
+    isLive: false,
     isPremium: true,
     isTaiGPT: false
-  },
+  }
 ]
 
 function ProductIcon({ icon }: { icon?: React.ReactElement}){
