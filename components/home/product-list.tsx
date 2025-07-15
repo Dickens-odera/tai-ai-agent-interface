@@ -15,7 +15,7 @@ type ProductProps = {
     buttonLabel?: string;
     isLive: boolean;
     isPremium?:boolean;
-    isTaiGPT?: boolean;
+    isExternalLink?: boolean;
 }
 
 const products:ProductProps[] = [
@@ -27,7 +27,7 @@ const products:ProductProps[] = [
     buttonLabel: "Learn More",
     isLive: true,
     isPremium: true,
-    isTaiGPT: false
+    isExternalLink: false
   },
   {
     name: "TaiGPT",
@@ -37,17 +37,17 @@ const products:ProductProps[] = [
     buttonLabel: "Ask Tai",
     isLive: true,
     isPremium: false,
-    isTaiGPT: true
+    isExternalLink: true
   },
   {
     name: "Tai X Agent",
-    description: "Tai, a crypto X AI agent dropping raw market truth on X(formerly Twitter), hitting hard with price calls, whale moves, and hack shocks. It rivals aixbt_agent by a16z crypto",
+    description: "Tai, a crypto X AI agent dropping raw market truth on X(formerly Twitter), hitting hard with price calls, whale moves, and hack shocks. It rivals aixbt_agent by a16z crypto.",
     icon: <Bot size={18} className="w-8 h-8 text-orange-600 mb-2" aria-hidden="true" />,
     link: "https://x.com/taiAI_agent",
     buttonLabel: "Ask Tai",
     isLive: true,
     isPremium: false,
-    isTaiGPT: false
+    isExternalLink: true
   },
   {
     name: "Tai API & SDK",
@@ -57,7 +57,7 @@ const products:ProductProps[] = [
     buttonLabel: "Learn More",
     isLive: true,
     isPremium: true,
-    isTaiGPT: false
+    isExternalLink: false
   },
   {
     name: "Staking",
@@ -67,7 +67,7 @@ const products:ProductProps[] = [
     buttonLabel: "Coming Soon",
     isLive: false,
     isPremium: false,
-    isTaiGPT: false
+    isExternalLink: false
   },
   {
     name: "Tai Agent Marketplace",
@@ -77,7 +77,7 @@ const products:ProductProps[] = [
     buttonLabel: "Coming Soon",
     isLive: false,
     isPremium: true,
-    isTaiGPT: false
+    isExternalLink: false
   }
 ]
 
@@ -129,7 +129,7 @@ function ProductCard({ product }: { product: ProductProps }) {
       >
         <Link 
             href={product.link || "#"} 
-            target={product.isTaiGPT ? "_blank" : "_self"}
+            target={product.isExternalLink ? "_blank" : "_self"}
             className="w-full flex items-center justify-center"
             // onClick={(e) => {
             //     if (!product.isLive) e.preventDefault()
